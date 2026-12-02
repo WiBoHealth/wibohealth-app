@@ -4,7 +4,7 @@ Checks every <script type="application/ld+json"> block in foods.html, food-detai
 static food pages (foods/, en/foods/, nl/foods/), the supplement pages (supplements/, en/..., nl/...) and the
 article pages (articles/, en/..., nl/...):
   - the block parses as JSON (an empty block is an error too)
-  - no "Product" type anywhere, and no offers / aggregateRating / review / price fields
+  - no "Product" type (nor a schema.org Product subtype such as DietarySupplement, see PRODUCT_TYPES) anywhere, and no offers / aggregateRating / review / price fields
   - the food and supplement index pages (foods/index.html, ...) carry a CollectionPage
   - every static food page carries a MedicalWebPage with author (Dr. Wassim Habib) and publisher
   - every supplement, article and calculator page carries a MedicalWebPage authored by the WiBo Health organisation,
@@ -39,7 +39,12 @@ NAMED_AUTHOR_PAGES = {'diabetes/gestational-diabetes.html', 'en/diabetes/gestati
 NAMED_AUTHOR_PAGES |= {f'sv/articles/{p.name}' for p in (ROOT / 'sv' / 'articles').glob('*.html')}
 BANNED_KEYS = {'offers', 'aggregateRating', 'review', 'price', 'priceCurrency'}
 LD_RE = re.compile(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', re.S)
-RUNTIME_PRODUCT_RE = re.compile(r'["\']@type["\']\s*:\s*["\']Product["\']')
+# Product and its schema.org subtypes: Google checks every one of them against the Product snippet rules (offers,
+# review or aggregateRating required), which an information site cannot give. DietarySupplement on the supplement
+# pages (2026-10-22 to 2026-12-02) slipped past a check that knew only "Product".
+PRODUCT_TYPES = {'Product', 'DietarySupplement', 'Drug', 'IndividualProduct', 'ProductModel', 'Vehicle',
+                 'ProductCollection', 'ProductGroup', 'SomeProducts'}
+RUNTIME_PRODUCT_RE = re.compile(r'["\']@type["\']\s*:\s*["\'](' + '|'.join(sorted(PRODUCT_TYPES)) + r')["\']')
 
 
 def walk(node, path='$'):
@@ -81,8 +86,9 @@ def main():
             nodes = data.get('@graph', [data]) if isinstance(data, dict) else [data]
             found_types.update(n.get('@type') for n in nodes if isinstance(n, dict))
             for path, k, v in walk(data):
-                if k == '@type' and (v == 'Product' or (isinstance(v, list) and 'Product' in v)):
-                    errors.append(f'{rel}: Product at {path}')
+                bad = (set(v) if isinstance(v, list) else {v}) & PRODUCT_TYPES if k == '@type' else set()
+                if bad:
+                    errors.append(f'{rel}: Product type {", ".join(sorted(bad))} at {path}')
                 if k in BANNED_KEYS:
                     errors.append(f'{rel}: commerce field {k!r} at {path}')
             for node in nodes:
@@ -118,12 +124,12 @@ def main():
         text = src.read_text(encoding='utf-8', errors='replace')
         for m in RUNTIME_PRODUCT_RE.finditer(text):
             line = text.count('\n', 0, m.start()) + 1
-            errors.append(f'{src.relative_to(ROOT).as_posix()}:{line}: runtime "@type": "Product"')
+            errors.append(f'{src.relative_to(ROOT).as_posix()}:{line}: runtime "@type": "{m.group(1)}"')
 
     print(f'{len(pages) + len(static) + len(supp)} pages, {blocks} JSON-LD blocks, {len(sources)} source files scanned')
     for e in errors:
         print('ERROR', e)
-    print('OK: no Product schema, all JSON-LD valid' if not errors else f'{len(errors)} problem(s)')
+    print('OK: no Product (or Product subtype) schema, all JSON-LD valid' if not errors else f'{len(errors)} problem(s)')
     return 1 if errors else 0
 
 

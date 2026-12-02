@@ -396,12 +396,9 @@ def build(s, lang, vetted):
         "name": title,
         "description": meta_desc,
         "inLanguage": lang,
-        # the supplement itself, from the same vetted fields the page shows
-        "about": {"@type": "DietarySupplement", "name": s['englishName'], "alternateName": [s['name'], s['nameNl']],
-                  "description": desc_txt,
-                  "recommendedIntake": {"@type": "RecommendedDoseSchedule", "name": dose['recommended'],
-                                        "frequency": dose['frequency']},
-                  "safetyConsideration": ' '.join(w.rstrip('.') + '.' for w in field(s, 'warnings', lang)) + ' ' + field(s, 'interactions', lang)},
+        # no "about" node: DietarySupplement is a schema.org Product subtype, so Google checked it against the
+        # Product snippet rules (offers/review/aggregateRating) and flagged every page (removed 2026-12-02).
+        # Dose and safety text stay in the page itself.
         "isPartOf": {"@type": "WebSite", "name": "WiBo Health", "url": SITE + '/'},
         "author": {"@type": "Organization", "name": "WiBo Health", "url": SITE},
         "publisher": {"@type": "Organization", "name": "WiBo Health", "url": SITE,
