@@ -436,7 +436,7 @@ def faq_graph(page, body, url):
 # policy, mirrored in validate_schema.py). Same Person node as the food pages.
 DOCTOR = {"@type": "Person", "@id": f"{SITE}/doctor.html#wassim-habib", "name": "Dr. Wassim Habib", "jobTitle": JOB_TITLE['en'],
           "description": "Founder of WiBo Health", "url": f"{SITE}/doctor.html",
-          "worksFor": {"@type": "Organization", "name": "WiBo Health", "url": SITE}}
+          "worksFor": {"@type": "Organization", "@id": f"{SITE}/#organization", "name": "WiBo Health Group", "url": SITE + '/'}}
 # Swedish pages: no job title that reads as a Swedish licence ("läkare"); jobTitle per language from JOB_TITLE (2026-10-30)
 DOCTOR_SV = dict(DOCTOR, jobTitle=JOB_TITLE[SV], description="Grundare av WiBo Health")
 
@@ -632,7 +632,7 @@ def build_site_page(p):
             {"@type": "ListItem", "position": 2, "name": p['crumb'], "item": url}]},
     }
     if p['kind'] == 'profile':
-        schema['mainEntity'] = dict(DOCTOR_SV, image=image, url=url)
+        schema['mainEntity'] = dict(DOCTOR_SV, image=image)     # one doctor entity site-wide: same @id and url (2026-12-02)
     elif p['kind'] == 'about':
         schema['about'] = ORG
     elif p['kind'] == 'contact':
@@ -690,7 +690,7 @@ def main():
     # the clusters of hand-written root pages (legacy articles, Swedish site pages) are listed by generate_root_pages.py
     entries += [(lambda l, a=a: page_url(a, l), a['modified'], a.get('hero'), alt_langs(a)) for a in ARTICLES
                 if not is_draft(a) and not a.get('legacy')]
-    entries += [(lambda l, p=p: site_page_url(p), p['modified'], None, (SV,)) for p in SITE_PAGES_SV
+    entries += [(lambda l, p=p: site_page_url(p), p['modified'][:10], None, (SV,)) for p in SITE_PAGES_SV
                 if not p.get('noindex') and not p['legacy']]
 
     image_ns = True                                      # every section sitemap declares the image namespace

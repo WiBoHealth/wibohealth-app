@@ -277,14 +277,56 @@ h1_bad = [(f, pages[f]['h1']) for f in idx if pages[f]['h1'] != 1 and f != '404.
 report('indexable pages without exactly one <h1>', len(h1_bad), detail=h1_bad[:10])
 
 # ---- titles / descriptions of food and supplement pages
-for k, (tmin, tmax) in (('foods', (45, 58)), ('supplements', (48, 58))):
+# Lengths are information only (2026-12-02): Google ranks on the whole title, ~60 characters is only what it shows.
+# The 45-58 rule of 2026-11-23 cut food names and dropped the search words, and impressions collapsed; titles keep
+# the full name and keywords again. Blocking: a title whose name is a cut-off start of the <h1> ("Beef" for "Beef
+# Shawarma"). A name shortened before a joining word ("Aloo Gobi Potato" of "... & Cauliflower Stir-Fry") is fine.
+JOIN_WORDS = {'with', 'and', '&', 'in', 'on', 'met', 'en', 'op', 'med', 'och', 'i', 'på', 'مع', '-', '–'}
+
+
+def h1_text(src):
+    m = re.search(r'<h1[^>]*>(.*?)</h1>', src, re.S)
+    return ' '.join(htmllib.unescape(re.sub(r'<[^>]+>', ' ', m.group(1))).split()) if m else ''
+
+
+def cut_name(title, h1):
+    """True when the name in front of the title's ':' is a word-cut start of the h1 that stops before a word that is
+    not a joining word (Arabic: nor a word joined with و/ب)."""
+    name = re.sub(r'\s*\([^)]*\)', '', h1).strip()
+    lead = title.split(':')[0].strip()
+    if not name or name.lower() in title.lower():
+        return False
+    words, lw = name.split(), lead.split()
+    if not (0 < len(lw) < len(words)) or [w.lower() for w in words[:len(lw)]] != [w.lower() for w in lw]:
+        return False
+    nxt = words[len(lw)]
+    return not (nxt.lower() in JOIN_WORDS or (nxt[:1] in 'وب' and len(nxt) > 3))
+
+
+# approved, hand-written titles (scripts/*_overrides.json) may name the food their own way ("Allulose: What Is It?")
+APPROVED_TITLES = set()
+for _file, _key in (('food_pages_overrides.json', 'foods'), ('supplement_pages_overrides.json', 'supplements')):
+    for _rec in json.loads((ROOT / 'scripts' / _file).read_text(encoding='utf-8')).get(_key, {}).values():
+        for _t in (_rec.get('title') or {}).values():
+            APPROVED_TITLES |= {_t, _t.removesuffix(' | WiBo Health')}
+import food_sv  # noqa: E402  (approved Swedish food titles)
+for _rec in food_sv.OVERRIDES.values():
+    if _rec.get('title'):
+        APPROVED_TITLES |= {_rec['title'], _rec['title'].removesuffix(' | WiBo Health')}
+
+for k in ('foods', 'supplements'):
     ps = [p for p in pages.values() if p['kind'] == k]
     tl = [len(p['title']) for p in ps]
     dl = [len(p['desc']) for p in ps]
-    report(f'{k}: titles over 60 characters', sum(x > 60 for x in tl))
-    report(f'{k}: descriptions over 160 characters', sum(x > 160 for x in dl))
-    report(f'{k}: titles outside {tmin}-{tmax} / descriptions outside 125-155', (sum(not tmin <= x <= tmax for x in tl), sum(not 125 <= x <= 155 for x in dl)),
-           blocking=False)
+    report(f'{k}: titles over 60 characters (information)', sum(x > 60 for x in tl), blocking=False)
+    report(f'{k}: descriptions over 160 characters (information)', sum(x > 160 for x in dl), blocking=False)
+    cut = [(f, pages[f]['title']) for f in idx if pages[f]['kind'] == k and pages[f]['title'] not in APPROVED_TITLES
+           and cut_name(pages[f]['title'], h1_text(pages[f]['src']))]
+    report(f'{k}: computed titles with a cut-off name', len(cut), detail=cut[:5])
+    report(f'{k}: approved titles that name the food differently from the <h1> (information)',
+           sum(1 for f in idx if pages[f]['kind'] == k and pages[f]['title'] in APPROVED_TITLES
+               and cut_name(pages[f]['title'], h1_text(pages[f]['src']))), blocking=False)
+    report(f'{k}: empty titles / descriptions', sum(1 for p in ps if not p['title'].strip() or not p['desc'].strip()))
     R[f'{k}: title / description length (min-median-max)'] = (
         f'{min(tl)}-{statistics.median(tl)}-{max(tl)} / {min(dl)}-{statistics.median(dl)}-{max(dl)}', None)
     dup_t = [t for t, c in collections.Counter(p['title'] for p in ps).items() if c > 1]

@@ -15,7 +15,7 @@ CARE = ('Behöver du sjukvårdsrådgivning? Kontakta din vårdcentral eller ring
 
 SITE_PAGES_SV = [
     dict(
-        key='doctor', slug='dr-wassim-habib', legacy='/doctor.html', kind='profile', modified='2026-10-23',
+        key='doctor', slug='dr-wassim-habib', legacy='/doctor.html', kind='profile', modified='2026-10-23T00:00:00+02:00',
         title='Dr. Wassim Habib – Grundare, WiBo Health',
         h1='Dr. Wassim Habib', crumb='Dr. Wassim Habib',
         desc='Dr. Wassim Habib är grundare av WiBo Health och granskar det medicinska innehållet på WiBo Health och i boodi-appen.',

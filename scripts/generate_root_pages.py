@@ -22,7 +22,7 @@ import json
 import re
 import subprocess
 import sys
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -35,6 +35,7 @@ from generate_food_pages import JOB_TITLE, replace_sitemap_block  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 SITE = site_urls.SITE
 TODAY = date.today().isoformat()
+NOW = datetime.now().astimezone().isoformat(timespec='seconds')
 ARABIC = re.compile(r'[؀-ۿ]')
 LANG_NAME = {'ar': 'العربية', 'en': 'English', 'nl': 'Nederlands', 'sv': 'Svenska'}
 OG_LOCALE = {'ar': 'ar_AR', 'en': 'en_US', 'nl': 'nl_NL', 'sv': 'sv_SE'}
@@ -169,8 +170,15 @@ def alternates(master):
 
 
 def git_date(path):
-    out = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', path], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    return out or TODAY
+    """YYYY-MM-DD of the last commit of a file: the sitemap <lastmod>."""
+    return git_datetime(path)[:10]
+
+
+def git_datetime(path):
+    """Full ISO 8601 date-time with offset of the last commit of a file (2026-11-23T17:24:51+01:00): JSON-LD
+    dateModified. Google's ProfilePage rejects a bare date ("Invalid datetime value", 24 Nov 2026)."""
+    out = subprocess.run(['git', 'log', '-1', '--format=%cI', '--', path], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    return out or NOW
 
 
 def text_of(fragment):
@@ -192,7 +200,7 @@ def schema(master, lang, title, desc, h1):
                  'collection': 'CollectionPage', 'article': 'MedicalWebPage', 'app': 'WebPage', 'webpage': 'WebPage'}[kind]
     node = {"@type": page_type, "@id": url + '#webpage', "url": url, "name": title, "description": desc,
             "inLanguage": lang, "isPartOf": {"@id": f"{SITE}/#website"}, "publisher": {"@id": f"{SITE}/#organization"},
-            "primaryImageOfPage": {"@type": "ImageObject", "url": image}, "dateModified": git_date(master.lstrip('/') or 'index.html')}
+            "primaryImageOfPage": {"@type": "ImageObject", "url": image}, "dateModified": git_datetime(master.lstrip('/') or 'index.html')}
     graph = [node, org]
     if kind == 'home':
         graph.append({"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "WiBo Health",

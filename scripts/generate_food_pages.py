@@ -24,6 +24,7 @@ from pathlib import Path
 import food_sv as FSV
 import site_urls
 import food_meta
+import page_lastmod
 
 GA_TAG = """    <!-- Google tag (gtag.js) with Consent Mode v2: everything stays denied until the visitor accepts (js/consent.js) -->
     <script>
@@ -1216,9 +1217,9 @@ def fit_title(name, lang):
     for nm in dict.fromkeys((name, short, *cuts)):
         if len(nm + suf) <= TITLE_HARD_MAX:
             return nm + suf
-    while len(words) > 1 and len(' '.join(words) + suf) > TITLE_HARD_MAX:
-        words.pop()
-    return ' '.join(words).rstrip(' ,،-–&') + suf
+    # nothing fits in TITLE_HARD_MAX: the whole name (without its bracket) and a longer title, never a name cut word
+    # by word ("Turkse lams sish kebab van de", "Originele Wiener schnitzel van" until 2026-12-02)
+    return short + suf
 
 
 # "Read also": the medical guides that belong to a food, in the reader's language (titles as published, without
@@ -1770,9 +1771,12 @@ def dir_url(kind, lang, absolute=True):
 
 
 # Sitemaps (2026-11-23): one file per section, so each can be followed in Search Console; sitemap.xml is the index.
-# date of the last change to the text of every food page (2026-11-23: new titles/descriptions and the key-numbers block);
-# sitemap <lastmod> = the newer of this and the food's review date
-PAGE_CONTENT_CHANGED = '2026-11-23'
+# <lastmod> of a food page = the day its content last changed (scripts/page_lastmod.py, 2026-12-02), not a fixed date
+# stamped on every page.
+# The 8 foods of the CTR pilot of 2026-11-05 (paella, nectarine, focaccia, pad thai, rice pudding, polenta, lychee,
+# bok choy) keep the titles and descriptions they ranked with on 4 November 2026: their pilot title/desc overrides
+# are ignored (restored 2026-12-02). Their approved lead, tips and FAQ still apply.
+CTR_PILOT_2026_11_05 = {154, 180, 230, 346, 355, 368, 387, 444}
 SITEMAP_FILES = {
     'ROOT-PAGES': 'sitemap-pages.xml', 'CALCULATOR-PAGES': 'sitemap-pages.xml', 'DIRECTORY-PAGES': 'sitemap-pages.xml',
     'ARTICLE-PAGES': 'sitemap-articles.xml', 'FOOD-PAGES': 'sitemap-foods.xml', 'SUPPLEMENT-PAGES': 'sitemap-supplements.xml',
@@ -1924,21 +1928,22 @@ def build(food, lang, ctx):
             desc = bu['desc_na_low'].format(name=name, kcal=kcal, protein=protein)
     # a doctor-approved introduction replaces the computed lead (the numbers stay in the cards and table)
     lead = ctx['overrides'].get(str(food['id']), {}).get('lead', {}).get(lang) or lead
-    # <title> 45-58 characters and description 125-155 from the food's numbers (rule of 2026-11-23, scripts/food_meta.py);
-    # also used for og: and JSON-LD. The older per-food title/desc overrides are no longer used.
+    # <title> and meta description as they ranked before 23 November 2026 (restored 2026-12-02): the full name plus the
+    # full keyword suffix (fit_title), approved per-food titles/descriptions first; also used for og: and JSON-LD.
+    # The short 45-58 rule of 2026-11-23 (food_meta.title/desc) cut 2,044 names ("Beef: ..." for beef shawarma) and
+    # dropped the search words (calories, nutrition facts); food_meta is kept for nearest() and the key-numbers block.
+    ov = {} if food['id'] in CTR_PILOT_2026_11_05 else ctx['overrides'].get(str(food['id']), {})
+    title = fit_title(name, lang)
+    title_override = ov.get('title', {}).get(lang)
+    # "title_full": true keeps a long, keyword-rich approved title exactly as written, brand included
+    if title_override and ov.get('title_full'):
+        title = title_override
+    else:
+        title = fit_override_title(title_override) if title_override else title
+    desc = ov.get('desc', {}).get(lang) or desc
     group_peers = [ctx['foods'][i] for i, (pg, _) in PILOT.items() if pg == group]
     near = food_meta.nearest(food, group_peers)
     near_name = lambda f: f[lang] or f['en']
-    unit = qty
-    if has_gi:
-        mode, meta_v = 'gi', dict(gi=gi, level=lv[lvl], gl=fmt(gl))
-    elif food['avail'] < 5 and not unavailable:
-        mode, meta_v = 'lowcarb', {}
-    else:
-        mode, meta_v = 'nogi', {}
-    meta_v.update(kcal=kcal, protein=protein, avail=avail, pk=round(food['kcal'] * p_factor), p=portion, u=unit)
-    title = food_meta.title(mode, lang, name, taken=ctx.setdefault('titles_taken', {}).setdefault(lang, set()), **meta_v)
-    desc = food_meta.desc(mode, lang, name, near_name(near[0]) if near else None, **meta_v)
 
     # -------- FAQ: only doctor-approved questions (2026-11-23). The computed questions only repeated the numbers of
     # the tables above in the same sentence on every page (name and figures swapped), so they are no longer added.
@@ -2368,12 +2373,19 @@ def main():
         only = [int(x) for x in sys.argv[sys.argv.index('--only') + 1].split(',')]
         assert set(only) <= set(PILOT), f'unknown food ids: {set(only) - set(PILOT)}'
     written = 0
+    manifest, lastmods = page_lastmod.Manifest(), {}
     for fid in (only or PILOT):
         for lang in langs_of(fid):
             out = ROOT / (f'foods/{slugs[fid]}.html' if lang == 'ar' else f'{lang}/foods/{slugs[fid]}.html')
             out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(mark_english_links(build(foods[fid], lang, ctx), lang), encoding='utf-8', newline='\n')
+            page = mark_english_links(build(foods[fid], lang, ctx), lang)
+            out.write_text(page, encoding='utf-8', newline='\n')
+            # sitemap <lastmod> = when this page's content last changed (scripts/page_lastmod.py), never older than
+            # the food's review date
+            floor = max(FSV.REVIEWED, NAMED_REVIEW.get(fid, '')) if lang == SV else review_date(fid)
+            lastmods[fid, lang] = manifest.lastmod(page_url(slugs[fid], lang), page, floor)
             written += 1
+    manifest.save()
     if only:
         print(f'pages written: {written} ({len(only)} foods, --only)')
         print('script versions in foods.html / food-details.html:', stamp_script_versions())
@@ -2391,9 +2403,7 @@ def main():
     block = []
     for fid in PILOT:
         for lang in langs_of(fid):
-            lastmod = max(FSV.REVIEWED, NAMED_REVIEW.get(fid, '')) if lang == SV else review_date(fid)
-            lastmod = max(lastmod, PAGE_CONTENT_CHANGED)   # the last change to the page text itself (titles, key numbers)
-            block += ['  <url>', f'    <loc>{page_url(slugs[fid], lang)}</loc>', f'    <lastmod>{lastmod}</lastmod>',
+            block += ['  <url>', f'    <loc>{page_url(slugs[fid], lang)}</loc>', f'    <lastmod>{lastmods[fid, lang]}</lastmod>',
                       '    <changefreq>monthly</changefreq>', '    <priority>0.7</priority>']
             block += [f'    <xhtml:link rel="alternate" hreflang="{l}" href="{page_url(slugs[fid], l)}"/>' for l in langs_of(fid)]
             block += [f'    <xhtml:link rel="alternate" hreflang="x-default" href="{page_url(slugs[fid], "en")}"/>', '  </url>']
