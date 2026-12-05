@@ -4431,5 +4431,777 @@ sv=dict(
     ),
 )
 
-ARTICLES = [SUGAR_FREE_CEREALS, PREDIABETES, GESTATIONAL_DIABETES, FATTY_LIVER_GUIDE, HYPERTENSION_INSULIN, FRUCTOSE, INSULIN_RESISTANCE_SV,
+SUGAR_GATES_CSS = """
+        .refs-fold { background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-md); margin: 26px 0 14px; }
+        .refs-fold summary { cursor: pointer; padding: 12px 16px; font-weight: 800; color: var(--text-muted); list-style: none; }
+        .refs-fold summary::-webkit-details-marker { display: none; }
+        .refs-fold[open] summary { border-bottom: 1px solid var(--border-color); }
+        .refs-fold .ref-list { padding: 12px 16px 6px; padding-inline-start: 34px; }
+        .glossary-wrap { overflow-x: auto; margin: 12px 0 10px; }
+        .glossary-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+        .glossary-table th, .glossary-table td { padding: 9px 12px; border-bottom: 1px solid var(--border-color); text-align: start; vertical-align: top; }
+        .glossary-table th { color: var(--primary); font-weight: 800; background: rgba(16, 185, 129, 0.06); }
+        .glossary-table td[dir="ltr"] { text-align: left; font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glossary-table th:last-child { text-align: left; }
+        .glossary-fold .glossary-body { padding: 12px 16px 6px; }
+        .glossary-fold .glossary-body p { color: var(--text-muted); }
+"""
+
+# Sixth signed article (5 December 2026): the sugar gates and insulin resistance. Copy = the approved docx (4 languages),
+# converted verbatim (bold/italic/lists/emoji kept); its own italic disclaimer line replaced by the standard grey box (user).
+# Byline exactly as in the file, no role (user 2026-12-05); schema keeps JOB_TITLE. Glossary table in Arabic only.
+# Internal links wrap existing words only (user-approved list).
+SUGAR_GATES = dict(
+    hubs=['diabetes'],
+    thumb='sugar-gates-insulin-resistance-thumb.webp', thumb_size=(640, 360), thumb_2x=('sugar-gates-insulin-resistance-cover.webp', 1200),
+    slugs=dict(ar='sugar-gates-insulin-resistance', en='sugar-gates-insulin-resistance', nl='suikerpoorten-insulineresistentie',
+               sv='sockerportar-insulinresistens'),
+    hero='sugar-gates-insulin-resistance-cover.webp', hero_size=(1200, 670),
+    published='2026-12-05', modified='2026-12-05',
+    references=[
+        'Navale AM, Paranjape AN. Glucose transporters: physiological and pathological roles. Biophysical Reviews, 2016.',
+        'Wasserman DH. Four grams of glucose. Am J Physiol Endocrinol Metab, 2009.',
+        'Mergenthaler P, et al. Sugar for the brain: the role of glucose in physiological and pathological brain function. Trends in Neurosciences, 2013.',
+        'Stanford KI, Goodyear LJ. Exercise and type 2 diabetes: molecular mechanisms regulating glucose uptake in skeletal muscle. Advances in Physiology Education, 2014.',
+        'Richter EA. Is GLUT4 translocation the answer to exercise-stimulated muscle glucose uptake? Am J Physiol Endocrinol Metab, 2021.',
+        'Sylow L, et al. Exercise-stimulated glucose uptake: regulation and implications for glucose homeostasis. Nature Reviews Endocrinology, 2017.',
+        'Ghezzi C, Loo DDF, Wright EM. Physiology of renal glucose handling via SGLT1, SGLT2 and GLUT2. Diabetologia, 2018.',
+        'Shepard BD, Pluznick JL. Saving the sweetness: renal glucose handling in health and disease. Am J Physiol Renal Physiol, 2017.',
+        'Karamanou M, et al. Milestones in the history of diabetes mellitus: the main contributors. World Journal of Diabetes, 2016.',
+        'Samuel VT, Shulman GI. The pathogenesis of insulin resistance: integrating signaling pathways and substrate flux. Journal of Clinical Investigation, 2016.',
+        'Samuel VT, Shulman GI. Integrating mechanisms for insulin resistance: common threads and missing links. Cell, 2012.',
+        'Donga E, et al. A single night of partial sleep deprivation induces insulin resistance in multiple metabolic pathways in healthy subjects. J Clin Endocrinol Metab, 2010.',
+        'Reynolds AN, et al. Advice to walk after meals is more effective for lowering postprandial glycaemia in type 2 diabetes mellitus than advice that does not specify timing. Diabetologia, 2016.',
+        'NIDDK. Insulin Resistance & Prediabetes.',
+        'Cleveland Clinic. Insulin Resistance.',
+        'CDC. National Diabetes Prevention Program.',
+    ],
+    named_author=True,
+    article_schema=True,
+    refs_folded=True,
+    extra_css=SUGAR_GATES_CSS,
+    content=dict(
+ar=dict(
+ title='مقاومة الإنسولين: ماذا يحدث للسكر بعد أن تأكله؟',
+ h1='رحلة عجيبة جوّا جسمك: بوابات السكر وكيف بتصير مقاومة الإنسولين',
+ crumb='بوابات السكر ومقاومة الإنسولين',
+ summary='رحلة ممتعة داخل جسم الإنسان نتعرّف فيها على بوابات السكر: أين توجد وكيف تعمل، وكيف تحدث مقاومة الإنسولين، وما الخطوات البسيطة في نمط الحياة التي تساعد على التخفيف منها.',
+ cat='السكري ومتلازمة الأيض',
+ desc='رحلة ممتعة داخل جسم الإنسان نتعرّف فيها على بوابات السكر: أين توجد وكيف تعمل، وكيف تحدث مقاومة الإنسولين، وما الخطوات البسيطة في نمط الحياة التي تساعد على التخفيف منها.',
+ hero_alt='شابة تشرب كوباً من الكولا المثلّجة على الشاطئ في يوم صيفي',
+ about=['Insulin resistance', 'Glucose transporters', 'Blood glucose regulation', 'Type 2 diabetes prevention'],
+ byline='إعداد: د. وسيم حبيب',
+ refs_label='المصادر · عرض المصادر ▾',
+ disclaimer='<strong>ملاحظة توعية:</strong> هذا المقال للتوعية العامة بالتغذية ونمط الحياة، ولا يغني عن استشارة الطبيب.',
+ body='''            <h2 class="section-title"><i class="fas fa-rocket"></i> <span>يالله، اربطوا الأحزمة!</span></h2>
+            <p>يالله شباب وصبايا، اربطوا الأحزمة وشدّوا الهمّة، لنبدأ رحلتنا العجيبة جوّا جسم الإنسان، ونشوف عظمة الخالق بالتكوين.</p>
+            <p>اليوم ما رح نروح لا على بحر ولا على جبل. رح نصغّر حالنا لحد ما نصير قد حبة سكر، ونفوت مع اللقمة لجوّا الجسم.</p>
+            <p>ورفيقتنا بالرحلة حبة سكر صغيرة وشاطرة اسمها «سُكّرة». سُكّرة هي <strong><em>الغلوكوز</em></strong>، يعني سكر العنب، وهي الوقود الأساسي اللي بيشتغل عليه جسمنا.</p>
+            <p>بس في مشكلة صغيرة: سُكّرة ما بتقدر تفوت على أي خلية متل ما بدها. كل خلية إلها حيط، والحيط إلو أبواب، وكل باب إلو قصة.</p>
+            <p>هالأبواب منسمّيها «<strong><em>بوابات السكر</em></strong>»، وهي موضوع رحلتنا اليوم. رح نعرف وين موجودة، وكيف بتفتح وبتسكّر، ومين معه مفتاحها.</p>
+            <p>وبآخر الرحلة رح نزور حارة فيها مشكلة: بوابات صارت «طرشة» وما عاد تسمع الجرس منيح. هالحالة اسمها <strong><em>مقاومة الإنسولين</em></strong>، ورح نفهمها خطوة خطوة.</p>
+            <p>جاهزين؟ تأكدوا إنو معكم مي، لأنو الطريق طويل… ومليان سكاكر.</p>
+
+            <h2 class="section-title"><i class="fas fa-door-open"></i> <span>المحطة الأولى: ليش السكر بيحتاج بوابة؟</span></h2>
+            <p>السكر ما بيقدر يفوت على الخلية لحالو، لأنو حيطها مصنوع من طبقة دهنية، والسكر بيحب المي مش الدهن.</p>
+            <p>تخيلوا الزيت والمي بصحن السلطة: ما بيختلطوا مهما خلطتوا. وهيك سُكّرة مع حيط الخلية، لو ضلّت تخبط راسها فيه سنة كاملة ما رح تفوت.</p>
+            <p>وليش أصلاً بدها تفوت؟ أنا رح قلّكم ليش: لأنو جوّا كل خلية في معامل صغيرة بتحرق السكر وبتطلّع منه طاقة، متل المحرك اللي بيحرق البنزين. يعني إذا ما فاتت سُكّرة، المحرك بيضل واقف.</p>
+            <p>يعني لازم باب. وسبحان الله، الخالق أعطى الخلايا نوعين من البوابات، وكل نوع إلو شغلته:</p>
+            <ul class="check-list">
+                <li><strong>البوابات العادية:</strong> بتشتغل متل الزحليطة. السكر بيتزحلق فيها من المكان الزحمة للمكان الفاضي، بلا ما يدفع ولا قرش ولا يصرف طاقة. ورح نعطيها أرقام: بوابة ١ و٢ و٣ و٤ و٥، وكل رقم إلو مكانه بالجسم.</li>
+                <li><strong>البوابات المزدوجة:</strong> هاي ما بتفتح للسكر إلا إذا إجا معه رفيق، والرفيق هو <strong><em>الصوديوم</em></strong>، نفس العنصر اللي بملح الطعام. متل المطعم اللي كاتب على بابه «خاص بالعائلات»: ممنوع حدا يفوت لحالو! ورح <strong><em>نسميها المزدوجة ١ والمزدوجة ٢.</em></strong></li>
+            </ul>
+            <p>والفرق المهم بيناتهن: البوابات العادية بتمشي مع التيار بس. أما المزدوجة، فبفضل رفيقها، بتقدر تسحب السكر لجوّا حتى لو كان جوّا الخلية سكر أكتر من برّاها. يعني بتسبح عكس التيار.</p>
+            <p>خلّوا هالفكرة ببالكم، لأنو رح نشوف كل بوابة بمكانها الحقيقي. وأول محطة… فمّك.</p>
+            <figure class="article-figure">
+                <img src="/images/sugar-gates-inside-the-cell.webp" alt="رسم توضيحي لبوابات السكر في جدار الخلية: حبات سكر تنزلق عبر بوابة عادية، وحبة سكر تدخل بوابة مزدوجة مع رفيقين من الملح" width="1200" height="670" loading="lazy" decoding="async">
+            </figure>
+
+            <h2 class="section-title"><i class="fas fa-utensils"></i> <span>المحطة التانية: من اللقمة للأمعاء</span></h2>
+            <p>رحلة سُكّرة بتبدأ بالفم، بس فوتتها الحقيقية للدم بتصير بالأمعاء الدقيقة، من بابين: باب للدخول وباب للخروج.</p>
+            <p>لما تاكل <a href="{food:pita-bread}">خبزة</a> أو صحن <a href="{food:white-rice}">رز</a>، إنت ما عم تاكل سُكّرة لحالها. <strong><em>النشا</em></strong> عبارة عن عقد طويل، وكل حبة فيه هي سُكّرة ماسكة إيد أختها.</p>
+            <p>من أول لقمة، اللعاب بيبلّش يقصّ هالعقد. وبالأمعاء بيكمّل الشغل عصير البنكرياس وإنزيمات ملزوقة على حيط الأمعاء، لحد ما تصير كل حبة لحالها.</p>
+            <p>جرّبوا هالتجربة: امضغوا لقمة خبز دقيقة كاملة بلا ما تبلعوها. رح تحسّوا إنها صارت حلوة شوي! هاد اللعاب عم يقصّ عقد النشا لحبات سكر قدّام عيونكم، أو بالأحرى قدّام لسانكم🤪.</p>
+            <p>وعلى فكرة، السكر الأبيض اللي بتحطه بالشاي هو حبتين ماسكين إيد بعض: سُكّرة وبنت خالتها فركتوزة (<strong><em><a href="/articles/fructose-fruit-vs-processed-sugar.html">الفركتوز</a></em></strong>)، يعني سكر الفواكه. وسكر الحليب كمان حبتين: سُكّرة وغالاكتوزة (<strong><em>الغالاكتوز</em></strong>).</p>
+            <p>حيط الأمعاء الدقيقة مش أملس أبداً. مليان طيّات وأصابع صغيرة اسمها <strong><em>الخملات</em></strong>، متل سجادة وبرها طويل، وهيك بتكبر المساحة اللي بتمتص الأكل كتير.</p>
+            <p>على وجه الخلية اللي بيطلّ على الأكل، واقفة البوابة المزدوجة ١. هي بتسحب سُكّرة ومعها حبتين صوديوم، يعني مرافقين مش واحد! وبتدخّل كمان غالاكتوزة من نفس الباب.</p>
+            <p>أما فركتوزة فإلها بابها الخاص: بوابة ٥، بوابة سكر الفواكه.</p>
+            <p>وبعد ما يفوتوا كلهم على الخلية، بيطلعوا من الطرف التاني للدم عن طريق بوابة ٢. يعني فوتة من باب، وطلعة من باب.</p>
+            <p><strong>معلومة على الطريق:</strong> لما سُكّرة بتفوت مع الصوديوم، المي بتلحقهم. وهاد السر ورا محلول الجفاف اللي فيه سكر وملح سوا: الاتنين بيساعدوا الأمعاء تشرب المي أسرع.</p>
+            <p>ومن الأمعاء، سُكّرة ما بتروح على أي مكان بدها ياه. بتمشي مع الدم الجاي من الأمعاء، وهالدم بيمرق أول شي على الكبد، بطريق سريع خاص اسمه <strong><em>الوريد البابي</em></strong>. يالله، عالكبد🏃🏻‍♂️!</p>
+
+            <h2 class="section-title"><i class="fas fa-warehouse"></i> <span>المحطة التالتة: الكبد، مونة الجسم</span></h2>
+            <p>الكبد هو مخزن السكر بالجسم، وبوابته بتفتح بالاتجاهين: بتدخّل السكر بعد الأكل، وبتطلّعه وقت الجوع.</p>
+            <p>بتعرفوا المونة؟ مرطبانات <a href="{food:syrian-makdous}">المكدوس</a> والمربى اللي منخزّنها بالصيف لنعيش منها بالشتوية. الكبد بيعمل نفس الشي بالضبط مع سُكّرة.</p>
+            <p>بعد الأكل، لما الدم بيكون مليان سكر، سُكّرة بتفوت على الكبد من بوابة ٢. هاي بوابة عريضة، بتمرّق السكر بالاتجاهين حسب الحاجة.</p>
+            <p>جوّا الكبد، حبات السكر بتنربط ببعض وبتصير مخزون اسمه <strong><em>الغليكوجين</em></strong>. يعني الكبد بيعمل من السكر عقد جديد، بس هالمرة للتخزين.</p>
+            <p>طيب وبالليل، وإنت نايم وما عم تاكل شي؟ هون الكبد بيفتح المونة. بيفرط الغليكوجين وبيرجّع سُكّرة على الدم من نفس البوابة، لحتى ما يجوع دماغك وإنت بسابع نومة.</p>
+            <p>وإذا طوّلت الصيام، الكبد ما بيستسلم. بيصير يصنع سكر جديد من مواد تانية بالجسم، متل ستّ البيت الشاطرة اللي بتطبخ أطيب طبخة من اللي بالبراد.</p>
+            <p>بس مين بيقول للكبد إيمتى يخزّن وإيمتى يفتح المونة؟ في هرمونين متل المفتاحين: <strong><em>الإنسولين</em></strong> بيقلّه «خزّن»، و<strong><em>الغلوكاغون</em></strong> بيقلّه «طلّع». والاتنين جايين من المحطة اللي رايحين عليها هلق.</p>
+
+            <h2 class="section-title"><i class="fas fa-tower-observation"></i> <span>المحطة الرابعة: البنكرياس، غرفة المراقبة</span></h2>
+            <p>البنكرياس هو اللي بيراقب السكر بالدم، بيبعت الإنسولين لما يعلى السكر، والغلوكاغون لما ينزل.</p>
+            <p>البنكرياس غدة مخبّاية ورا المعدة، وعندها شغلتين. شغلة إنها تبعت عصير هضم للأمعاء<strong><em> (وهاد إلو مقال لحالو قريباً، لأنو موضوع مهم كتير وفيه تشويق أكتر)،</em></strong> وشغلة إنها تبعت هرمونات للدم<strong><em>.</em></strong></p>
+            <p>خلايا الهرمونات قاعدة بمجموعات صغيرة اسمها <strong><em>جزر لانغرهانس</em></strong>، متل جزر صغيرة مرشوشة ببحر. وبكل جزيرة في نوعين من الموظفين المهمين:</p>
+            <ul class="check-list">
+                <li><strong>خلايا بيتا:</strong> بتصنع الإنسولين، الهرمون اللي بيعلن: «إجا سكر، يالله فوّتوه وخزّنوه».</li>
+                <li><strong>خلايا ألفا:</strong> بتصنع الغلوكاغون، اللي بيعلن: «السكر نزل، يا كبد طلّع من المونة».</li>
+            </ul>
+            <p>وكيف خلايا بيتا بتعرف قديش في سكر؟ عندها بوابات بتخلّي السكر يفوت عليها حسب كميته بالدم. كل ما فات سكر أكتر، بتفهم إنو الدم مليان، وبتطلّع إنسولين أكتر.</p>
+            <p>طيب شو بيعمل الإنسولين بالضبط؟ تخيلوه ساعي بريد بيمرق على البيوت وبيدق الأجراس. على وجه كتير من الخلايا في جرس خاص فيه، اسمه <strong><em>مستقبل الإنسولين</em></strong>.</p>
+            <p>لما الإنسولين بيدق هالجرس، بتوصل رسالة لجوّا الخلية: «فتحوا البوابات، إجت سُكّرة». يعني الإنسولين مش هو البوابة، هو اللي بيعطي الأمر بفتحها بالمحلات اللي بتستنى أمر.</p>
+            <p>وبين الإنسولين والغلوكاغون، السكر بالدم بيضل بميزان دقيق. سبحان الله، كل السكر اللي بيدور بدم إنسان وزنه ٧٠ كيلو هو <strong><em>بحدود ٤ غرامات، يعني تقريباً معلقة صغيرة</em></strong>!</p>
+            <p>ومش كل المحلات بتستنى ساعي البريد. في محلات بوابتها مفتوحة طول الوقت، وهي محطتنا الجاية.</p>
+
+            <h2 class="section-title"><i class="fas fa-brain"></i> <span>المحطة الخامسة: الدماغ وكريات الدم الحمرا</span></h2>
+            <p>الدماغ وكريات الدم الحمرا ما بيستنوا إذن الإنسولين. بواباتهن مفتوحة طول الوقت، لأنو ما بيتحملوا يجوعوا ولا دقيقة.</p>
+            <p>أهلاً وسهلاً بالدماغ، مدلّل العيلة. وزنه حوالي ٢٪ بس من وزن الجسم، بس بيصرف <strong><em>حوالي ٢٠٪ من الطاقة</em></strong> اللي بياخدها الجسم من السكر. يعني خُمس الطاقة بيروح لعضو زغير براسنا!</p>
+            <p>قبل ما توصل سُكّرة للدماغ، لازم تمرق على حاجز تفتيش اسمه <strong><em>الحاجز الدموي الدماغي</em></strong>. هاد الحاجز بيحمي الدماغ من أي شي غريب ماشي بالدم.</p>
+            <p>على هالحاجز واقفة بوابة ١، وهي شغّالة على طول وبتمرّق السكر بلا إنسولين. وبعد الحاجز، الخلايا العصبية نفسها عندها بوابتها الخاصة: بوابة ٣.</p>
+            <p>بوابة ٣ إلها ميزة حلوة كتير: بتلقط السكر حتى لو كان قليل بالدم، متل المغناطيس. يعني حتى بوقت الشح، الدماغ بياخد حصته قبل غيره.</p>
+            <p>ولهيك لما السكر ينزل كتير، أول واحد بيعطي إنذار هو الدماغ: دوخة، تشويش، وقلة تركيز.</p>
+            <p>وعلى فكرة، الخالق أعطى الدماغ خطة احتياط. إذا طوّل الجوع كتير، الكبد بيصنع من الدهون وقود بديل، والدماغ بيصير ياخد منه جزء من طاقته لحتى يمرق الوقت الصعب.</p>
+            <p>وبطريقنا بالدم، منمرق على كريات الدم الحمرا، شاحنات الأكسجين. هالكريات ما فيها <strong><em>محركات الطاقة</em></strong> اللي بتحرق الدهون، فما بتعرف تشتغل إلا على السكر<strong><em>. (هالكريات ضحّت بأعز ما تملك، محركات الطاقة تبعها، منشان حضرتك إنت، لتقدر تحمل أوكسجين أكتر وتوصّلو لخلاياك كامل، بلا ما تصرف منه ولا نَفَس. وآاااه لو تعرفوا كل سيجارة بتدخنوها شو بتعمل فيها 🚬 😱.. كمان رح يكون مقال عن هاد الموضوع قريباً)</em></strong> </p>
+            <p>وهي كمان بوابتها بوابة ١، مفتوحة على طول وبلا إذن من حدا. سبحان الله، كل عضو أخد البوابة اللي بتناسب شغلته بالضبط.</p>
+
+            <h2 class="section-title"><i class="fas fa-dumbbell"></i> <span>المحطة السادسة: العضلات والدهون، البوابات المخبّاية</span></h2>
+            <p>العضلات هي أكبر زبون للسكر بعد الأكل، وبواباتها مخبّاية جوّا الخلية لحتى يجي الإنسولين أو تجي الحركة.</p>
+            <p>هلق وصلنا لأكبر سوق بالجسم. بعد الوجبة، العضلات هي اللي بتسحب الحصة الأكبر من السكر اللي بالدم.</p>
+            <p>بس هون في شي غريب. بوابة ٤، بوابة العضلات والدهون، مش قاعدة على وجه الخلية. هي مخبّاية جوّا الفاترينا (النيش) تبع الخلية، واسمها <strong><em>الحويصلات</em></strong>.</p>
+            <p>متل الصحون والكاسات اللي معروضين بالفاترينا، وممنوع حدا يستخدمهن بأمر من الست الوالدة، وما بيطلعوا إلا للضيوف. والضيف هون سُكّرة، والإنسولين هو اللي بيدق الباب وبيقول: «إجوا الضيوف».</p>
+            <p>لما يدق الإنسولين جرس الخلية، بينفتح النيش، وبتطلع البوابات لوجه الخلية وبتتركّب بالحيط. وهيك بيزيد دخول السكر لحد عشر أو عشرين ضعف.</p>
+            <p>ولما بيروح الإنسولين، البوابات بترجع عالنيش. سبحان الله، نظام بيفتح وبيسكّر حسب الحاجة بالضبط.</p>
+            <p><strong>وهون أحلى سر بكل الرحلة:</strong> <strong><em>الحركة بتفتح نفس البوابات بلا إنسولين!</em></strong> لما العضلة بتشتغل، بتطلّع البوابات لحالها، كأنو صاحب البيت فتح الباب قبل ما حدا يدق.</p>
+            <p>وخلال الرياضة، العضلة ممكن تسحب سكر <strong><em>لحد ١٠٠ ضعف</em></strong> أكتر من وقت الراحة. وبعد الرياضة، بتضل العضلة «سمّيعة» للإنسولين لساعات طويلة، وممكن ليوم أو يومين.</p>
+            <p>ومع الرياضة المنتظمة، العضلة بتصنع بوابات أكتر من الأساس. يعني بتكبّر باب المحل وبتزيد عدد الموظفين.</p>
+            <p>والعضلات كمان بتخزّن سكر على شكل غليكوجين، بس هي شوي أنانية: مخزونها إلها وحدها، وما بترجّعه على الدم متل ما بيعمل الكبد.</p>
+            <p>وعلى الطريق، الخلايا الدهنية كمان عندها بوابة ٤ وبتسمع كلام الإنسولين. بتسحب السكر الزايد وبتحوّله لدهن مخزّن لوقت الحاجة.</p>
+            <p>بس انتبهوا: الخلايا الدهنية مش مخزن ساكت. لما تنفخ كتير، بتصير تبعت إشارات بتخرّب على الإنسولين، ورح نرجع لهالقصة بعد شوي.</p>
+
+            <h2 class="section-title"><i class="fas fa-scale-balanced"></i> <span>المحطة السابعة: الكلية، المحاسب اللي ما بيضيّع ولا حبة</span></h2>
+            <p>الكلية بتصفّي السكر مع الدم كل يوم، وبترجّعه كلّه تقريباً بالبوابات المزدوجة، لحد ما يزيد السكر عن قدرتها.</p>
+            <p>آخر محطة بجولة البوابات هي الكلية، وهي المحاسب البخيل بالجسم. بتغسل الدم وبتطلّع الفضلات مع البول، بس ما بتسمح لحبة سكر وحدة تضيع.</p>
+            <p>كل كلية قد قبضة الإيد، وعندنا تنتين. بس شغلهن شغل مصنع كامل ما بيوقف لا ليل ولا نهار.</p>
+            <p>كل يوم، الكليتين بيصفّوا حوالي ١٨٠ لتر من سائل الدم، يعني قد ١٢٠ قنينة مي كبيرة! ومع هالسائل بينصفّى بحدود ١٦٠ غرام سكر باليوم، يعني حوالي ٤٠ معلقة صغيرة.</p>
+            <p>لو ضاع هالسكر، كنا خسرنا طاقة كبيرة كل يوم. وهون بيبلّش شغل البوابات المزدوجة:</p>
+            <ul class="check-list">
+                <li><strong>بأول الأنبوب الكلوي:</strong> المزدوجة ٢ بترجّع الحصة الأكبر، حوالي ٨٠ لـ ٩٠٪ من السكر.</li>
+                <li><strong>بآخر الأنبوب:</strong> المزدوجة ١ بتلقط اللي هرب، متل حارس المرمى.</li>
+                <li><strong>للطلعة على الدم:</strong> بوابة ٢ بالطرف التاني من الخلية، متل بالأمعاء تماماً.</li>
+            </ul>
+            <p>النتيجة؟ بالحالة الطبيعية، <strong><em>أقل من ١٪ من السكر اللي انصفّى بيطلع مع البول</em></strong>. محاسب بيرجّع الفراطة لآخر قرش!</p>
+            <p>بس للمحاسب حدود. إذا علي السكر بالدم كتير، بتصير الكمية أكبر من قدرة البوابات، والزايد بيطلع مع البول.</p>
+            <p><strong>معلومة من التاريخ:</strong> الأطباء الهنود القدماء لاحظوا إنو النمل بيتجمع حول بول بعض المرضى، فسمّوا المرض «<strong><em>البول العسلي</em></strong>». وبعد قرون، كتب ابن سينا عن مرض السكري بكتابه الشهير «<strong><em>القانون في الطب</em></strong>».</p>
+            <p>يعني من آلاف السنين، الناس شافوا بوابات الكلية وهي عم تفيض، قبل ما حدا يعرف إنها موجودة أصلاً.</p>
+
+            <h2 class="section-title"><i class="fas fa-bell-slash"></i> <span>لما الجرس ما عاد ينسمع: كيف بتصير مقاومة الإنسولين</span></h2>
+            <p><a href="{site:/insulin-resistance-calculator.html}">مقاومة الإنسولين</a> يعني خلايا العضلات والكبد والدهون ما عاد تسمع جرس الإنسولين منيح. فبيضل السكر بالدم، وبيضطر البنكرياس يبعت إنسولين أكتر.</p>
+            <p>خلّونا نرجع لساعي البريد. تخيلوا إنو عم يدق الجرس، وصاحب البيت حاطط سماعات وما عم يسمع. الجرس شغّال والإنسولين موجود، بس الرسالة ما عم توصل منيح لجوّا.</p>
+            <p>النتيجة: بوابات أقل بتطلع لوجه الخلية، وسُكّرة بتضل واقفة برّا بالدم عم تستنى حدا يفتحلها.</p>
+            <p>شو بيعمل البنكرياس؟ متل أي ساعي بريد عنيد، بيصير يدق أقوى وأكتر، يعني بيبعت كميات أكبر من الإنسولين.</p>
+            <p>وهون الخدعة: لسنين، <strong><em>ممكن يضل السكر بالتحاليل طبيعي</em></strong>، لأنو البنكرياس عم يغطّي بزيادة الإنسولين. بس ورا الكواليس، القصة عم تكبر بصمت.</p>
+            <p>تخيّلوا «أبو سمير»، موظف مكتب عمره ٤٥ سنة. كل سنة بيعمل تحاليل، وكل سنة السكر طبيعي، فبيقول: «الحمد لله، ما في شي».</p>
+            <p>بس اللي ما بيعرفه إنو بنكرياسه عم يشتغل دبل من سنين، وكرشه عم يكبر بهدوء. وبيوم من الأيام بتطلع النتيجة: <a href="/diabetes/prediabetes.html">مرحلة ما قبل السكري</a>. القصة ما بلّشت هداك اليوم، بلّشت من سنين.</p>
+            <p>ومع الوقت، خلايا بيتا بتتعب، متل موظف عم يشتغل ورديتين لسنين. لما ما عاد تلحّق، بيبلّش السكر يعلى: أول شي <strong><em>مرحلة ما قبل السكري</em></strong>، وبعدين ممكن <strong><em>السكري من النوع التاني</em></strong>.</p>
+            <p>وحتى الكبد بيصير «أطرش». ما عاد يسمع أمر «خزّن ووقّف»، فبيضل يطلّع سكر من المونة حتى وقت ما في داعي.</p>
+            <p><strong>ليش الخلايا بتطرش؟</strong> العلماء لسا عم يدرسوا القصة كاملة، بس في أسباب معروفة:</p>
+            <ul class="check-list">
+                <li><strong><a href="/articles/fatty-liver-and-visceral-fat.html">دهون البطن الزايدة</a>:</strong> هي من أهم الأسباب. لما مخازن الدهن بتمتلي، الدهن بيفيض على أماكن ما إلها، متل الكبد والعضلات، وهناك بيخرّب الأسلاك اللي بتوصّل رسالة الإنسولين.</li>
+                <li><strong>إشارات التهاب خفيفة:</strong> الخلايا الدهنية المنفوخة بتبعت إشارات بتشوّش على الرسالة، متل الوشوشة بخط التلفون.</li>
+                <li><strong>قلة الحركة:</strong> العضلة اللي ما بتشتغل بتنسى كيف تطلّع بواباتها.</li>
+                <li><strong>الأكل المصنّع:</strong> الأكل المليان نشويات مكررة وسكر ودهون مشبعة.</li>
+                <li><strong>قلة النوم:</strong> بإحدى الدراسات، ليلة وحدة من النوم القليل كانت كافية لتخفّف سمع الجسم للإنسولين عند ناس أصحاء.</li>
+                <li><strong>أسباب ما إلنا يد فيها كتير:</strong> الوراثة وتاريخ العيلة، والعمر، وبعض الحالات الهرمونية متل تكيّس المبايض، وبعض الأدوية. والتدخين كمان على اللائحة.</li>
+            </ul>
+            <p><strong>كيف بتعرف؟</strong> <strong><em>بالغالب ما في أعراض أبداً</em></strong>، وهون الخطورة. بس في علامات بتلفت النظر: كرش عم يكبر، أو <strong><em>جلد غامق ومخملي</em></strong> بثنيات الرقبة والإبط، أو زوائد جلدية صغيرة.</p>
+            <p>والطريقة الوحيدة لتعرف أكيد هي التحاليل عند الطبيب، متل <strong><em>السكر الصايم</em></strong> و<strong><em><a href="{site:/hba1c-calculator.html}">السكر التراكمي</a></em></strong>.</p>
+
+            <h2 class="section-title"><i class="fas fa-person-walking"></i> <span>الخبر الحلو: كيف منرجّع البوابات تسمع</span></h2>
+            <p>مقاومة الإنسولين <strong><em>بتتحسّن كتير بتغييرات بسيطة بنمط الحياة</em></strong>. وبرامج تغيير نمط الحياة أثبتت إنها بتقلّل خطر السكري من النوع التاني <strong><em>للنص تقريباً</em></strong>.</p>
+            <p>تذكّروا السر اللي اكتشفناه بمحطة العضلات: في مفتاح تاني للبوابات غير الإنسولين. وهاد المفتاح بإيدك إنت. هاي أهم الأشياء اللي فيك تعملها:</p>
+            <ul class="check-list">
+                <li><strong>حرّك عضلاتك:</strong> التوصيات بتحكي عن <strong><em>١٥٠ دقيقة حركة بالأسبوع</em></strong> على الأقل، يعني نص ساعة بخمس أيام. وتمارين المقاومة بتكبّر العضلة، والعضلة الأكبر مخزن أكبر للسكر. وبما إنو مفعول الحركة بيضل ليوم أو يومين، حتى يوم إي ويوم لا بيفرق.</li>
+                <li><strong>تمشاية صغيرة بعد الأكل:</strong> بدراسة على ناس عندهم سكري من النوع التاني، <strong><em>عشر دقايق مشي بعد كل وجبة</em></strong> نزّلت سكر ما بعد الأكل أكتر من نص ساعة مشي مرة وحدة باليوم. وأكبر فرق كان بعد العشا. يعني بعد صحن <a href="{food:maqluba}">المقلوبة</a>، الكنباية فيها تستنى عشر دقايق!</li>
+                <li><strong>شوية وزن بيفرقوا كتير:</strong> بأكبر دراسة وقاية بهالمجال، <strong><em>خسارة ٥ لـ ٧٪ من الوزن</em></strong> قلّلت فرصة السكري. يعني إذا وزنك ٩٠ كيلو، الحديث عن ٥ أو ٦ كيلو بس، مش عن معجزة.</li>
+                <li><strong>النوم مش رفاهية:</strong> النوم الكافي جزء من الخطة متله متل الأكل والحركة. والسهرة الطويلة على الموبايل إلها حسابها بكرا الصبح.</li>
+                <li><strong>الصحن الذكي:</strong> فيك تخفّف النشويات المكررة والسكر والمشروبات المحلاة، وتزيد الخضرة والفواكه الكاملة والبروتين والأكل المش مصنّع.</li>
+            </ul>
+            <p><strong>وشوية تبديلات صغيرة بالصحن بتفرق كتير:</strong></p>
+            <ul class="check-list">
+                <li>فيك تاكل حبة الفاكهة كاملة بدل ما تشربها <a href="{food:fresh-orange-juice}">عصير</a>، لأنو الألياف بتبطّئ دخول السكر.</li>
+                <li>فيك تبدّل <a href="{food:white-bread}">الخبز الأبيض</a> والرز الأبيض ب<a href="{food:whole-wheat-bread}">الخبز الأسمر</a> و<a href="{food:bulgur}">البرغل</a> من وقت لوقت.</li>
+                <li>فيك تحط مع النشويات بروتين وخضرة، متل اللبن والسلطة جنب صحن <a href="{food:mujadara}">المجدّرة</a>.</li>
+                <li>والمي دايماً أحسن رفيق للأكل من <a href="{food:coca-cola}">المشروبات الغازية المحلاة</a>.</li>
+            </ul>
+            <p>وهون بيجي سؤال مهم: مش كل الأكلات بترفع السكر بنفس السرعة. في أكلة بتطلّع السكر متل الصاروخ، وفي أكلة بتطلّعه على مهل، متل اللي طالع على الدرج.</p>
+            <p>هالشي منقيسه بشي اسمه <strong><em><a href="{site:/glycemic-load-calculator.html}">الحمل السكري</a></em></strong>: يعني قديش الأكلة، بالكمية اللي بتاكلها، رح ترفع السكر بالدم فعلاً. وكل ما كان أقل، كل ما ارتاح البنكرياس وارتاحت البوابات.</p>
+            <p>ومشان ما تضطر تحسبها بإيدك، عم نجهّز تطبيق «ويبو». بتمسح باركود المنتج بالسوبرماركت، وبيعطيك حمله السكري، وإذا كان عالي بيقترحلك بديل أخف. وفيه هدف خاص لمقاومة الإنسولين.</p>
+            <p>تابعوا <a href="{site:/boodi.html}">صفحة ويبو على موقعنا</a> لتعرفوا أول ما ينزل. ولحد هداك الوقت، الدرج أحسن من الصاروخ.</p>
+
+            <h2 class="section-title"><i class="fas fa-flag-checkered"></i> <span>آخر الرحلة</span></h2>
+            <p>وصلنا لآخر محطة. شفنا كيف حبة سكر صغيرة بتمرق على بوابات كتيرة، وكل بوابة مصمّمة لشغلة محددة بالضبط.</p>
+            <p>بوابات مفتوحة على طول للدماغ، وبوابات مخبّاية بالعضلات بتستنى الجرس، وبوابات مزدوجة بالكلية ما بتضيّع ولا حبة. سبحان الله، تصميم دقيق لدرجة إنو معلقة سكر صغيرة بالدم بتضل محسوبة بالغرام.</p>
+            <p>ولما البوابات بتطرش، المفتاح التاني بإيدنا: <strong><em>الحركة، والنوم، والصحن الذكي</em></strong>.</p>
+            <p>فكّوا الأحزمة هلق، وانزلوا على مهل… ويا ريت تطلعوا عالدرج، مش بالمصعد!</p>
+
+            <details class="refs-fold glossary-fold"><summary>قاموس الرحلة ▾</summary>
+            <div class="glossary-body">
+            <p>هاي المصطلحات اللي مرّت بالمقال مع ترجمتها للإنكليزي، بترتيب ظهورها.</p>
+            <div class="glossary-wrap"><table class="glossary-table">
+                <thead><tr><th>بالعربي</th><th>بالإنكليزي</th></tr></thead>
+                <tbody>
+                    <tr><td>الغلوكوز (سكر العنب)</td><td dir="ltr" lang="en">Glucose</td></tr>
+                    <tr><td>بوابات السكر</td><td dir="ltr" lang="en">Glucose transporters</td></tr>
+                    <tr><td>مقاومة الإنسولين</td><td dir="ltr" lang="en">Insulin resistance</td></tr>
+                    <tr><td>حيط الخلية (غشاء الخلية)</td><td dir="ltr" lang="en">Cell membrane</td></tr>
+                    <tr><td>البوابات العادية</td><td dir="ltr" lang="en">Facilitative glucose transporters (GLUTs)</td></tr>
+                    <tr><td>بوابة ١</td><td dir="ltr" lang="en">GLUT1</td></tr>
+                    <tr><td>بوابة ٢</td><td dir="ltr" lang="en">GLUT2</td></tr>
+                    <tr><td>بوابة ٣</td><td dir="ltr" lang="en">GLUT3</td></tr>
+                    <tr><td>بوابة ٤</td><td dir="ltr" lang="en">GLUT4</td></tr>
+                    <tr><td>بوابة ٥</td><td dir="ltr" lang="en">GLUT5</td></tr>
+                    <tr><td>البوابات المزدوجة</td><td dir="ltr" lang="en">Sodium–glucose cotransporters (SGLTs)</td></tr>
+                    <tr><td>المزدوجة ١</td><td dir="ltr" lang="en">SGLT1</td></tr>
+                    <tr><td>المزدوجة ٢</td><td dir="ltr" lang="en">SGLT2</td></tr>
+                    <tr><td>الصوديوم</td><td dir="ltr" lang="en">Sodium</td></tr>
+                    <tr><td>النشا</td><td dir="ltr" lang="en">Starch</td></tr>
+                    <tr><td>اللعاب</td><td dir="ltr" lang="en">Saliva</td></tr>
+                    <tr><td>عصير البنكرياس</td><td dir="ltr" lang="en">Pancreatic juice</td></tr>
+                    <tr><td>الإنزيمات الهاضمة</td><td dir="ltr" lang="en">Digestive enzymes</td></tr>
+                    <tr><td>الفركتوز (سكر الفواكه)</td><td dir="ltr" lang="en">Fructose</td></tr>
+                    <tr><td>السكر الأبيض</td><td dir="ltr" lang="en">Sucrose (table sugar)</td></tr>
+                    <tr><td>سكر الحليب</td><td dir="ltr" lang="en">Lactose</td></tr>
+                    <tr><td>الغالاكتوز</td><td dir="ltr" lang="en">Galactose</td></tr>
+                    <tr><td>الأمعاء الدقيقة</td><td dir="ltr" lang="en">Small intestine</td></tr>
+                    <tr><td>الخملات</td><td dir="ltr" lang="en">Intestinal villi</td></tr>
+                    <tr><td>محلول الجفاف</td><td dir="ltr" lang="en">Oral rehydration solution (ORS)</td></tr>
+                    <tr><td>الوريد البابي</td><td dir="ltr" lang="en">Hepatic portal vein</td></tr>
+                    <tr><td>الكبد</td><td dir="ltr" lang="en">Liver</td></tr>
+                    <tr><td>الغليكوجين</td><td dir="ltr" lang="en">Glycogen</td></tr>
+                    <tr><td>صنع سكر جديد بالكبد</td><td dir="ltr" lang="en">Gluconeogenesis</td></tr>
+                    <tr><td>الإنسولين</td><td dir="ltr" lang="en">Insulin</td></tr>
+                    <tr><td>الغلوكاغون</td><td dir="ltr" lang="en">Glucagon</td></tr>
+                    <tr><td>البنكرياس</td><td dir="ltr" lang="en">Pancreas</td></tr>
+                    <tr><td>جزر لانغرهانس</td><td dir="ltr" lang="en">Islets of Langerhans</td></tr>
+                    <tr><td>خلايا بيتا</td><td dir="ltr" lang="en">Beta cells</td></tr>
+                    <tr><td>خلايا ألفا</td><td dir="ltr" lang="en">Alpha cells</td></tr>
+                    <tr><td>مستقبل الإنسولين (الجرس)</td><td dir="ltr" lang="en">Insulin receptor</td></tr>
+                    <tr><td>الدماغ</td><td dir="ltr" lang="en">Brain</td></tr>
+                    <tr><td>الحاجز الدموي الدماغي</td><td dir="ltr" lang="en">Blood–brain barrier</td></tr>
+                    <tr><td>الخلايا العصبية</td><td dir="ltr" lang="en">Neurons</td></tr>
+                    <tr><td>كريات الدم الحمرا</td><td dir="ltr" lang="en">Red blood cells (erythrocytes)</td></tr>
+                    <tr><td>العضلات</td><td dir="ltr" lang="en">Skeletal muscles</td></tr>
+                    <tr><td>الحويصلات (النيش)</td><td dir="ltr" lang="en">Vesicles</td></tr>
+                    <tr><td>الخلايا الدهنية</td><td dir="ltr" lang="en">Fat cells (adipocytes)</td></tr>
+                    <tr><td>الكلية</td><td dir="ltr" lang="en">Kidney</td></tr>
+                    <tr><td>الأنبوب الكلوي</td><td dir="ltr" lang="en">Renal tubule</td></tr>
+                    <tr><td>البول العسلي</td><td dir="ltr" lang="en">Madhumeha ("honey urine")</td></tr>
+                    <tr><td>القانون في الطب</td><td dir="ltr" lang="en">The Canon of Medicine</td></tr>
+                    <tr><td>مرحلة ما قبل السكري</td><td dir="ltr" lang="en">Prediabetes</td></tr>
+                    <tr><td>السكري من النوع التاني</td><td dir="ltr" lang="en">Type 2 diabetes</td></tr>
+                    <tr><td>دهون البطن</td><td dir="ltr" lang="en">Visceral (belly) fat</td></tr>
+                    <tr><td>إشارات الالتهاب الخفيفة</td><td dir="ltr" lang="en">Low-grade inflammation</td></tr>
+                    <tr><td>النشويات المكررة</td><td dir="ltr" lang="en">Refined carbohydrates</td></tr>
+                    <tr><td>الدهون المشبعة</td><td dir="ltr" lang="en">Saturated fats</td></tr>
+                    <tr><td>تكيّس المبايض</td><td dir="ltr" lang="en">Polycystic ovary syndrome (PCOS)</td></tr>
+                    <tr><td>الجلد الغامق المخملي</td><td dir="ltr" lang="en">Acanthosis nigricans</td></tr>
+                    <tr><td>الزوائد الجلدية</td><td dir="ltr" lang="en">Skin tags</td></tr>
+                    <tr><td>السكر الصايم</td><td dir="ltr" lang="en">Fasting blood glucose</td></tr>
+                    <tr><td>السكر التراكمي</td><td dir="ltr" lang="en">HbA1c</td></tr>
+                    <tr><td>تمارين المقاومة</td><td dir="ltr" lang="en">Resistance training</td></tr>
+                    <tr><td>الحمل السكري</td><td dir="ltr" lang="en">Glycemic load</td></tr>
+                </tbody>
+            </table></div>
+            </div></details>'''),
+en=dict(
+ title='Insulin Resistance: What Happens to Sugar After You Eat It?',
+ h1='An Amazing Journey Inside Your Body: The Sugar Gates and How Insulin Resistance Happens',
+ crumb='Sugar gates and insulin resistance',
+ summary='A fun journey inside the human body to meet the sugar gates: where they are, how they work, how insulin resistance happens, and the simple lifestyle steps that help.',
+ cat='Diabetes & Metabolic Health',
+ desc='A fun journey inside the human body to meet the sugar gates: where they are, how they work, how insulin resistance happens, and the simple lifestyle steps that help.',
+ hero_alt='Young woman drinking a glass of iced cola on the beach on a summer day',
+ about=['Insulin resistance', 'Glucose transporters', 'Blood glucose regulation', 'Type 2 diabetes prevention'],
+ byline='By Dr. Wassim Habib',
+ refs_label='Sources · Show sources ▾',
+ disclaimer='<strong>Awareness note:</strong> this article is for general awareness about nutrition and lifestyle and does not replace advice from your doctor.',
+ body='''            <h2 class="section-title"><i class="fas fa-rocket"></i> <span>Buckle Up!</span></h2>
+            <p>Come on, everyone, fasten your seatbelts and get ready! We're setting off on an amazing journey inside the human body, to marvel at the wonder of creation.</p>
+            <p>Today we're not going to the beach or the mountains. We're shrinking ourselves down to the size of a single grain of sugar and riding into the body with a bite of food.</p>
+            <p>Our travel buddy is a clever little grain of sugar named "Sweetie." Sweetie is <strong><em>glucose</em></strong>, also known as grape sugar, and she's the main fuel our body runs on.</p>
+            <p>There's just one small problem: Sweetie can't just walk into any cell she likes. Every cell has a wall, every wall has doors, and every door has a story.</p>
+            <p>We call these doors "<strong><em>the sugar gates</em></strong>," and they're what today's trip is all about. We'll find out where they are, how they open and close, and who holds the keys.</p>
+            <p>At the end of the trip, we'll visit a neighborhood with a problem: gates that have gone "deaf" and can't hear the doorbell properly anymore. That's called <strong><em>insulin resistance</em></strong>, and we'll unpack it step by step.</p>
+            <p>Ready? Make sure you've got water with you, because it's a long road… and it's full of sweets.</p>
+
+            <h2 class="section-title"><i class="fas fa-door-open"></i> <span>Stop 1: Why Does Sugar Need a Gate?</span></h2>
+            <p>Sugar can't get into a cell on its own, because the cell's wall is made of a fatty layer, and sugar loves water, not fat.</p>
+            <p>Think of oil and water in a salad bowl: no matter how hard you stir, they won't mix. It's the same with Sweetie and the cell wall. She could bang her head against it for a whole year and still not get in.</p>
+            <p>And why does she need to get in at all? I'll tell you why: inside every cell there are tiny factories that burn sugar to make energy, just like an engine burning fuel. If Sweetie doesn't get in, the engine stalls.</p>
+            <p>So a door is a must. And here's the beauty of creation: cells were given two kinds of gates, each with its own job:</p>
+            <ul class="check-list">
+                <li><strong>Regular gates:</strong> they work like a slide. Sugar slides from where it's crowded to where there's room, without paying a penny or spending any energy. We'll give them numbers: Gates 1, 2, 3, 4 and 5, and each number has its own place in the body.</li>
+                <li><strong>Double gates:</strong> these only open for sugar if it brings a partner along, and that partner is <strong><em>sodium</em></strong>, the same element found in table salt. It's like the tango: it takes two! We'll <strong><em>call them Double Gate 1 and Double Gate 2.</em></strong></li>
+            </ul>
+            <p>The key difference: regular gates only go with the flow. Double gates, thanks to their partner, can pull sugar into the cell even when there's already more sugar inside than outside. In other words, they swim against the current.</p>
+            <p>Keep that in mind, because we're about to see each gate in its real home. And our first real stop is… your mouth.</p>
+            <figure class="article-figure">
+                <img src="/images/sugar-gates-inside-the-cell.webp" alt="Illustration of the sugar gates in a cell wall: sugar grains slide through a regular gate, while a sugar grain enters a double gate with two salt buddies" width="1200" height="670" loading="lazy" decoding="async">
+            </figure>
+
+            <h2 class="section-title"><i class="fas fa-utensils"></i> <span>Stop 2: From Bite to Gut</span></h2>
+            <p>Sweetie's journey starts in the mouth, but her real way into the blood is through the small intestine, using two doors: one way in and one way out.</p>
+            <p>When you eat a <a href="{food:white-bread}">slice of bread</a> or a <a href="{food:white-rice}">plate of rice</a>, you're not eating Sweetie on her own. <strong><em>Starch</em></strong> is a long necklace, and every bead on it is a Sweetie holding her sister's hand.</p>
+            <p>From the very first bite, your saliva starts cutting that necklace apart. In the gut, pancreatic juice and enzymes stuck to the intestinal wall finish the job, until every bead is on its own.</p>
+            <p>Try this experiment: chew a piece of bread for a full minute without swallowing. It'll start to taste a little sweet! That's your saliva cutting the starch necklace into sugar beads right before your eyes, or rather, right on your tongue🤪.</p>
+            <p>By the way, the white sugar you stir into your tea is two beads holding hands: Sweetie and her cousin Berry (<strong><em><a href="/en/articles/fructose-fruit-vs-processed-sugar.html">fructose</a></em></strong>), the fruit sugar. Milk sugar is also a pair: Sweetie and Milly (<strong><em>galactose</em></strong>).</p>
+            <p>The wall of the small intestine isn't smooth at all. It's full of folds and tiny fingers called <strong><em>villi</em></strong>, like a shaggy carpet, and that hugely increases the surface that absorbs your food.</p>
+            <p>On the side of the cell that faces your food stands Double Gate 1. It pulls Sweetie in together with two sodium buddies, so she gets two bodyguards, not one! Milly comes in through the same door.</p>
+            <p>Berry, on the other hand, has a door all her own: Gate 5, the fruit sugar gate.</p>
+            <p>Once they're all inside the cell, they leave through the other side into the blood via Gate 2. In through one door, out through another.</p>
+            <p><strong>Fun fact on the way:</strong> when Sweetie goes in with sodium, water follows them. That's the secret behind oral rehydration salts, which contain both sugar and salt: together they help your gut soak up water faster.</p>
+            <p>From the gut, Sweetie can't just wander wherever she likes. She travels with the blood coming from the intestines, and that blood passes through the liver first, along its own express road called the <strong><em>portal vein</em></strong>. Next stop: the liver🏃🏻‍♂️!</p>
+
+            <h2 class="section-title"><i class="fas fa-warehouse"></i> <span>Stop 3: The Liver, the Body's Pantry</span></h2>
+            <p>The liver is the body's sugar warehouse, and its gate opens both ways: it lets sugar in after a meal and lets it out when you're hungry.</p>
+            <p>You know Grandma's pantry? Jars of jam and pickles stocked up in summer to see the family through the winter. The liver does exactly the same with Sweetie.</p>
+            <p>After a meal, when the blood is full of sugar, Sweetie enters the liver through Gate 2. It's a wide gate that lets sugar through in both directions, depending on what's needed.</p>
+            <p>Inside the liver, sugar beads link together into a store called <strong><em>glycogen</em></strong>. So the liver makes a brand-new necklace out of sugar, but this time for storage.</p>
+            <p>And at night, when you're asleep and not eating? That's when the liver opens the pantry. It breaks down glycogen and sends Sweetie back into the blood through the same gate, so your brain doesn't go hungry while you're fast asleep.</p>
+            <p>And if the fast goes on longer, the liver doesn't give up. It starts making brand-new sugar from other materials in the body, like a clever cook who whips up a great meal from whatever's left in the fridge.</p>
+            <p>But who tells the liver when to store and when to open the pantry? Two hormones, like two keys: <strong><em>insulin</em></strong> tells it "store!" and <strong><em>glucagon</em></strong> tells it "release!" Both come from the stop we're heading to now.</p>
+
+            <h2 class="section-title"><i class="fas fa-tower-observation"></i> <span>Stop 4: The Pancreas, the Control Room</span></h2>
+            <p>The pancreas keeps watch over your blood sugar, sending out insulin when sugar rises and glucagon when it drops.</p>
+            <p>The pancreas is a gland tucked away behind the stomach, and it has two jobs. One is sending digestive juice to the gut <strong><em>(that one gets its own article soon, because it's a really important topic, and an even more exciting one),</em></strong> and the other is sending hormones into the blood.</p>
+            <p>The hormone-making cells sit in small clusters called the <strong><em>islets of Langerhans</em></strong>, like little islands scattered across a sea. Each island has two kinds of very important staff:</p>
+            <ul class="check-list">
+                <li><strong>Beta cells:</strong> they make insulin, the hormone that announces: "Sugar's here, let's get it in and store it!"</li>
+                <li><strong>Alpha cells:</strong> they make glucagon, which announces: "Sugar's dropping, liver, open the pantry!"</li>
+            </ul>
+            <p>So how do beta cells know how much sugar there is? They have gates that let sugar in according to how much is in the blood. The more sugar gets in, the more they realize the blood is full, and the more insulin they release.</p>
+            <p>So what exactly does insulin do? Picture it as a mail carrier going from house to house, ringing doorbells. Many cells have a doorbell just for it, called the <strong><em>insulin receptor</em></strong>.</p>
+            <p>When insulin rings that bell, a message reaches the inside of the cell: "Open the gates, Sweetie's here!" So insulin isn't the gate itself. It's the one that gives the order to open it, in the shops that wait for orders.</p>
+            <p>Between insulin and glucagon, your blood sugar stays in a fine balance. Here's a mind-blowing fact: all the sugar circulating in the blood of a 70 kg person is <strong><em>only about 4 grams, roughly one teaspoon</em></strong>!</p>
+            <p>But not every shop waits for the mail carrier. Some have gates that are open all the time, and they're our next stop.</p>
+
+            <h2 class="section-title"><i class="fas fa-brain"></i> <span>Stop 5: The Brain and the Red Blood Cells</span></h2>
+            <p>The brain and the red blood cells don't wait for insulin's permission. Their gates are open all the time, because they can't stand going hungry for even a minute.</p>
+            <p>Welcome to the brain, the spoiled baby of the family. It weighs only about 2% of your body weight, yet it uses <strong><em>about 20% of the energy</em></strong> your body gets from sugar. A fifth of the energy goes to one small organ in your head!</p>
+            <p>Before Sweetie reaches the brain, she has to pass a security checkpoint called the <strong><em>blood–brain barrier</em></strong>. It protects the brain from anything strange floating around in the blood.</p>
+            <p>Gate 1 stands guard at this barrier. It works around the clock and lets sugar through without insulin. Past the barrier, the nerve cells have a gate of their own: Gate 3.</p>
+            <p>Gate 3 has a lovely talent: it grabs sugar even when there's very little in the blood, like a magnet. So even in lean times, the brain gets its share before anyone else.</p>
+            <p>That's why, when sugar drops too low, the brain is the first to sound the alarm: dizziness, confusion and trouble focusing.</p>
+            <p>And by the way, the brain comes with a built-in backup plan. If hunger goes on for a long time, the liver turns fat into an alternative fuel, and the brain starts using it for part of its energy to get through the tough times.</p>
+            <p>On our way through the bloodstream, we pass the red blood cells, the oxygen delivery trucks. These cells have no <strong><em>energy engines</em></strong> that burn fat, so they can only run on sugar. <strong><em>(These cells gave up their most precious possession, their energy engines, just for you, so they can carry more oxygen and deliver all of it to your cells without using a single breath of it themselves. And oh, if only you knew what every cigarette you smoke does to them 🚬 😱… there's an article on that coming soon, too.)</em></strong></p>
+            <p>They use Gate 1 as well, open around the clock, no permission needed. Every organ got exactly the gate that suits its job. Isn't that amazing?</p>
+
+            <h2 class="section-title"><i class="fas fa-dumbbell"></i> <span>Stop 6: Muscles and Fat, the Hidden Gates</span></h2>
+            <p>Muscles are sugar's biggest customer after a meal, and their gates stay hidden inside the cell until insulin arrives, or until you start moving.</p>
+            <p>Now we've reached the biggest market in the body. After a meal, it's the muscles that take the largest share of the sugar in your blood.</p>
+            <p>But here's something odd. Gate 4, the gate of muscles and fat, doesn't sit on the surface of the cell. It's tucked away in the cell's display cabinet, called the <strong><em>vesicles</em></strong>.</p>
+            <p>Just like the good china in Mom's display cabinet: nobody's allowed to touch it, Mom's orders, and it only comes out when guests arrive. Here, the guest is Sweetie, and insulin is the one who rings the bell and announces: "The guests are here!"</p>
+            <p>When insulin rings the cell's doorbell, the cabinet opens, and the gates move up to the surface of the cell and fit themselves into the wall. That boosts sugar entry by up to ten or twenty times.</p>
+            <p>And when insulin leaves, the gates go back into the cabinet. A system that opens and closes exactly as needed. Amazing!</p>
+            <p><strong>And here's the best secret of the whole trip:</strong> <strong><em>movement opens the very same gates without insulin!</em></strong> When a muscle works, it brings its gates out on its own, as if the homeowner opened the door before anyone even knocked.</p>
+            <p>During exercise, a muscle can take in sugar <strong><em>up to 100 times</em></strong> faster than at rest. And afterwards, the muscle stays "all ears" for insulin for hours, sometimes for a day or two.</p>
+            <p>With regular exercise, muscles even build more gates than before. It's like widening the shop door and hiring more staff.</p>
+            <p>Muscles also store sugar as glycogen, but they're a bit selfish: their stash is for them alone, and unlike the liver, they don't send it back into the blood.</p>
+            <p>Along the way, fat cells also have Gate 4 and listen to insulin too. They pull in extra sugar and turn it into stored fat for a rainy day.</p>
+            <p>But careful: fat cells aren't just a quiet storeroom. When they get overstuffed, they start sending out signals that interfere with insulin. We'll come back to that shortly.</p>
+
+            <h2 class="section-title"><i class="fas fa-scale-balanced"></i> <span>Stop 7: The Kidney, the Accountant Who Never Loses a Grain</span></h2>
+            <p>The kidneys filter sugar out of the blood every day and send almost all of it back through the double gates, unless there's more sugar than they can handle.</p>
+            <p>The last stop on our gate tour is the kidney, the body's stingy accountant. It washes the blood and sends waste out in the urine, but it won't let a single grain of sugar go to waste.</p>
+            <p>Each kidney is about the size of your fist, and we have two. Together, though, they run like a full-size factory that never stops, day or night.</p>
+            <p>Every day, your kidneys filter about 180 liters of blood fluid, that's about 120 big bottles of water! Along with it, around 160 grams of sugar get filtered each day, roughly 40 teaspoons.</p>
+            <p>If all that sugar were lost, we'd waste a huge amount of energy every single day. That's where the double gates come in:</p>
+            <ul class="check-list">
+                <li><strong>At the start of the kidney tubule:</strong> Double Gate 2 takes back the biggest share, about 80 to 90% of the sugar.</li>
+                <li><strong>At the end of the tubule:</strong> Double Gate 1 catches whatever slipped past, like a goalkeeper.</li>
+                <li><strong>Back to the blood:</strong> Gate 2, on the other side of the cell, just like in the gut.</li>
+            </ul>
+            <p>The result? Normally, <strong><em>less than 1% of the filtered sugar ends up in the urine</em></strong>. An accountant who counts every last penny!</p>
+            <p>But even this accountant has limits. If blood sugar climbs too high, there's more sugar than the gates can handle, and the extra spills into the urine.</p>
+            <p><strong>A bit of history:</strong> ancient Indian physicians noticed that ants gathered around the urine of certain patients, so they called the disease <strong><em>"honey urine."</em></strong> Centuries later, the great physician Ibn Sina (known in Europe as Avicenna) wrote about diabetes in his famous <strong><em>Canon of Medicine</em></strong>.</p>
+            <p>So for thousands of years, people saw the kidney gates overflowing, long before anyone knew they existed.</p>
+
+            <h2 class="section-title"><i class="fas fa-bell-slash"></i> <span>When the Doorbell Goes Unheard: How Insulin Resistance Happens</span></h2>
+            <p><a href="{site:/insulin-resistance-calculator.html}">Insulin resistance</a> means the cells of your muscles, liver and fat no longer hear insulin's doorbell properly. Sugar stays in the blood, and the pancreas has to send out more and more insulin.</p>
+            <p>Let's go back to our mail carrier. Imagine he's ringing the bell, but the homeowner is wearing headphones and can't hear a thing. The bell works and insulin is there, but the message isn't getting through.</p>
+            <p>The result: fewer gates come up to the cell's surface, and Sweetie is left standing outside in the blood, waiting for someone to let her in.</p>
+            <p>So what does the pancreas do? Like any stubborn mail carrier, it rings louder and more often, sending out bigger and bigger amounts of insulin.</p>
+            <p>And here's the trap: for years, <strong><em>blood tests can still show normal sugar</em></strong>, because the pancreas is covering up with extra insulin. But behind the scenes, the problem is quietly growing.</p>
+            <p>Picture "Mike," a 45-year-old office worker. Every year he has his blood tested, and every year his sugar is normal, so he says: "Phew, all good!"</p>
+            <p>What he doesn't know is that his pancreas has been working overtime for years, while his belly has been quietly growing. Then one day, the result comes back: <a href="/en/diabetes/prediabetes.html">prediabetes</a>. The story didn't start that day. It started years ago.</p>
+            <p>Over time, the beta cells get worn out, like an employee pulling double shifts for years. When they can't keep up, blood sugar starts to rise: first <strong><em>prediabetes</em></strong>, and later possibly <strong><em>type 2 diabetes</em></strong>.</p>
+            <p>Even the liver goes "deaf." It no longer hears the order "store it and stop," so it keeps releasing sugar from the pantry even when there's no need.</p>
+            <p><strong>Why do cells go deaf?</strong> Scientists are still piecing the whole story together, but some causes are well known:</p>
+            <ul class="check-list">
+                <li><strong><a href="/en/articles/fatty-liver-and-visceral-fat.html">Extra belly fat</a>:</strong> one of the main causes. When the fat stores fill up, fat spills over into places where it doesn't belong, like the liver and muscles, and there it scrambles the wiring that carries insulin's message.</li>
+                <li><strong>Low-grade inflammation signals:</strong> overstuffed fat cells send out signals that disrupt the message, like static on a phone line.</li>
+                <li><strong>Too little movement:</strong> a muscle that doesn't work forgets how to bring out its gates.</li>
+                <li><strong>Processed food:</strong> food loaded with refined carbs, sugar and saturated fat.</li>
+                <li><strong>Too little sleep:</strong> in one study, a single night of short sleep was enough to make healthy people's bodies less responsive to insulin.</li>
+                <li><strong>Things we can't control much:</strong> genes and family history, age, some hormonal conditions such as polycystic ovary syndrome (PCOS), and certain medications. Smoking plays a part too.</li>
+            </ul>
+            <p><strong>How can you tell?</strong> <strong><em>Most of the time there are no symptoms at all</em></strong>, and that's what makes it risky. But some signs are worth noticing: a growing belly, <strong><em>dark, velvety skin</em></strong> in the folds of the neck and armpits, or small skin tags.</p>
+            <p>The only way to know for sure is a blood test at your doctor's, such as <strong><em>fasting blood sugar</em></strong> and <strong><em><a href="{site:/hba1c-calculator.html}">HbA1c</a></em></strong> (your average blood sugar over about three months).</p>
+
+            <h2 class="section-title"><i class="fas fa-person-walking"></i> <span>The Good News: How to Make the Gates Listen Again</span></h2>
+            <p>Insulin resistance <strong><em>improves a lot with simple lifestyle changes</em></strong>. Lifestyle programs have been shown to cut the risk of type 2 diabetes <strong><em>roughly in half</em></strong>.</p>
+            <p>Remember the secret we discovered at the muscle stop? There's a second key to the gates besides insulin, and that key is in your hands. Here's what you can do:</p>
+            <ul class="check-list">
+                <li><strong>Move your muscles:</strong> the recommendation is at least <strong><em>150 minutes of activity a week</em></strong>, that's half an hour, five days a week. Strength training builds muscle, and bigger muscles mean a bigger sugar store. And since the effect of exercise lasts a day or two, even every other day makes a difference.</li>
+                <li><strong>A short walk after meals:</strong> in a study of people with type 2 diabetes, <strong><em>a ten-minute walk after each meal</em></strong> lowered after-meal blood sugar more than a single 30-minute walk a day. The biggest difference came after dinner. So after a big plate of <a href="{food:white-pasta}">pasta</a>, the couch can wait ten minutes!</li>
+                <li><strong>A few kilos make a big difference:</strong> in the largest prevention study of its kind, <strong><em>losing 5 to 7% of body weight</em></strong> lowered the chance of developing diabetes. If you weigh 90 kg, we're talking about just 5 or 6 kilos, not a miracle.</li>
+                <li><strong>Sleep isn't a luxury:</strong> enough sleep is part of the plan, just like food and movement. Those late nights scrolling on your phone send you the bill the next morning.</li>
+                <li><strong>A smart plate:</strong> you can cut back on refined carbs, sugar and sweetened drinks, and add more vegetables, whole fruit, protein and unprocessed food.</li>
+            </ul>
+            <p><strong>And a few small swaps on your plate go a long way:</strong></p>
+            <ul class="check-list">
+                <li>You can eat fruit whole instead of drinking it as <a href="{food:fresh-orange-juice}">juice</a>, because the fiber slows down how fast the sugar gets in.</li>
+                <li>You can swap white bread and white rice for <a href="{food:whole-wheat-bread}">wholegrain bread</a> and <a href="{food:bulgur}">bulgur</a> from time to time.</li>
+                <li>You can add protein and vegetables to your carbs, like grilled chicken and a salad alongside your pasta.</li>
+                <li>And water is always a better companion to your meal than <a href="{food:coca-cola}">sugary fizzy drinks</a>.</li>
+            </ul>
+            <p>Now for something important: not all foods raise blood sugar at the same speed. Some send sugar shooting up like a rocket, others raise it slowly, like someone taking the stairs.</p>
+            <p>We measure this with something called <strong><em><a href="{site:/glycemic-load-calculator.html}">glycemic load</a></em></strong>: how much a food, in the amount you actually eat, really raises your blood sugar. The lower it is, the easier life gets for your pancreas and your gates.</p>
+            <p>And so you don't have to work it out yourself, we're building the WiBo app. Scan a product's barcode at the supermarket, and it shows you its glycemic load. If it's high, it suggests a lighter alternative. It even has a goal made especially for insulin resistance.</p>
+            <p>Follow <a href="{site:/boodi.html}">the WiBo page on our website</a> to be the first to know when it launches. Until then, the stairs beat the rocket.</p>
+
+            <h2 class="section-title"><i class="fas fa-flag-checkered"></i> <span>The End of the Trip</span></h2>
+            <p>We've reached our final stop. We've seen how one tiny grain of sugar passes through so many gates, each one designed for one precise job.</p>
+            <p>Gates that are always open for the brain, hidden gates in the muscles waiting for the doorbell, and double gates in the kidneys that never lose a grain. Such precise design that even a teaspoon of sugar in your blood is counted to the gram.</p>
+            <p>And when the gates go deaf, the second key is in our hands: <strong><em>movement, sleep and a smart plate</em></strong>.</p>
+            <p>You can unbuckle your seatbelts now and step out carefully… and please, take the stairs, not the elevator!</p>'''),
+nl=dict(
+ title='Insulineresistentie: wat gebeurt er met suiker na het eten?',
+ h1='Een wonderlijke reis door je lichaam: de suikerpoorten en hoe insulineresistentie ontstaat',
+ crumb='Suikerpoorten en insulineresistentie',
+ summary='Een leuke reis door het menselijk lichaam langs de suikerpoorten: waar ze zitten, hoe ze werken, hoe insulineresistentie ontstaat en welke eenvoudige stappen in je leefstijl helpen.',
+ cat='Diabetes & metabole gezondheid',
+ desc='Een leuke reis door het menselijk lichaam langs de suikerpoorten: waar ze zitten, hoe ze werken, hoe insulineresistentie ontstaat en welke eenvoudige stappen in je leefstijl helpen.',
+ hero_alt='Jonge vrouw drinkt een glas cola met ijs op het strand op een zomerdag',
+ about=['Insulin resistance', 'Glucose transporters', 'Blood glucose regulation', 'Type 2 diabetes prevention'],
+ byline='Door dr. Wassim Habib',
+ refs_label='Bronnen · Toon bronnen ▾',
+ disclaimer='<strong>Bewustwording:</strong> dit artikel is bedoeld voor algemene bewustwording over voeding en leefstijl en vervangt geen advies van je arts.',
+ body='''            <h2 class="section-title"><i class="fas fa-rocket"></i> <span>Gordels om!</span></h2>
+            <p>Kom op, jongens en meiden: gordels om en maak je klaar! We beginnen aan een wonderlijke reis door het menselijk lichaam, om ons te vergapen aan de pracht van de schepping.</p>
+            <p>Vandaag gaan we niet naar het strand of de bergen. We maken onszelf zo klein als een suikerkorrel en reizen met een hap eten mee het lichaam in.</p>
+            <p>Onze reisgenoot is een slim klein suikerkorreltje: Suikertje. Suikertje is <strong><em>glucose</em></strong>, ook wel druivensuiker genoemd, en ze is de belangrijkste brandstof waar ons lichaam op draait.</p>
+            <p>Er is alleen één klein probleem: Suikertje kan niet zomaar elke cel binnenlopen die ze wil. Elke cel heeft een muur, elke muur heeft deuren, en achter elke deur zit een verhaal.</p>
+            <p>Die deuren noemen we "<strong><em>de suikerpoorten</em></strong>", en daar draait onze reis vandaag om. We ontdekken waar ze zitten, hoe ze open- en dichtgaan, en wie de sleutel heeft.</p>
+            <p>Aan het eind van de reis bezoeken we een buurt met een probleem: poorten die "doof" zijn geworden en de deurbel niet goed meer horen. Dat heet <strong><em>insulineresistentie</em></strong>, en we gaan het stap voor stap uitpluizen.</p>
+            <p>Klaar? Neem wel water mee, want de weg is lang… en vol snoepjes.</p>
+
+            <h2 class="section-title"><i class="fas fa-door-open"></i> <span>Halte 1: Waarom heeft suiker een poort nodig?</span></h2>
+            <p>Suiker kan een cel niet op eigen houtje binnenkomen, want de celwand bestaat uit een vettig laagje, en suiker houdt van water, niet van vet.</p>
+            <p>Denk aan olie en water in een slakom: hoe hard je ook roert, ze mengen niet. Zo gaat het ook met Suikertje en de celwand. Al bonkt ze er een heel jaar met haar hoofd tegenaan, ze komt er niet in.</p>
+            <p>En waarom moet ze eigenlijk naar binnen? Dat zal ik je vertellen: in elke cel zitten piepkleine fabriekjes die suiker verbranden en er energie van maken, net als een motor die brandstof verbrandt. Komt Suikertje niet binnen, dan valt de motor stil.</p>
+            <p>Er moet dus een deur komen. En kijk eens wat een schitterend ontwerp: cellen hebben twee soorten poorten gekregen, elk met een eigen taak:</p>
+            <ul class="check-list">
+                <li><strong>Gewone poorten:</strong> die werken als een glijbaan. Suiker glijdt van waar het druk is naar waar er ruimte is, zonder ook maar een cent te betalen of energie te verbruiken. We geven ze nummers: poort 1, 2, 3, 4 en 5, en elk nummer heeft zijn eigen plek in het lichaam.</li>
+                <li><strong>Dubbele poorten:</strong> die gaan alleen open als de suiker een partner meeneemt, en die partner is <strong><em>natrium</em></strong>, hetzelfde element dat in keukenzout zit. Net als bij de tango: daar zijn er twee voor nodig! We <strong><em>noemen ze dubbele poort 1 en dubbele poort 2.</em></strong></li>
+            </ul>
+            <p>Het grote verschil: gewone poorten gaan alleen met de stroom mee. Dubbele poorten kunnen dankzij hun partner suiker de cel in trekken, zelfs als er binnen al meer suiker is dan buiten. Ze zwemmen dus tegen de stroom in.</p>
+            <p>Onthoud dat goed, want zo meteen bezoeken we elke poort op haar eigen plek. En onze eerste echte halte is… je mond.</p>
+            <figure class="article-figure">
+                <img src="/images/sugar-gates-inside-the-cell.webp" alt="Illustratie van de suikerpoorten in de celwand: suikerkorrels glijden door een gewone poort, terwijl een suikerkorrel met twee zoutmaatjes door een dubbele poort gaat" width="1200" height="670" loading="lazy" decoding="async">
+            </figure>
+
+            <h2 class="section-title"><i class="fas fa-utensils"></i> <span>Halte 2: Van hap tot darm</span></h2>
+            <p>De reis van Suikertje begint in de mond, maar echt in het bloed komt ze via de dunne darm, door twee deuren: een ingang en een uitgang.</p>
+            <p>Als je een <a href="{food:white-bread}">boterham</a> of een bord <a href="{food:white-rice}">rijst</a> eet, zit Suikertje er niet los in. <strong><em>Zetmeel</em></strong> is een lange ketting, en elke kraal daarin is een Suikertje dat hand in hand staat met haar zusje.</p>
+            <p>Vanaf de eerste hap begint je speeksel die ketting door te knippen. In de darm maken alvleessap en enzymen die aan de darmwand vastzitten het karwei af, tot elke kraal los is.</p>
+            <p>Probeer dit maar eens: kauw een hele minuut op een stukje brood zonder het door te slikken. Het gaat een beetje zoet smaken! Dat is je speeksel dat de zetmeelketting voor je ogen in suikerkraaltjes knipt, of eigenlijk: op je tong🤪.</p>
+            <p>Trouwens, de witte suiker in je thee bestaat uit twee kraaltjes die hand in hand gaan: Suikertje en haar nichtje Fruitje (<strong><em><a href="/nl/articles/fructose-fruit-vs-bewerkte-suiker.html">fructose</a></em></strong>), de vruchtensuiker. Melksuiker is ook een duo: Suikertje en Melkje (<strong><em>galactose</em></strong>).</p>
+            <p>De wand van de dunne darm is allesbehalve glad. Hij zit vol plooien en piepkleine vingertjes, de <strong><em>darmvlokken</em></strong>, als een hoogpolig tapijt. Zo wordt het oppervlak dat je eten opneemt enorm vergroot.</p>
+            <p>Aan de kant van de cel die naar je eten gericht is, staat dubbele poort 1. Die trekt Suikertje naar binnen samen met twee natriumdeeltjes: twee lijfwachten in plaats van één! Ook Melkje komt door dezelfde deur binnen.</p>
+            <p>Fruitje heeft daarentegen een eigen deur: poort 5, de vruchtensuikerpoort.</p>
+            <p>Zodra ze allemaal in de cel zijn, gaan ze er aan de andere kant weer uit, het bloed in, via poort 2. Binnen door de ene deur, naar buiten door de andere.</p>
+            <p><strong>Weetje onderweg:</strong> als Suikertje samen met natrium naar binnen gaat, volgt het water vanzelf. Dat is het geheim achter ORS, het drankje tegen uitdroging met suiker én zout: samen helpen ze je darmen sneller water op te nemen.</p>
+            <p>Vanuit de darm kan Suikertje niet zomaar gaan waar ze wil. Ze reist mee met het bloed dat uit de darmen komt, en dat bloed gaat eerst langs de lever, via een eigen snelweg: de <strong><em>poortader</em></strong>. Op naar de lever🏃🏻‍♂️!</p>
+
+            <h2 class="section-title"><i class="fas fa-warehouse"></i> <span>Halte 3: De lever, de voorraadkast van het lichaam</span></h2>
+            <p>De lever is het suikermagazijn van het lichaam, en zijn poort gaat twee kanten op: na het eten laat hij suiker binnen, en als je honger hebt, geeft hij die weer af.</p>
+            <p>Ken je de voorraadkast van oma? Potten jam en ingemaakte groenten die in de zomer worden ingeslagen om de winter door te komen. De lever doet precies hetzelfde met Suikertje.</p>
+            <p>Na het eten, als het bloed vol suiker zit, gaat Suikertje de lever binnen via poort 2. Dat is een brede poort die suiker beide kanten op doorlaat, afhankelijk van wat er nodig is.</p>
+            <p>In de lever klikken de suikerkraaltjes aan elkaar tot een voorraad die <strong><em>glycogeen</em></strong> heet. De lever rijgt dus een nieuwe ketting van suiker, maar dit keer om op te slaan.</p>
+            <p>En 's nachts, als je slaapt en niets eet? Dan zet de lever de voorraadkast open. Hij breekt glycogeen af en stuurt Suikertje via dezelfde poort terug naar het bloed, zodat je hersenen geen honger lijden terwijl jij diep in slaap bent.</p>
+            <p>En als het vasten langer duurt, geeft de lever niet op. Hij maakt dan gloednieuwe suiker uit andere stoffen in het lichaam, zoals een handige kok die met de restjes uit de koelkast toch iets heerlijks tovert.</p>
+            <p>Maar wie vertelt de lever wanneer hij moet opslaan en wanneer hij de voorraadkast moet openen? Twee hormonen, als twee sleutels: <strong><em>insuline</em></strong> zegt "opslaan!" en <strong><em>glucagon</em></strong> zegt "vrijgeven!" Die komen allebei van de halte waar we nu naartoe gaan.</p>
+
+            <h2 class="section-title"><i class="fas fa-tower-observation"></i> <span>Halte 4: De alvleesklier, de controlekamer</span></h2>
+            <p>De alvleesklier houdt je bloedsuiker in de gaten: hij stuurt insuline als de suiker stijgt, en glucagon als die daalt.</p>
+            <p>De alvleesklier zit verstopt achter de maag en heeft twee taken. De ene is verteringssap naar de darm sturen <strong><em>(daar komt binnenkort een eigen artikel over, want het is een heel belangrijk en nog spannender onderwerp),</em></strong> en de andere is hormonen naar het bloed sturen.</p>
+            <p>De hormoonmakende cellen zitten in kleine groepjes, de <strong><em>eilandjes van Langerhans</em></strong>, verspreid als kleine eilanden in een zee. Op elk eilandje werken twee soorten heel belangrijke medewerkers:</p>
+            <ul class="check-list">
+                <li><strong>Bètacellen:</strong> die maken insuline, het hormoon dat aankondigt: "Er is suiker! Naar binnen ermee en opslaan!"</li>
+                <li><strong>Alfacellen:</strong> die maken glucagon, dat aankondigt: "De suiker zakt! Hé lever, zet de voorraadkast open!"</li>
+            </ul>
+            <p>Hoe weten bètacellen hoeveel suiker er is? Ze hebben poorten die meer suiker binnenlaten naarmate er meer in het bloed zit. Hoe meer suiker er binnenkomt, hoe beter ze snappen dat het bloed vol zit, en hoe meer insuline ze afgeven.</p>
+            <p>Wat doet insuline nou precies? Zie het als een postbode die langs de huizen gaat en aanbelt. Op veel cellen zit een eigen deurbel voor hem: de <strong><em>insulinereceptor</em></strong>.</p>
+            <p>Als insuline op die bel drukt, komt er een bericht binnen in de cel: "Poorten open, Suikertje is er!" Insuline is dus niet zelf de poort. Het is degene die het bevel geeft om de poort te openen, in de winkels die op dat bevel wachten.</p>
+            <p>Dankzij insuline en glucagon blijft je bloedsuiker in een fijn evenwicht. En nu een verbluffend feitje: alle suiker die rondgaat in het bloed van iemand van 70 kilo is <strong><em>maar zo'n 4 gram, ongeveer één theelepel</em></strong>!</p>
+            <p>Maar niet elke winkel wacht op de postbode. Sommige hebben poorten die altijd openstaan, en daar gaan we nu heen.</p>
+
+            <h2 class="section-title"><i class="fas fa-brain"></i> <span>Halte 5: De hersenen en de rode bloedcellen</span></h2>
+            <p>De hersenen en de rode bloedcellen wachten niet op toestemming van insuline. Hun poorten staan altijd open, want ze kunnen er niet tegen om ook maar één minuut honger te lijden.</p>
+            <p>Welkom in de hersenen, het verwende kindje van de familie. Ze wegen maar zo'n 2% van je lichaamsgewicht, maar gebruiken <strong><em>ongeveer 20% van de energie</em></strong> die je lichaam uit suiker haalt. Een vijfde van de energie gaat naar één klein orgaan in je hoofd!</p>
+            <p>Voordat Suikertje bij de hersenen aankomt, moet ze langs een controlepost: de <strong><em>bloed-hersenbarrière</em></strong>. Die beschermt de hersenen tegen alles wat er vreemd in het bloed rondzwemt.</p>
+            <p>Bij deze barrière staat poort 1 op wacht. Die werkt dag en nacht en laat suiker door zonder insuline. Achter de barrière hebben de zenuwcellen hun eigen poort: poort 3.</p>
+            <p>Poort 3 heeft een prachtig talent: ze pakt suiker zelfs als er maar heel weinig in het bloed zit, net een magneet. Zelfs in schrale tijden krijgen de hersenen dus als eerste hun deel.</p>
+            <p>Daarom slaan de hersenen als eerste alarm als de suiker te laag wordt: duizeligheid, verwardheid en moeite met concentreren.</p>
+            <p>En trouwens: de hersenen hebben een ingebouwd noodplan. Duurt de honger heel lang, dan maakt de lever van vet een alternatieve brandstof, en de hersenen halen daar een deel van hun energie uit om de moeilijke tijd door te komen.</p>
+            <p>Onderweg door het bloed komen we langs de rode bloedcellen, de vrachtwagens die zuurstof rondbrengen. Deze cellen hebben geen <strong><em>energiemotoren</em></strong> die vet verbranden, dus ze kunnen alleen op suiker draaien. <strong><em>(Deze cellen hebben hun kostbaarste bezit opgegeven, hun energiemotoren, speciaal voor jou, zodat ze meer zuurstof kunnen dragen en die helemaal bij je cellen afleveren, zonder er zelf ook maar één ademteug van te gebruiken. En ach, wist je maar wat elke sigaret die je rookt met ze doet 🚬 😱… ook daarover komt binnenkort een artikel.)</em></strong></p>
+            <p>Ook zij gebruiken poort 1, altijd open, zonder iemands toestemming. Elk orgaan heeft precies de poort gekregen die bij zijn taak past. Geniaal, toch?</p>
+
+            <h2 class="section-title"><i class="fas fa-dumbbell"></i> <span>Halte 6: Spieren en vet, de verstopte poorten</span></h2>
+            <p>Spieren zijn na het eten de grootste klant van suiker, en hun poorten blijven verstopt in de cel tot insuline langskomt, of tot je gaat bewegen.</p>
+            <p>Nu zijn we bij de grootste markt van het lichaam. Na een maaltijd zijn het de spieren die het grootste deel van de suiker uit je bloed opnemen.</p>
+            <p>Maar er is iets vreemds aan de hand. Poort 4, de poort van spieren en vet, zit niet op het celoppervlak. Ze ligt opgeborgen in de vitrinekast van de cel: de <strong><em>blaasjes</em></strong>.</p>
+            <p>Net als het mooie servies in de vitrinekast van mama: niemand mag eraan komen, want moeders wil is wet, en het komt alleen tevoorschijn als er visite is. Hier is de visite Suikertje, en insuline is degene die aanbelt en roept: "De visite is er!"</p>
+            <p>Als insuline bij de cel aanbelt, gaat de vitrinekast open, komen de poorten naar het celoppervlak en klikken ze vast in de wand. Zo komt er tot tien à twintig keer zoveel suiker binnen.</p>
+            <p>En als insuline weer vertrekt, gaan de poorten terug de vitrinekast in. Een systeem dat precies opengaat en dichtgaat wanneer het nodig is. Prachtig!</p>
+            <p><strong>En nu het mooiste geheim van de hele reis:</strong> <strong><em>beweging opent precies dezelfde poorten, zonder insuline!</em></strong> Als een spier aan het werk is, haalt hij zijn poorten zelf tevoorschijn, alsof de bewoner de deur al opendoet voordat er iemand aanbelt.</p>
+            <p>Tijdens het sporten kan een spier <strong><em>tot wel 100 keer</em></strong> zoveel suiker opnemen als in rust. En na het sporten blijft de spier urenlang "een en al oor" voor insuline, soms zelfs een dag of twee.</p>
+            <p>Met regelmatig bewegen maakt de spier zelfs extra poorten aan. Alsof je de winkeldeur breder maakt en meer personeel aanneemt.</p>
+            <p>Spieren slaan ook suiker op als glycogeen, maar ze zijn een beetje egoïstisch: hun voorraad is alleen voor henzelf, en anders dan de lever geven ze die niet terug aan het bloed.</p>
+            <p>Onderweg zien we ook de vetcellen. Die hebben eveneens poort 4 en luisteren net zo goed naar insuline. Ze halen de extra suiker binnen en maken er vet van, als appeltje voor de dorst.</p>
+            <p>Maar let op: vetcellen zijn geen stil opslaghok. Als ze te vol raken, gaan ze signalen uitzenden die insuline dwarszitten. Daar komen we zo op terug.</p>
+
+            <h2 class="section-title"><i class="fas fa-scale-balanced"></i> <span>Halte 7: De nier, de boekhouder die geen korreltje kwijtraakt</span></h2>
+            <p>De nieren filteren elke dag suiker uit het bloed en sturen bijna alles terug via de dubbele poorten, tenzij er meer suiker is dan ze aankunnen.</p>
+            <p>De laatste halte van onze poortentour is de nier, de krenterige boekhouder van het lichaam. Hij spoelt het bloed schoon en voert afval af met de urine, maar laat geen enkel suikerkorreltje verloren gaan.</p>
+            <p>Elke nier is ongeveer zo groot als je vuist, en we hebben er twee. Toch draaien ze samen als een complete fabriek die nooit stilstaat, dag en nacht.</p>
+            <p>Elke dag filteren je nieren zo'n 180 liter bloedvocht, dat zijn wel 120 grote flessen water! Daarbij wordt ongeveer 160 gram suiker per dag gefilterd, zo'n 40 theelepels.</p>
+            <p>Als al die suiker verloren zou gaan, zouden we elke dag een enorme hoeveelheid energie verspillen. Hier komen de dubbele poorten in actie:</p>
+            <ul class="check-list">
+                <li><strong>Aan het begin van het nierbuisje:</strong> dubbele poort 2 haalt het grootste deel terug, zo'n 80 tot 90% van de suiker.</li>
+                <li><strong>Aan het eind van het buisje:</strong> dubbele poort 1 vangt op wat erdoor glipte, als een keeper.</li>
+                <li><strong>Terug naar het bloed:</strong> poort 2, aan de andere kant van de cel, precies zoals in de darm.</li>
+            </ul>
+            <p>Het resultaat? Normaal gesproken komt <strong><em>minder dan 1% van de gefilterde suiker in de urine terecht</em></strong>. Een boekhouder die tot op de laatste cent alles terughaalt!</p>
+            <p>Maar ook deze boekhouder heeft zijn grenzen. Als de bloedsuiker te hoog oploopt, is er meer suiker dan de poorten aankunnen, en het teveel komt in de urine terecht.</p>
+            <p><strong>Uit de geschiedenis:</strong> artsen in het oude India merkten dat mieren afkwamen op de urine van bepaalde patiënten, en noemden de ziekte "<strong><em>honingurine</em></strong>". Eeuwen later schreef de grote arts Ibn Sina (in Europa bekend als Avicenna) over diabetes in zijn beroemde "<strong><em>Canon van de geneeskunde</em></strong>".</p>
+            <p>Mensen zagen de nierpoorten dus al duizenden jaren geleden overstromen, lang voordat iemand wist dat ze bestonden.</p>
+
+            <h2 class="section-title"><i class="fas fa-bell-slash"></i> <span>Als de deurbel niet meer gehoord wordt: hoe insulineresistentie ontstaat</span></h2>
+            <p><a href="{site:/insulin-resistance-calculator.html}">Insulineresistentie</a> betekent dat de cellen van je spieren, lever en vetweefsel de deurbel van insuline niet meer goed horen. De suiker blijft in het bloed hangen, en de alvleesklier moet steeds meer insuline sturen.</p>
+            <p>Terug naar onze postbode. Stel je voor dat hij aanbelt, maar de bewoner heeft een koptelefoon op en hoort niets. De bel werkt en de insuline is er, maar de boodschap komt niet goed binnen.</p>
+            <p>Het gevolg: er komen minder poorten naar het celoppervlak, en Suikertje blijft buiten in het bloed staan wachten tot iemand opendoet.</p>
+            <p>Wat doet de alvleesklier dan? Zoals elke koppige postbode belt hij harder en vaker aan, en stuurt hij steeds grotere hoeveelheden insuline.</p>
+            <p>En hier zit de valkuil: jarenlang <strong><em>kan je bloedsuiker bij onderzoek gewoon normaal lijken</em></strong>, omdat de alvleesklier het met extra insuline compenseert. Maar achter de schermen groeit het probleem in stilte.</p>
+            <p>Neem nou "Henk", een kantoormedewerker van 45. Elk jaar laat hij zijn bloed prikken, en elk jaar is zijn suiker normaal. Dus zegt hij: "Gelukkig, niks aan de hand!"</p>
+            <p>Wat hij niet weet: zijn alvleesklier draait al jaren overuren, en zijn buikje groeit ongemerkt. Tot op een dag de uitslag komt: <a href="/nl/diabetes/prediabetes.html">prediabetes</a>. Het verhaal begon niet die dag. Het begon jaren geleden.</p>
+            <p>Na verloop van tijd raken de bètacellen uitgeput, als een medewerker die jarenlang dubbele diensten draait. Als ze het niet meer bijbenen, gaat de bloedsuiker omhoog: eerst <strong><em>prediabetes</em></strong>, en later mogelijk <strong><em>diabetes type 2</em></strong>.</p>
+            <p>Zelfs de lever wordt "doof". Hij hoort het bevel "opslaan en stoppen" niet meer, en blijft suiker uit de voorraadkast vrijgeven, ook als dat helemaal niet nodig is.</p>
+            <p><strong>Waarom worden cellen doof?</strong> Wetenschappers puzzelen het hele verhaal nog uit, maar een aantal oorzaken is bekend:</p>
+            <ul class="check-list">
+                <li><strong><a href="/nl/articles/fatty-liver-and-visceral-fat.html">Te veel buikvet</a>:</strong> een van de belangrijkste oorzaken. Als de vetvoorraden vol raken, loopt het vet over naar plekken waar het niet hoort, zoals de lever en de spieren, en daar verstoort het de bedrading die de boodschap van insuline doorgeeft.</li>
+                <li><strong>Signalen van sluimerende ontsteking:</strong> overvolle vetcellen sturen signalen uit die de boodschap verstoren, als ruis op een telefoonlijn.</li>
+                <li><strong>Te weinig beweging:</strong> een spier die niet werkt, vergeet hoe hij zijn poorten tevoorschijn haalt.</li>
+                <li><strong>Bewerkt eten:</strong> eten vol geraffineerde koolhydraten, suiker en verzadigd vet.</li>
+                <li><strong>Te weinig slaap:</strong> in een onderzoek was één nacht te kort slapen al genoeg om het lichaam van gezonde mensen minder gevoelig te maken voor insuline.</li>
+                <li><strong>Dingen waar we weinig aan kunnen doen:</strong> erfelijkheid en familiegeschiedenis, leeftijd, sommige hormonale aandoeningen zoals polycysteus ovariumsyndroom (PCOS), en bepaalde medicijnen. Ook roken speelt een rol.</li>
+            </ul>
+            <p><strong>Hoe merk je het?</strong> <strong><em>Meestal zijn er helemaal geen klachten</em></strong>, en dat maakt het juist verraderlijk. Toch zijn er signalen om op te letten: een groeiend buikje, <strong><em>donkere, fluweelachtige huid</em></strong> in de plooien van nek en oksels, of kleine huidflapjes.</p>
+            <p>De enige manier om het zeker te weten is bloedonderzoek bij je huisarts, zoals de <strong><em>nuchtere bloedsuiker</em></strong> en het <strong><em><a href="{site:/hba1c-calculator.html}">HbA1c</a></em></strong> (je gemiddelde bloedsuiker over ongeveer drie maanden).</p>
+
+            <h2 class="section-title"><i class="fas fa-person-walking"></i> <span>Het goede nieuws: zo laat je de poorten weer luisteren</span></h2>
+            <p>Insulineresistentie <strong><em>verbetert flink met eenvoudige aanpassingen in je leefstijl</em></strong>. Leefstijlprogramma's blijken het risico op diabetes type 2 <strong><em>ongeveer te halveren</em></strong>.</p>
+            <p>Weet je nog, het geheim dat we bij de spieren ontdekten? Naast insuline is er een tweede sleutel voor de poorten, en die heb je zelf in handen. Dit kun je doen:</p>
+            <ul class="check-list">
+                <li><strong>Zet je spieren aan het werk:</strong> het advies is minstens <strong><em>150 minuten beweging per week</em></strong>, dus een halfuur op vijf dagen. Krachttraining maakt je spieren groter, en grotere spieren zijn een grotere suikeropslag. En omdat het effect van bewegen een dag of twee aanhoudt, maakt zelfs om de dag bewegen al verschil.</li>
+                <li><strong>Een kort wandelingetje na het eten:</strong> in een onderzoek bij mensen met diabetes type 2 verlaagde <strong><em>tien minuten wandelen na elke maaltijd</em></strong> de bloedsuiker na het eten meer dan één wandeling van een halfuur per dag. Het grootste verschil zat na het avondeten. Dus na die flinke <a href="{food:boerenkool-stamppot}">stamppot</a> kan de bank best tien minuutjes wachten!</li>
+                <li><strong>Een paar kilo maakt veel uit:</strong> in het grootste preventieonderzoek op dit gebied verkleinde <strong><em>5 tot 7% gewichtsverlies</em></strong> de kans op diabetes. Weeg je 90 kilo, dan gaat het om maar 5 of 6 kilo. Daar hoef je geen wonderen voor te verrichten.</li>
+                <li><strong>Slaap is geen luxe:</strong> genoeg slaap hoort net zo goed bij het plan als eten en bewegen. En die late avonden scrollend op je telefoon? Daar betaal je de volgende ochtend de prijs voor.</li>
+                <li><strong>Een slim bord:</strong> je kunt minderen met geraffineerde koolhydraten, suiker en gezoete drankjes, en meer groente, hele vruchten, eiwitten en onbewerkt eten nemen.</li>
+            </ul>
+            <p><strong>En een paar kleine ruiltjes op je bord maken een groot verschil:</strong></p>
+            <ul class="check-list">
+                <li>Je kunt fruit beter heel eten dan als <a href="{food:fresh-orange-juice}">sap</a> drinken, want de vezels remmen hoe snel de suiker binnenkomt.</li>
+                <li>Je kunt wit brood en witte rijst af en toe vervangen door <a href="{food:whole-wheat-bread}">volkorenbrood</a> en <a href="{food:bulgur}">bulgur</a>.</li>
+                <li>Je kunt eiwitten en groente toevoegen aan je koolhydraten, zoals een stukje kip en een salade naast je <a href="{food:white-pasta}">pasta</a>.</li>
+                <li>En water is altijd een betere tafelgenoot dan <a href="{food:coca-cola}">gezoete frisdrank</a>.</li>
+            </ul>
+            <p>Nu iets belangrijks: niet al het eten laat je bloedsuiker even snel stijgen. Het ene eten laat je suiker als een raket omhoogschieten, het andere laat hem rustig stijgen, als iemand die de trap neemt.</p>
+            <p>Dat meten we met iets wat <strong><em><a href="{site:/glycemic-load-calculator.html}">glykemische lading</a></em></strong> heet: hoeveel een voedingsmiddel, in de hoeveelheid die je echt eet, je bloedsuiker werkelijk laat stijgen. Hoe lager, hoe rustiger je alvleesklier en je poorten het hebben.</p>
+            <p>Om je dat rekenwerk te besparen, bouwen we de WiBo-app. Scan in de supermarkt de barcode van een product, en je ziet meteen de glykemische lading. Is die hoog, dan stelt de app een lichter alternatief voor. Er is zelfs een speciaal doel voor insulineresistentie.</p>
+            <p>Volg <a href="{site:/boodi.html}">de WiBo-pagina op onze website</a>, dan hoor je als eerste wanneer de app uitkomt. Tot die tijd: de trap is beter dan de raket.</p>
+
+            <h2 class="section-title"><i class="fas fa-flag-checkered"></i> <span>Het einde van de reis</span></h2>
+            <p>We zijn bij de laatste halte. We hebben gezien hoe één klein suikerkorreltje langs zoveel poorten komt, elk ontworpen voor één precieze taak.</p>
+            <p>Poorten die altijd openstaan voor de hersenen, verstopte poorten in de spieren die op de deurbel wachten, en dubbele poorten in de nieren die geen korreltje kwijtraken. Zo'n precies ontwerp dat zelfs een theelepel suiker in je bloed tot op de gram wordt bijgehouden.</p>
+            <p>En als de poorten doof worden, ligt de tweede sleutel in onze eigen handen: <strong><em>bewegen, slapen en een slim bord</em></strong>.</p>
+            <p>Je mag je gordel nu losmaken en voorzichtig uitstappen… en neem alsjeblieft de trap, niet de lift!</p>'''),
+sv=dict(
+ title='Insulinresistens: vad händer med sockret när du äter det?',
+ h1='En fantastisk resa inuti din kropp: sockerportarna och hur insulinresistens uppstår',
+ crumb='Sockerportar och insulinresistens',
+ summary='En rolig resa genom människokroppen till sockerportarna: var de finns, hur de fungerar, hur insulinresistens uppstår och vilka enkla vardagsvanor som hjälper.',
+ cat='Diabetes och metabol hälsa',
+ desc='En rolig resa genom människokroppen till sockerportarna: var de finns, hur de fungerar, hur insulinresistens uppstår och vilka enkla vardagsvanor som hjälper.',
+ hero_alt='Ung kvinna dricker ett glas iskall cola på stranden en sommardag',
+ about=['Insulin resistance', 'Glucose transporters', 'Blood glucose regulation', 'Type 2 diabetes prevention'],
+ byline='Av dr Wassim Habib',
+ refs_label='Källor · Visa källor ▾',
+ disclaimer='<strong>Upplysning:</strong> den här artikeln är allmän information om kost och livsstil och ersätter inte råd från din läkare.',
+ body='''            <h2 class="section-title"><i class="fas fa-rocket"></i> <span>Spänn fast bältet!</span></h2>
+            <p>Kom igen nu, killar och tjejer: spänn fast säkerhetsbältet och gör er redo! Nu ger vi oss ut på en fantastisk resa inuti människokroppen, för att förundras över skapelsens under.</p>
+            <p>I dag åker vi inte till stranden eller fjällen. Vi gör oss lika små som ett enda sockerkorn och följer med en tugga mat in i kroppen.</p>
+            <p>Vår reskamrat är ett klyftigt litet sockerkorn som heter ”Sötis”. Sötis är <strong><em>glukos</em></strong>, även kallat druvsocker, och hon är kroppens viktigaste bränsle.</p>
+            <p>Det finns bara ett litet problem: Sötis kan inte promenera in i vilken cell som helst. Varje cell har en vägg, varje vägg har dörrar, och varje dörr har sin egen historia.</p>
+            <p>Vi kallar de här dörrarna för ”<strong><em>sockerportarna</em></strong>”, och det är dem dagens resa handlar om. Vi ska ta reda på var de finns, hur de öppnas och stängs, och vem som har nycklarna.</p>
+            <p>I slutet av resan besöker vi ett kvarter med problem: portar som har blivit ”döva” och inte längre hör dörrklockan ordentligt. Det kallas <strong><em>insulinresistens</em></strong>, och vi går igenom det steg för steg.</p>
+            <p>Redo? Se till att ni har vatten med er, för vägen är lång… och full av sötsaker.</p>
+
+            <h2 class="section-title"><i class="fas fa-door-open"></i> <span>Hållplats 1: Varför behöver sockret en port?</span></h2>
+            <p>Socker kan inte ta sig in i en cell på egen hand, eftersom cellens vägg består av ett fettlager, och socker älskar vatten, inte fett.</p>
+            <p>Tänk på olja och vatten i en salladsskål: hur mycket du än rör blandas de inte. Samma sak gäller Sötis och cellens vägg. Hon kan dunka huvudet i den ett helt år utan att komma in.</p>
+            <p>Och varför måste hon in över huvud taget? Jo, så här är det: inne i varje cell finns små fabriker som förbränner socker och omvandlar det till energi, precis som en motor som förbränner bränsle. Kommer Sötis inte in, stannar motorn.</p>
+            <p>En dörr är alltså ett måste. Och här ser vi skapelsens skönhet: cellerna har fått två sorters portar, var och en med sitt eget jobb:</p>
+            <ul class="check-list">
+                <li><strong>Vanliga portar:</strong> de fungerar som en rutschkana. Sockret glider från där det är trångt till där det finns plats, utan att betala ett öre och utan att det går åt någon energi. Vi ger dem nummer: port 1, 2, 3, 4 och 5, och varje nummer har sin egen plats i kroppen.</li>
+                <li><strong>Dubbelportar:</strong> de öppnar bara för sockret om det har med sig en partner, och den partnern är <strong><em>natrium</em></strong>, samma ämne som finns i vanligt bordssalt. Det är som med tangon: det krävs två! Vi <strong><em>kallar dem dubbelport 1 och dubbelport 2.</em></strong></li>
+            </ul>
+            <p>Den stora skillnaden: vanliga portar följer bara med strömmen. Dubbelportarna kan, tack vare sin partner, dra in socker i cellen även när det redan finns mer socker inne än ute. De simmar med andra ord mot strömmen.</p>
+            <p>Kom ihåg det, för nu ska vi hälsa på varje port där den bor. Och vårt första riktiga stopp är… din mun.</p>
+            <figure class="article-figure">
+                <img src="/images/sugar-gates-inside-the-cell.webp" alt="Illustration av sockerportarna i cellens vägg: sockerkorn glider genom en vanlig port, medan ett sockerkorn går in genom en dubbelport med två saltkompisar" width="1200" height="670" loading="lazy" decoding="async">
+            </figure>
+
+            <h2 class="section-title"><i class="fas fa-utensils"></i> <span>Hållplats 2: Från tugga till tarm</span></h2>
+            <p>Sötis resa börjar i munnen, men hennes riktiga väg in i blodet går genom tunntarmen, via två dörrar: en in och en ut.</p>
+            <p>När du äter en <a href="{food:white-bread}">brödskiva</a> eller en tallrik <a href="{food:white-rice}">ris</a> är Sötis inte ensam. <strong><em>Stärkelse</em></strong> är ett långt halsband, och varje pärla på det är en Sötis som håller sin syster i handen.</p>
+            <p>Redan från första tuggan börjar saliven klippa sönder halsbandet. I tarmen gör bukspottet och enzymer som sitter på tarmväggen klart jobbet, tills varenda pärla har lossnat.</p>
+            <p>Testa det här experimentet: tugga en bit bröd i en hel minut utan att svälja. Det börjar smaka lite sött! Det är saliven som klipper stärkelsehalsbandet till sockerpärlor mitt framför ögonen på dig, eller rättare sagt, mitt på tungan🤪.</p>
+            <p>Förresten, det vita sockret du rör ner i kaffet är två pärlor som håller varandra i handen: Sötis och hennes kusin Fruktina (<strong><em><a href="/sv/articles/fruktos-frukt-vs-tillsatt-socker.html">fruktos</a></em></strong>), fruktsockret. Mjölksockret är också ett par: Sötis och Mjölkina (<strong><em>galaktos</em></strong>).</p>
+            <p>Tunntarmens vägg är inte alls slät. Den är full av veck och små fingrar som kallas <strong><em>tarmludd</em></strong> – lite som en ryamatta – och det gör ytan som suger upp maten enormt mycket större.</p>
+            <p>På den sida av cellen som vetter mot maten står dubbelport 1. Den drar in Sötis tillsammans med två natriumkompisar, så hon får två livvakter, inte bara en! Mjölkina kommer in genom samma dörr.</p>
+            <p>Fruktina har däremot en helt egen dörr: port 5, fruktsockerporten.</p>
+            <p>När de väl är inne i cellen går de ut på andra sidan, in i blodet, genom port 2. In genom en dörr, ut genom en annan.</p>
+            <p><strong>Kul att veta på vägen:</strong> när Sötis går in tillsammans med natrium följer vatten med. Det är hemligheten bakom vätskeersättning, som innehåller både socker och salt: tillsammans hjälper de tarmen att suga upp vatten snabbare.</p>
+            <p>Från tarmen kan Sötis inte bara vandra vart hon vill. Hon reser med blodet som kommer från tarmarna, och det blodet passerar levern först, längs en egen motorväg som kallas <strong><em>portådern</em></strong>. Nästa hållplats: levern🏃🏻‍♂️!</p>
+
+            <h2 class="section-title"><i class="fas fa-warehouse"></i> <span>Hållplats 3: Levern, kroppens skafferi</span></h2>
+            <p>Levern är kroppens sockerlager, och dess port öppnas åt båda hållen: den släpper in socker efter en måltid och släpper ut det när du är hungrig.</p>
+            <p>Minns du mormors skafferi? Burkar med sylt och inlagd gurka, som man fyllde på under sommaren för att familjen skulle klara vintern. Levern gör precis likadant med Sötis.</p>
+            <p>Efter en måltid, när blodet är fullt av socker, går Sötis in i levern genom port 2. Det är en bred port som släpper igenom socker åt båda hållen, beroende på vad som behövs.</p>
+            <p>Inne i levern kopplas sockerpärlorna ihop till ett förråd som kallas <strong><em>glykogen</em></strong>. Levern gör alltså ett helt nytt halsband av socker, men den här gången för att lägga på lager.</p>
+            <p>Och på natten, när du sover och inte äter? Då öppnar levern skafferiet. Den bryter ner glykogenet och skickar ut Sötis i blodet igen genom samma port, så att hjärnan inte går hungrig medan du sover sött.</p>
+            <p>Och om det dröjer ännu längre innan du äter, ger levern inte upp. Den börjar tillverka helt nytt socker av andra ämnen i kroppen, som en händig kock som trollar fram något gott av resterna i kylen.</p>
+            <p>Men vem talar om för levern när den ska lagra och när den ska öppna skafferiet? Två hormoner, som två nycklar: <strong><em>insulin</em></strong> säger ”lagra!” och <strong><em>glukagon</em></strong> säger ”släpp ut!” Båda kommer från hållplatsen vi är på väg till nu.</p>
+
+            <h2 class="section-title"><i class="fas fa-tower-observation"></i> <span>Hållplats 4: Bukspottkörteln, kontrollrummet</span></h2>
+            <p>Bukspottkörteln håller koll på ditt blodsocker och skickar ut insulin när sockret stiger och glukagon när det sjunker.</p>
+            <p>Den ligger gömd bakom magsäcken och har två jobb. Det ena är att skicka matsmältningssaft till tarmen <strong><em>(det får en egen artikel snart, för det är ett väldigt viktigt ämne, och ännu mer spännande),</em></strong> och det andra är att skicka ut hormoner i blodet.</p>
+            <p>Cellerna som tillverkar hormonerna sitter i små grupper som kallas <strong><em>de Langerhanska öarna</em></strong>, utspridda som små öar i ett hav. Varje ö har två sorters mycket viktig personal:</p>
+            <ul class="check-list">
+                <li><strong>Betaceller:</strong> de tillverkar insulin, hormonet som meddelar: ”Nu kommer sockret, in med det och lägg undan det!”</li>
+                <li><strong>Alfaceller:</strong> de tillverkar glukagon, som meddelar: ”Sockret sjunker! Hallå levern, öppna skafferiet!”</li>
+            </ul>
+            <p>Men hur vet betacellerna hur mycket socker det finns? De har portar som släpper in socker i takt med hur mycket som finns i blodet. Ju mer socker som kommer in, desto tydligare förstår de att blodet är fullt, och desto mer insulin släpper de ut.</p>
+            <p>Så vad gör insulinet egentligen? Tänk dig det som en brevbärare som går från hus till hus och ringer på. Många celler har en egen dörrklocka just för insulinet, och den kallas <strong><em>insulinreceptorn</em></strong>.</p>
+            <p>När insulinet ringer på den klockan går ett meddelande in i cellen: ”Öppna portarna, Sötis är här!” Insulinet är alltså inte själva porten, utan den som ger order om att öppna den, i de butiker som väntar på order.</p>
+            <p>Mellan insulin och glukagon hålls blodsockret i en fin balans. Och här är något att tappa hakan över: allt socker som cirkulerar i blodet hos en person som väger 70 kg är <strong><em>bara cirka 4 gram, ungefär en tesked</em></strong>!</p>
+            <p>Men alla butiker väntar inte på brevbäraren. Vissa har portar som står öppna hela tiden, och det är dit vi ska härnäst.</p>
+
+            <h2 class="section-title"><i class="fas fa-brain"></i> <span>Hållplats 5: Hjärnan och de röda blodkropparna</span></h2>
+            <p>Hjärnan och de röda blodkropparna behöver inte vänta på lov från insulinet. Deras portar står öppna hela tiden, eftersom de inte tål att gå hungriga en enda minut.</p>
+            <p>Välkommen till hjärnan, familjens bortskämda minsting. Den väger bara cirka 2 % av kroppsvikten, men använder <strong><em>cirka 20 % av den energi</em></strong> som kroppen får från socker. En femtedel av energin går till ett litet organ i huvudet!</p>
+            <p>Innan Sötis når hjärnan måste hon passera en säkerhetskontroll som kallas <strong><em>blod–hjärnbarriären</em></strong>. Den skyddar hjärnan mot allt konstigt som flyter omkring i blodet.</p>
+            <p>Vid den här barriären står port 1 vakt. Den jobbar dygnet runt och släpper igenom socker utan insulin. Bakom barriären har nervcellerna en egen port: port 3.</p>
+            <p>Port 3 har en fin talang: den fångar socker även när det finns väldigt lite i blodet, som en magnet. Så även i magra tider får hjärnan sin del före alla andra.</p>
+            <p>Därför är det hjärnan som slår larm först när sockret sjunker för lågt: yrsel, förvirring och svårt att koncentrera sig.</p>
+            <p>Och förresten har hjärnan en inbyggd reservplan. Om man går hungrig länge gör levern om fett till ett alternativt bränsle, och hjärnan hämtar en del av sin energi därifrån för att klara de tuffa tiderna.</p>
+            <p>På vägen genom blodomloppet passerar vi de röda blodkropparna, syrets budbilar. De här cellerna har inga <strong><em>energimotorer</em></strong> som förbränner fett, så de kan bara gå på socker. <strong><em>(De här cellerna gav upp sin dyrbaraste ägodel, sina energimotorer, bara för din skull, så att de kan bära mer syre och leverera allt till dina celler utan att själva använda ett enda andetag av det. Och åh, om du bara visste vad varje cigarett du röker gör med dem 🚬 😱… det kommer en artikel om det också snart.)</em></strong></p>
+            <p>De använder också port 1, som står öppen dygnet runt – inget lov behövs. Varje organ har fått precis den port som passar dess jobb. Visst är det fantastiskt?</p>
+
+            <h2 class="section-title"><i class="fas fa-dumbbell"></i> <span>Hållplats 6: Muskler och fett, de gömda portarna</span></h2>
+            <p>Musklerna är sockrets största kund efter en måltid, och deras portar ligger gömda inne i cellen tills insulinet kommer, eller tills du börjar röra på dig.</p>
+            <p>Nu har vi kommit till kroppens största marknad. Efter en måltid är det musklerna som tar den största delen av sockret i blodet.</p>
+            <p>Men här är något märkligt. Port 4, musklernas och fettets port, sitter inte på cellens yta. Den ligger undanstoppad i cellens vitrinskåp: små blåsor som kallas <strong><em>vesiklar</em></strong>.</p>
+            <p>Precis som finporslinet i mammas vitrinskåp: ingen får röra det, det har mamma bestämt, och det tas bara fram när det kommer gäster. Här är gästen Sötis, och insulinet är den som ringer på och meddelar: ”Gästerna är här!”</p>
+            <p>När insulinet ringer på cellens dörrklocka öppnas skåpet, och portarna flyttar upp till cellens yta och sätter sig i väggen. Då blir sockrets inflöde upp till tio eller tjugo gånger större.</p>
+            <p>Och när insulinet försvinner åker portarna tillbaka in i skåpet. Ett system som öppnar och stänger precis efter behov. Fantastiskt!</p>
+            <p><strong>Och här kommer hela resans bästa hemlighet:</strong> <strong><em>rörelse öppnar exakt samma portar utan insulin!</em></strong> När en muskel arbetar plockar den själv fram sina portar, som om husets ägare öppnade dörren innan någon ens hunnit knacka.</p>
+            <p>Under träning kan en muskel suga åt sig socker <strong><em>upp till 100 gånger</em></strong> snabbare än i vila. Och efteråt är muskeln ”idel öra” för insulinet i flera timmar, ibland i ett eller två dygn.</p>
+            <p>Med regelbunden träning bygger musklerna till och med fler portar än tidigare. Det är som att bredda butiksdörren och anställa mer personal.</p>
+            <p>Musklerna lagrar också socker som glykogen, men de är lite själviska: förrådet är bara till eget bruk, och till skillnad från levern skickar de inte tillbaka det ut i blodet.</p>
+            <p>Längs vägen har även fettcellerna port 4, och de lyssnar också på insulinet. De drar in extra socker och gör om det till fett som sparas för sämre tider.</p>
+            <p>Men se upp: fettceller är inte bara ett tyst förråd. När de blir överfulla börjar de skicka ut signaler som stör insulinet. Det återkommer vi till snart.</p>
+
+            <h2 class="section-title"><i class="fas fa-scale-balanced"></i> <span>Hållplats 7: Njuren, revisorn som aldrig tappar ett korn</span></h2>
+            <p>Njurarna filtrerar socker ur blodet varje dag och skickar tillbaka nästan allt genom dubbelportarna, så länge det inte är mer socker än de klarar av.</p>
+            <p>Sista hållplatsen på vår rundtur bland portarna är njuren, kroppens snåla revisor. Den tvättar blodet och skickar ut avfall med urinen, men den låter inte ett enda sockerkorn gå till spillo.</p>
+            <p>Varje njure är ungefär lika stor som din knytnäve, och vi har två. Men tillsammans arbetar de som en hel fabrik som aldrig stannar, varken dag eller natt.</p>
+            <p>Varje dag filtrerar njurarna cirka 180 liter blodvätska, det är ungefär 120 stora vattenflaskor! Tillsammans med den filtreras runt 160 gram socker per dag, ungefär 40 teskedar.</p>
+            <p>Om allt det sockret gick förlorat skulle vi slösa bort enorma mängder energi varenda dag. Det är här dubbelportarna kommer in:</p>
+            <ul class="check-list">
+                <li><strong>I början av njurkanalen:</strong> dubbelport 2 tar tillbaka den största delen, cirka 80 till 90 % av sockret.</li>
+                <li><strong>I slutet av kanalen:</strong> dubbelport 1 fångar det som slank förbi, som en målvakt.</li>
+                <li><strong>Tillbaka till blodet:</strong> port 2, på andra sidan cellen, precis som i tarmen.</li>
+            </ul>
+            <p>Resultatet? Normalt hamnar <strong><em>mindre än 1 % av det filtrerade sockret i urinen</em></strong>. En revisor som räknar varenda öre!</p>
+            <p>Men även den här revisorn har sina gränser. Om blodsockret stiger för högt blir det mer socker än portarna klarar av, och överskottet rinner ut i urinen.</p>
+            <p><strong>Lite historia:</strong> forntida indiska läkare märkte att myror samlades kring urinen hos vissa patienter, så de kallade sjukdomen för ”<strong><em>honungsurin</em></strong>”. Århundraden senare skrev den store läkaren Ibn Sina (känd i Europa som Avicenna) om diabetes i sitt berömda verk <strong><em>Läkekonstens kanon</em></strong>.</p>
+            <p>Så i tusentals år har människor sett njurportarna svämma över, långt innan någon visste att de fanns.</p>
+
+            <h2 class="section-title"><i class="fas fa-bell-slash"></i> <span>När dörrklockan inte hörs: så uppstår insulinresistens</span></h2>
+            <p><a href="{site:/insulin-resistance-calculator.html}">Insulinresistens</a> betyder att cellerna i musklerna, levern och fettet inte längre hör insulinets dörrklocka ordentligt. Sockret blir kvar i blodet, och bukspottkörteln måste skicka ut mer och mer insulin.</p>
+            <p>Tillbaka till vår brevbärare. Tänk dig att han ringer på, men den som bor i huset har hörlurar på sig och hör ingenting. Klockan fungerar och insulinet finns där, men budskapet går inte fram.</p>
+            <p>Resultatet: färre portar kommer upp till cellens yta, och Sötis blir stående ute i blodet och väntar på att någon ska släppa in henne.</p>
+            <p>Så vad gör bukspottkörteln? Som en envis brevbärare ringer den högre och oftare, och skickar ut allt större mängder insulin.</p>
+            <p>Och här är fällan: i flera år <strong><em>kan blodproverna fortfarande visa normalt socker</em></strong>, eftersom bukspottkörteln täcker upp med extra insulin. Men bakom kulisserna växer problemet i det tysta.</p>
+            <p>Ta till exempel ”Anders”, 45 år, som jobbar på kontor. Varje år lämnar han blodprov, och varje år är sockret normalt. Så han säger: ”Skönt, allt är bra!”</p>
+            <p>Vad han inte vet är att hans bukspottkörtel har jobbat övertid i flera år, medan magen i smyg har vuxit. Så en dag kommer svaret: <a href="/sv/diabetes/prediabetes.html">prediabetes</a>. Historien började inte den dagen. Den började för flera år sedan.</p>
+            <p>Med tiden blir betacellerna utslitna, som en anställd som har jobbat dubbla pass i åratal. När de inte hänger med längre börjar blodsockret stiga: först <strong><em>prediabetes</em></strong>, och senare kanske <strong><em>typ 2-diabetes</em></strong>.</p>
+            <p>Även levern blir ”döv”. Den hör inte längre ordern ”lagra och sluta”, så den fortsätter att släppa ut socker från skafferiet även när det inte behövs.</p>
+            <p><strong>Varför blir cellerna döva?</strong> Forskarna håller fortfarande på att lägga pusslet, men vissa orsaker är välkända:</p>
+            <ul class="check-list">
+                <li><strong><a href="/sv/articles/fatty-liver-and-visceral-fat.html">För mycket magfett</a>:</strong> en av de viktigaste orsakerna. När fettförråden blir fulla svämmar fettet över till platser där det inte hör hemma, som levern och musklerna, och där trasslar det till ledningarna som för fram insulinets budskap.</li>
+                <li><strong>Signaler om låggradig inflammation:</strong> överfulla fettceller skickar ut signaler som stör budskapet, som brus på en telefonlinje.</li>
+                <li><strong>För lite rörelse:</strong> en muskel som inte arbetar glömmer hur den plockar fram sina portar.</li>
+                <li><strong>Processad mat:</strong> mat full av raffinerade kolhydrater, socker och mättat fett.</li>
+                <li><strong>För lite sömn:</strong> i en studie räckte det med en enda natt med för lite sömn för att friska människors kroppar skulle bli mindre känsliga för insulin.</li>
+                <li><strong>Saker vi inte kan påverka så mycket:</strong> gener och diabetes i släkten, ålder, vissa hormonella tillstånd som polycystiskt ovariesyndrom (PCOS), och vissa läkemedel. Även rökning hör till orsakerna.</li>
+            </ul>
+            <p><strong>Hur märker man det?</strong> <strong><em>Oftast märks ingenting alls</em></strong>, och det är just det som gör det lurigt. Men vissa tecken är värda att lägga märke till: en växande mage, <strong><em>mörk, sammetsliknande hud</em></strong> i hudvecken i nacken och i armhålorna, eller små hudflikar.</p>
+            <p>Det enda sättet att veta säkert är blodprov via vårdcentralen eller din läkare, till exempel <strong><em>fasteblodsocker</em></strong> och <strong><em><a href="{site:/hba1c-calculator.html}">HbA1c</a></em></strong>, även kallat långtidssocker (ditt genomsnittliga blodsocker under ungefär tre månader).</p>
+
+            <h2 class="section-title"><i class="fas fa-person-walking"></i> <span>Den goda nyheten: så får du portarna att lyssna igen</span></h2>
+            <p>Insulinresistens <strong><em>blir mycket bättre med enkla förändringar i livsstilen</em></strong>. Livsstilsprogram har visat sig <strong><em>ungefär halvera</em></strong> risken för typ 2-diabetes.</p>
+            <p>Minns du hemligheten vi upptäckte vid musklernas hållplats? Det finns en andra nyckel till portarna förutom insulin, och den nyckeln har du i dina egna händer. Så här kan du göra:</p>
+            <ul class="check-list">
+                <li><strong>Sätt musklerna i arbete:</strong> rekommendationen är minst <strong><em>150 minuter fysisk aktivitet i veckan</em></strong>, alltså en halvtimme fem dagar i veckan. Styrketräning bygger muskler, och större muskler betyder ett större sockerlager. Och eftersom effekten av träning håller i sig ett eller två dygn gör även varannan dag skillnad.</li>
+                <li><strong>En kort promenad efter maten:</strong> i en studie av personer med typ 2-diabetes sänkte <strong><em>en tiominuterspromenad efter varje måltid</em></strong> blodsockret efter maten mer än en enda promenad på 30 minuter om dagen. Störst skillnad blev det efter middagen. Så efter en rejäl tallrik <a href="{food:swedish-meatballs-kottbullar-with-cream-gravy}">köttbullar</a> och potatismos kan soffan vänta i tio minuter!</li>
+                <li><strong>Några kilo gör stor skillnad:</strong> i den största studien i sitt slag om att förebygga diabetes minskade <strong><em>en viktnedgång på 5 till 7 %</em></strong> risken att få sjukdomen. Väger du 90 kilo handlar det om bara 5 eller 6 kilo, inget mirakel.</li>
+                <li><strong>Sömn är ingen lyx:</strong> tillräckligt med sömn är en del av planen, precis som mat och rörelse. De där sena kvällarna med mobilen får du betala för nästa morgon.</li>
+                <li><strong>En smart tallrik:</strong> du kan dra ner på raffinerade kolhydrater, socker och söta drycker, och äta mer grönsaker, hel frukt, protein och mindre bearbetad mat.</li>
+            </ul>
+            <p><strong>Och några små byten på tallriken gör stor skillnad:</strong></p>
+            <ul class="check-list">
+                <li>Du kan äta frukten hel i stället för att dricka den som <a href="{food:fresh-orange-juice}">juice</a>, eftersom fibrerna bromsar hur snabbt sockret kommer in.</li>
+                <li>Du kan ibland byta ut vitt bröd och vitt ris mot <a href="{food:whole-wheat-bread}">fullkornsbröd</a> och <a href="{food:bulgur}">bulgur</a>.</li>
+                <li>Du kan lägga till protein och grönsaker till kolhydraterna, till exempel grillad kyckling och en sallad till <a href="{food:white-pasta}">pastan</a>.</li>
+                <li>Och vatten är alltid ett bättre sällskap till maten än <a href="{food:coca-cola}">söt läsk</a>.</li>
+            </ul>
+            <p>Nu till en viktig sak: all mat höjer inte blodsockret lika snabbt. Viss mat får sockret att skjuta i höjden som en raket, annan höjer det långsamt, som någon som tar trappan.</p>
+            <p>Det mäter vi med något som kallas <strong><em><a href="{site:/glycemic-load-calculator.html}">glykemisk belastning</a></em></strong>: hur mycket ett livsmedel, i den mängd du faktiskt äter, verkligen höjer ditt blodsocker. Ju lägre den är, desto lättare får bukspottkörteln och portarna det.</p>
+            <p>Och för att du inte ska behöva räkna ut det själv bygger vi appen WiBo. Skanna en produkts streckkod i mataffären, så visar appen dess glykemiska belastning. Är den hög föreslår appen ett lättare alternativ. Den har till och med ett mål som är gjort speciellt för insulinresistens.</p>
+            <p>Följ <a href="{site:/boodi.html}">WiBo-sidan på vår webbplats</a>, så är du bland de första att få veta när appen lanseras. Tills dess: trappan slår raketen.</p>
+
+            <h2 class="section-title"><i class="fas fa-flag-checkered"></i> <span>Slutet på resan</span></h2>
+            <p>Nu är vi framme vid sista hållplatsen. Vi har sett hur ett litet sockerkorn passerar så många portar, var och en skapad för ett exakt jobb.</p>
+            <p>Portar som alltid står öppna för hjärnan, gömda portar i musklerna som väntar på dörrklockan, och dubbelportar i njurarna som aldrig tappar ett korn. En så exakt konstruktion att kroppen håller koll på teskeden socker i ditt blod ner till grammet.</p>
+            <p>Och när portarna blir döva har vi den andra nyckeln i våra egna händer: <strong><em>rörelse, sömn och en smart tallrik</em></strong>.</p>
+            <p>Nu kan ni knäppa upp säkerhetsbältet och kliva ut försiktigt… och snälla, ta trappan, inte hissen!</p>'''),
+    ),
+)
+
+
+ARTICLES = [SUGAR_FREE_CEREALS, PREDIABETES, GESTATIONAL_DIABETES, FATTY_LIVER_GUIDE, HYPERTENSION_INSULIN, FRUCTOSE, SUGAR_GATES, INSULIN_RESISTANCE_SV,
             LEPTIN_SV, CORTISOL_SV, INTERMITTENT_FASTING_SV, MAGNESIUM_SV, BONE_HEALTH_SV, THYROID_SV]

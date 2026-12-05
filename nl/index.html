@@ -56,7 +56,7 @@
                 "@type": "ImageObject",
                 "url": "https://wibohealth.com/images/og-wibo-health.jpg"
             },
-            "dateModified": "2026-11-23T15:27:02+01:00",
+            "dateModified": "2026-12-05T19:12:59+01:00",
             "breadcrumb": {
                 "@id": "https://wibohealth.com/nl/index.html#breadcrumb"
             }
@@ -1500,16 +1500,16 @@
                 font-size: 13px !important; line-height: 1.45 !important; min-height: 2.9em;      /* two lines, so the cards line up */
             }
 
-            /* odd last card: the full-width row of #compact-article-cards */
+            /* odd last card of the featured trio: a full-width row; in the article grid the FIRST card is the wide one (2026-12-05) */
             .hero .feature-trio .leptin-feature-card:last-child:nth-child(odd),
-            .hero-stats .article-stat-box:last-child:nth-child(odd) {
+            .hero-stats .article-stat-box:first-child {
                 grid-column: 1 / -1; display: grid !important; grid-template-columns: 85px minmax(0, 1fr); gap: 2px 12px; padding: 10px 12px !important;
             }
             .hero .feature-trio .leptin-feature-card:last-child:nth-child(odd) .feature-thumb,
-            .hero-stats .article-stat-box:last-child:nth-child(odd) .stat-thumb-container { width: 85px !important; height: 85px !important; aspect-ratio: auto !important; }
-            .hero-stats .article-stat-box:last-child:nth-child(odd) .stat-article-badge { margin: 0; }
+            .hero-stats .article-stat-box:first-child .stat-thumb-container { width: 85px !important; height: 85px !important; aspect-ratio: auto !important; }
+            .hero-stats .article-stat-box:first-child .stat-article-badge { margin: 0; }
             .hero .feature-trio .leptin-feature-card:last-child:nth-child(odd) h3,
-            .hero-stats .article-stat-box:last-child:nth-child(odd) h4 { font-size: 15px !important; min-height: 0; }
+            .hero-stats .article-stat-box:first-child h4 { font-size: 15px !important; min-height: 0; }
 
             /* supplement comparison: a slim ribbon instead of the stacked card */
             .hero .compare-feature-card { display: flex !important; flex-direction: row !important; align-items: center; gap: 10px;
@@ -1615,6 +1615,23 @@
     <!-- Lead pair (2026-10-30): the prediabetes guide and the newest article as two equal cards with the gold frame and
          beam; picture beside the text (category, two-line title, two-line summary) and a visible button, on every screen.
          Two columns from 860px, stacked below; the cards of a row share their height. -->
+    <!-- Article grid (user rule, 2026-12-05): the newest grid article takes a wide card across the top, the rest sit below
+         it (computer: rows of 4; 860-1024px: rows of 4; 640-859px: rows of 2; phones: the compact wide row + rows of 2). -->
+    <style id="grid-lead-card">
+        @media (min-width: 640px) {
+            .hero .hero-stats .article-stat-box:first-child { grid-column: 1 / -1; display: grid !important;
+                grid-template-columns: minmax(0, 42%) minmax(0, 1fr); grid-template-areas: "thumb badge" "thumb details";
+                align-content: center; gap: 8px 22px; padding: 14px !important; }
+            .hero .hero-stats .article-stat-box:first-child .stat-thumb-container { grid-area: thumb; aspect-ratio: 16 / 9 !important; }
+            .hero .hero-stats .article-stat-box:first-child .stat-article-badge { grid-area: badge; align-self: end; justify-self: start; margin: 0 !important; }
+            .hero .hero-stats .article-stat-box:first-child .stat-article-details { grid-area: details; align-self: start; padding: 0 !important; }
+            .hero .hero-stats .article-stat-box:first-child .stat-article-details h4 { font-size: 1.3rem !important; min-height: 0; }
+            .hero .hero-stats .article-stat-box:first-child .stat-article-details p { display: -webkit-box !important; -webkit-line-clamp: 3;
+                -webkit-box-orient: vertical; overflow: hidden; margin: 8px 0 0 !important; font-size: 0.95rem; line-height: 1.6; opacity: 0.85; }
+        }
+        @media (min-width: 640px) and (max-width: 859px) { .hero .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (min-width: 860px) { .hero .hero-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    </style>
     <style id="lead-pair-cards">
         .hero .feature-lead-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: stretch;
             max-width: 1100px; margin: 0 auto 22px; }
@@ -2062,6 +2079,13 @@
                 'feat_fructose_title': 'الفركتوز: بالفاكهة صديق، وبالعلبة عدو… شو القصة؟',
                 'feat_fructose_sum': 'ليش الفركتوز بالتفاحة ما بيضرك، وبالمشروب الغازي بيروح على كبدك؟ شرح بسيط للسكر المصنّع، والفرق بين البدائل، وكيف تخفف السكر.',
                 'feat_fructose_alt': 'شاب وفتاة يختاران بين الفاكهة الطازجة والمشروبات المحلاة والسكر المصنّع',
+                'ha_gates': 'بوابات السكر ومقاومة الإنسولين',
+                'ha_gates_href': '/articles/sugar-gates-insulin-resistance.html',
+                'feat_gates_cat': '🍬 مقال جديد / السكري ومتلازمة الأيض',
+                'feat_gates_title': 'رحلة عجيبة جوّا جسمك: بوابات السكر وكيف بتصير مقاومة الإنسولين',
+                'feat_gates_sum': 'رحلة ممتعة داخل جسم الإنسان نتعرّف فيها على بوابات السكر: أين توجد وكيف تعمل، وكيف تحدث مقاومة الإنسولين، وما الخطوات البسيطة في نمط الحياة التي تساعد على التخفيف منها.',
+                'feat_gates_alt': 'شابة تشرب كوباً من الكولا المثلّجة على الشاطئ في يوم صيفي',
+                'card_badge_bp': 'القلب والأوعية الدموية 🫀',
                 'card_badge_prediabetes': 'السكري ومتلازمة الأيض 🩺',
                 'card_badge_liver': 'الكبد ومتلازمة الأيض 🫀',
                 'card_badge_cereal': 'دليل غذائي 🌾',
@@ -2256,6 +2280,13 @@
                 'feat_fructose_title': 'Fructose: A Friend in Fruit, a Foe in the Can… What\'s the Story?',
                 'feat_fructose_sum': 'Why doesn\'t the fructose in an apple hurt you, while the fructose in a soft drink heads for your liver? A simple guide to added sugar, the alternatives, and cutting down.',
                 'feat_fructose_alt': 'A young man and woman choosing between fresh fruit, sweetened drinks and added sugar',
+                'ha_gates': 'The sugar gates and insulin resistance',
+                'ha_gates_href': '/en/articles/sugar-gates-insulin-resistance.html',
+                'feat_gates_cat': '🍬 New article / Diabetes & Metabolic Health',
+                'feat_gates_title': 'An Amazing Journey Inside Your Body: The Sugar Gates and How Insulin Resistance Happens',
+                'feat_gates_sum': 'A fun journey inside the human body to meet the sugar gates: where they are, how they work, how insulin resistance happens, and the simple lifestyle steps that help.',
+                'feat_gates_alt': 'Young woman drinking a glass of iced cola on the beach on a summer day',
+                'card_badge_bp': 'Heart & Blood Vessels 🫀',
                 'card_badge_prediabetes': 'Diabetes & Metabolic Health 🩺',
                 'card_badge_liver': 'Liver & Metabolic Health 🫀',
                 'card_badge_cereal': 'Nutrition Guide 🌾',
@@ -2450,6 +2481,13 @@
                 'feat_fructose_title': 'Fructose: vriend in fruit, vijand in het blikje… hoe zit dat?',
                 'feat_fructose_sum': 'Waarom schaadt de fructose in een appel je niet, terwijl die in frisdrank naar je lever gaat? Uitleg over toegevoegde suiker, de alternatieven en minder suiker eten.',
                 'feat_fructose_alt': 'Een jonge man en vrouw kiezen tussen vers fruit, gezoete dranken en toegevoegde suiker',
+                'ha_gates': 'De suikerpoorten en insulineresistentie',
+                'ha_gates_href': '/nl/articles/suikerpoorten-insulineresistentie.html',
+                'feat_gates_cat': '🍬 Nieuw artikel / Diabetes & metabole gezondheid',
+                'feat_gates_title': 'Een wonderlijke reis door je lichaam: de suikerpoorten en hoe insulineresistentie ontstaat',
+                'feat_gates_sum': 'Een leuke reis door het menselijk lichaam langs de suikerpoorten: waar ze zitten, hoe ze werken, hoe insulineresistentie ontstaat en welke eenvoudige stappen in je leefstijl helpen.',
+                'feat_gates_alt': 'Jonge vrouw drinkt een glas cola met ijs op het strand op een zomerdag',
+                'card_badge_bp': 'Hart en bloedvaten 🫀',
                 'card_badge_prediabetes': 'Diabetes & metabole gezondheid 🩺',
                 'card_badge_liver': 'Lever & metabole gezondheid 🫀',
                 'card_badge_cereal': 'Voedingsgids 🌾',
@@ -2588,9 +2626,20 @@
             <!-- 1. Lead articles: two equal cards side by side (stacked below 860px), same frame, beam and button.
                  RULE (user, 2026-10-31): a new article always takes the FIRST card; the two cards are always the two latest
                  articles. The previous first card moves to second, the old second card moves down to the hero-stats grid.
-                 Now: fructose (2026-10-31), then high blood pressure (2026-10-30). Add `hidden` to park a card. -->
+                 Now: sugar gates (2026-12-05), then fructose (2026-10-31). Add `hidden` to park a card. -->
             <div class="feature-lead-pair">
             <div class="leptin-feature-card latest-article-card feature-lead feature-glow" id="latestArticleCard">
+                <div class="feature-thumb">
+                    <img src="/images/sugar-gates-insulin-resistance-thumb.webp" srcset="/images/sugar-gates-insulin-resistance-thumb.webp 640w, /images/sugar-gates-insulin-resistance-cover.webp 1200w" sizes="(max-width: 859px) 36vw, 200px" alt="Jonge vrouw drinkt een glas cola met ijs op het strand op een zomerdag" data-i18n-alt="feat_gates_alt" width="640" height="360" fetchpriority="high" decoding="async">
+                </div>
+                <div class="leptin-feature-content">
+                    <span class="feature-badge feature-badge-new" data-i18n="feat_gates_cat">🍬 Nieuw artikel / Diabetes & metabole gezondheid</span>
+                    <h3 data-i18n="feat_gates_title">Een wonderlijke reis door je lichaam: de suikerpoorten en hoe insulineresistentie ontstaat</h3>
+                    <p data-i18n="feat_gates_sum">Een leuke reis door het menselijk lichaam langs de suikerpoorten: waar ze zitten, hoe ze werken, hoe insulineresistentie ontstaat en welke eenvoudige stappen in je leefstijl helpen.</p>
+                </div>
+                <a href="/nl/articles/suikerpoorten-insulineresistentie.html" class="leptin-feature-btn" data-i18n-href="ha_gates_href" data-i18n="feat_bp_btn">Lees het artikel</a>
+            </div>
+            <div class="leptin-feature-card latest-article-card feature-lead feature-glow">
                 <div class="feature-thumb">
                     <img src="/images/fructose-fruit-vs-sugar-thumb.webp" srcset="/images/fructose-fruit-vs-sugar-thumb.webp 640w, /images/fructose-fruit-vs-sugar-card.webp 1191w" sizes="(max-width: 859px) 36vw, 200px" alt="Een jonge man en vrouw kiezen tussen vers fruit, gezoete dranken en toegevoegde suiker" data-i18n-alt="feat_fructose_alt" width="640" height="360" fetchpriority="high" decoding="async">
                 </div>
@@ -2600,17 +2649,6 @@
                     <p data-i18n="feat_fructose_sum">Waarom schaadt de fructose in een appel je niet, terwijl die in frisdrank naar je lever gaat? Uitleg over toegevoegde suiker, de alternatieven en minder suiker eten.</p>
                 </div>
                 <a href="/nl/articles/fructose-fruit-vs-bewerkte-suiker.html" class="leptin-feature-btn" data-i18n-href="ha_fructose_href" data-i18n="feat_bp_btn">Lees het artikel</a>
-            </div>
-            <div class="leptin-feature-card latest-article-card feature-lead feature-glow">
-                <div class="feature-thumb">
-                    <img src="/images/high-blood-pressure-sugar-thumb.webp" srcset="/images/high-blood-pressure-sugar-thumb.webp 640w, /images/high-blood-pressure-sugar-card.webp 1280w" sizes="(max-width: 859px) 36vw, 200px" alt="Bezorgde vrouw meet haar bloeddruk met een bovenarmmeter, naast een zoutvaatje, gezoete koffie en een chocoladedessert" data-i18n-alt="feat_bp_alt" width="640" height="360" fetchpriority="high" decoding="async">
-                </div>
-                <div class="leptin-feature-content">
-                    <span class="feature-badge feature-badge-new" data-i18n="feat_bp_cat">🫀 Nieuw artikel / Hart en bloedvaten</span>
-                    <h3 data-i18n="feat_bp_title">Geloof het of niet: suiker jaagt je bloeddruk omhoog… niet alleen zout!</h3>
-                    <p data-i18n="feat_bp_sum">Hoge bloeddruk terwijl je bijna geen zout eet? Zoek het bij de suiker: hoe insuline je bloeddruk verhoogt, hoe je thuis goed meet en een plan voor je bloedvaten.</p>
-                </div>
-                <a href="/nl/articles/hoge-bloeddruk-suiker-insuline.html" class="leptin-feature-btn" data-i18n-href="feat_bp_href" data-i18n="feat_bp_btn">Lees het artikel</a>
             </div>
             </div>
             <script>
@@ -2634,9 +2672,21 @@
                 <a href="/nl/supplements.html?v=6.0" class="compare-feature-btn" data-i18n="compare_btn">Probeer Nu</a>
             </div>
 
-            <!-- 3. Article grid: ALWAYS 8 cards = the 8 latest articles after the two lead cards, newest first
-                 (user rule, 2026-10-31). A new article pushes the oldest card out (it stays in the #articles list). -->
+            <!-- 3. Article grid: the latest articles after the two lead cards, newest first (user rule, 2026-10-31).
+                 Since 2026-12-05 (user): 9 cards, no article leaves the grid; the newest one is the wide card on top (#grid-lead-card). -->
             <div class="hero-stats">
+                <a href="/nl/articles/hoge-bloeddruk-suiker-insuline.html" class="stat-box article-stat-box" data-i18n-href="feat_bp_href">
+                    <div class="stat-article-badge" data-i18n="card_badge_bp">Hart en bloedvaten 🫀</div>
+                    <div class="stat-thumb-container">
+                        <img src="/images/high-blood-pressure-sugar-thumb.webp" alt="Bezorgde vrouw meet haar bloeddruk met een bovenarmmeter, naast een zoutvaatje, gezoete koffie en een chocoladedessert" data-i18n-alt="feat_bp_alt" class="stat-article-img" width="640" height="360" loading="lazy" decoding="async">
+                    </div>
+                    <div class="stat-article-details">
+                        <h4 data-i18n="feat_bp_title">Geloof het of niet: suiker jaagt je bloeddruk omhoog… niet alleen zout!</h4>
+                        <p data-i18n="feat_bp_sum">Hoge bloeddruk terwijl je bijna geen zout eet? Zoek het bij de suiker: hoe insuline je bloeddruk verhoogt, hoe je thuis goed meet en een plan voor je bloedvaten.</p>
+                        <span class="stat-read-more" data-i18n="card_btn_hba1c">Lees het volledige artikel <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </a>
+
                 <a href="/nl/articles/fatty-liver-and-visceral-fat.html" class="stat-box article-stat-box" data-i18n-href="feat_liver_href">
                     <div class="stat-article-badge" data-i18n="card_badge_liver">Lever & metabole gezondheid 🫀</div>
                     <div class="stat-thumb-container">
@@ -2827,6 +2877,7 @@
             <p class="home-articles-sub" data-i18n="home_articles_sub">Voorlichtingsartikelen, medisch beoordeeld door Dr. Wassim Habib</p>
             <!-- every article as a small cover card, newest first (rule 2026-10-31); a new article goes at the top -->
             <div class="home-articles-links home-articles-cards">
+                <a href="/nl/articles/suikerpoorten-insulineresistentie.html" class="home-article-card" data-i18n-href="ha_gates_href"><img alt="" src="/images/sugar-gates-insulin-resistance-thumb.webp" width="640" height="360" loading="lazy" decoding="async"><span data-i18n="ha_gates">De suikerpoorten en insulineresistentie</span></a>
                 <a href="/nl/articles/fructose-fruit-vs-bewerkte-suiker.html" class="home-article-card" data-i18n-href="ha_fructose_href"><img alt="" src="/images/fructose-fruit-vs-sugar-thumb.webp" width="640" height="360" loading="lazy" decoding="async"><span data-i18n="ha_l10">Fructose: vriend in fruit, vijand in het blikje</span></a>
                 <a href="/nl/articles/hoge-bloeddruk-suiker-insuline.html" class="home-article-card" data-i18n-href="feat_bp_href"><img alt="" src="/images/high-blood-pressure-sugar-thumb.webp" width="640" height="360" loading="lazy" decoding="async"><span data-i18n="ha_bp">Hoge bloeddruk en suiker: het verborgen verband</span></a>
                 <a href="/nl/articles/fatty-liver-and-visceral-fat.html" class="home-article-card" data-i18n-href="feat_liver_href"><img alt="" src="/images/fatty-liver-guide-thumb.webp" width="640" height="360" loading="lazy" decoding="async"><span data-i18n="ha_l4">Verborgen leververvetting en insulineresistentie</span></a>

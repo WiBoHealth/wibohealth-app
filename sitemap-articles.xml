@@ -333,5 +333,53 @@
     <xhtml:link rel="alternate" hreflang="sv" href="https://wibohealth.com/sv/articles/fruktos-frukt-vs-tillsatt-socker.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wibohealth.com/en/articles/fructose-fruit-vs-processed-sugar.html"/>
   </url>
+  <url>
+    <loc>https://wibohealth.com/articles/sugar-gates-insulin-resistance.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://wibohealth.com/images/sugar-gates-insulin-resistance-cover.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://wibohealth.com/articles/sugar-gates-insulin-resistance.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wibohealth.com/en/articles/sugar-gates-insulin-resistance.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://wibohealth.com/nl/articles/suikerpoorten-insulineresistentie.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://wibohealth.com/sv/articles/sockerportar-insulinresistens.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wibohealth.com/en/articles/sugar-gates-insulin-resistance.html"/>
+  </url>
+  <url>
+    <loc>https://wibohealth.com/en/articles/sugar-gates-insulin-resistance.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://wibohealth.com/images/sugar-gates-insulin-resistance-cover.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://wibohealth.com/articles/sugar-gates-insulin-resistance.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wibohealth.com/en/articles/sugar-gates-insulin-resistance.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://wibohealth.com/nl/articles/suikerpoorten-insulineresistentie.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://wibohealth.com/sv/articles/sockerportar-insulinresistens.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wibohealth.com/en/articles/sugar-gates-insulin-resistance.html"/>
+  </url>
+  <url>
+    <loc>https://wibohealth.com/nl/articles/suikerpoorten-insulineresistentie.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://wibohealth.com/images/sugar-gates-insulin-resistance-cover.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://wibohealth.com/articles/sugar-gates-insulin-resistance.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wibohealth.com/en/articles/sugar-gates-insulin-resistance.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://wibohealth.com/nl/articles/suikerpoorten-insulineresistentie.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://wibohealth.com/sv/articles/sockerportar-insulinresistens.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wibohealth.com/en/articles/sugar-gates-insulin-resistance.html"/>
+  </url>
+  <url>
+    <loc>https://wibohealth.com/sv/articles/sockerportar-insulinresistens.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://wibohealth.com/images/sugar-gates-insulin-resistance-cover.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://wibohealth.com/articles/sugar-gates-insulin-resistance.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wibohealth.com/en/articles/sugar-gates-insulin-resistance.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://wibohealth.com/nl/articles/suikerpoorten-insulineresistentie.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://wibohealth.com/sv/articles/sockerportar-insulinresistens.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wibohealth.com/en/articles/sugar-gates-insulin-resistance.html"/>
+  </url>
   <!-- ARTICLE-PAGES:END -->
 </urlset>

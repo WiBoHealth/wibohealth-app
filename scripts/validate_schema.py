@@ -34,7 +34,10 @@ NAMED_AUTHOR_PAGES = {'diabetes/gestational-diabetes.html', 'en/diabetes/gestati
                       'nl/articles/hoge-bloeddruk-suiker-insuline.html',
                       # the fructose article (2026-10-31, fifth exception: medical review line by Dr. Wassim Habib)
                       'articles/fructose-fruit-vs-processed-sugar.html', 'en/articles/fructose-fruit-vs-processed-sugar.html',
-                      'nl/articles/fructose-fruit-vs-bewerkte-suiker.html'}
+                      'nl/articles/fructose-fruit-vs-bewerkte-suiker.html',
+                      # the sugar gates article (2026-12-05, sixth exception: byline by Dr. Wassim Habib, as in the approved file)
+                      'articles/sugar-gates-insulin-resistance.html', 'en/articles/sugar-gates-insulin-resistance.html',
+                      'nl/articles/suikerpoorten-insulineresistentie.html'}
 # every Swedish article is signed by Dr. Wassim Habib (decision 2026-10-23)
 NAMED_AUTHOR_PAGES |= {f'sv/articles/{p.name}' for p in (ROOT / 'sv' / 'articles').glob('*.html')}
 BANNED_KEYS = {'offers', 'aggregateRating', 'review', 'price', 'priceCurrency'}
