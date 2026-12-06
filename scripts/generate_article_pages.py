@@ -648,10 +648,15 @@ def build_site_page(p):
             </nav>
             <h1>{esc(p["h1"])}</h1>
 {p.get("top", "")}{img}{p["body"]}{note}        </article>'''
-    return shell(SV, title=p['title'], desc=p['desc'], urls=urls, schema=schema, main=main, draft=p.get('noindex', False),
+    page = shell(SV, title=p['title'], desc=p['desc'], urls=urls, schema=schema, main=main, draft=p.get('noindex', False),
                  extra_head=p.get('extra_head', ''),
                  og_type='profile' if p['kind'] == 'profile' else 'website', image=image,
                  image_alt=p.get('image_alt', ''), active=None, switch=switch)
+    if p.get('footer_rights'):                           # per-page copyright line (boodi page: WiBo app, 2026-12-06)
+        default = f'<p>{UI_SV["footer_rights"]}</p>'
+        assert page.count(default) == 1, p['key']
+        page = page.replace(default, f'<p>{p["footer_rights"]}</p>')
+    return page
 
 
 def lang_dir(lang, folder=''):

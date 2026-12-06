@@ -134,8 +134,6 @@ const foodsTranslations = {
         "footer_supp_index": "فهرس المكملات",
         "footer_privacy": "سياسة الخصوصية",
         "footer_terms": "شروط الاستخدام",
-        "footer_dev_a": "مُطور بـ",
-        "footer_dev_b": "من أجل بودي",
         "footer_rights": "© 2026 WiBo Health Group. جميع الحقوق محفوظة | إعداد فريق ويبو هيلث الطبي"
     },
     en: {
@@ -214,8 +212,6 @@ const foodsTranslations = {
         "footer_supp_index": "Supplement index",
         "footer_privacy": "Privacy Policy",
         "footer_terms": "Terms of Use",
-        "footer_dev_a": "Developed with",
-        "footer_dev_b": "for boodi",
         "footer_rights": "© 2026 WiBo Health Group. All rights reserved | WiBo Health Medical Team"
     },
     nl: {
@@ -294,8 +290,6 @@ const foodsTranslations = {
         "footer_supp_index": "Supplementenindex",
         "footer_privacy": "Privacybeleid",
         "footer_terms": "Algemene Voorwaarden",
-        "footer_dev_a": "Ontwikkeld met",
-        "footer_dev_b": "voor boodi",
         "footer_rights": "© 2026 WiBo Health Group. Alle rechten voorbehouden | Medisch Team WiBo Health"
     },
     sv: {
@@ -374,8 +368,6 @@ const foodsTranslations = {
         "footer_supp_index": "Kosttillskottsregister (på engelska)",
         "footer_privacy": "Integritetspolicy",
         "footer_terms": "Användarvillkor",
-        "footer_dev_a": "Utvecklad med",
-        "footer_dev_b": "för boodi",
         "footer_rights": "© 2026 WiBo Health Group. Alla rättigheter förbehållna."
     }
 };

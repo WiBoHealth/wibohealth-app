@@ -197,7 +197,6 @@ def localise_rest(t):
     # footer
     t = sub(r'<h4 style="color: #10b981; margin-bottom: 15px; font-size: 1\.1em;">📚 المصادر العلمية</h4>.*?</p>',
             FOOTER_SOURCES, t, flags=re.S, what='footer sources')
-    t = sub(r'💚 مُطور بـ (<span[^>]*>♥</span>) من أجل بودي', r'💚 Utvecklad med \1 för boodi', t, what='footer credit')
     return t
 
 

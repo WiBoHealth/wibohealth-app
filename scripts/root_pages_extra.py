@@ -7,16 +7,11 @@ COMMON entries are tried on every page (no error when absent).
 """
 
 THEME = {'en': 'Toggle theme', 'nl': 'Thema wisselen', 'sv': 'Byt tema'}
-CREDIT = {'en': 'Built with', 'nl': 'Gemaakt met', 'sv': 'Utvecklad med'}
-CREDIT_FOR = {'en': 'for boodi', 'nl': 'voor boodi', 'sv': 'för boodi'}
 
 COMMON = [
     ('title="المظهر"', {l: f'title="{v}"' for l, v in THEME.items()}),
     ('title="تبديل المظهر"', {l: f'title="{v}"' for l, v in THEME.items()}),
     ('title="تغيير المظهر"', {l: f'title="{v}"' for l, v in THEME.items()}),
-    ('💚 مُطور بـ ', {l: f'💚 {v} ' for l, v in CREDIT.items()}),
-    (' من أجل بودي', {l: f' {v}' for l, v in CREDIT_FOR.items()}),
-    ('من أجل بودي', CREDIT_FOR),
     ('<meta name="author" content="فريق ويبو هيلث الطبي">', {l: '<meta name="author" content="WiBo Health">' for l in THEME}),
     ('title="المفضلة"', {'en': 'title="Favourites"', 'nl': 'title="Favorieten"', 'sv': 'title="Favoriter"'}),
     ('<meta name="author" content="فريق WiBo Health الطبي">', {l: '<meta name="author" content="WiBo Health">' for l in THEME}),

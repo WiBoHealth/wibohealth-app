@@ -369,6 +369,7 @@ SITE_PAGES_SV = [
     # 'calculators' (/sv/calculators.html) is now the generated hub: scripts/generate_calculator_pages.py (2026-11-23)
     dict(
         key='boodi', slug='boodi', legacy='/boodi.html', kind='webpage', modified='2026-10-23',
+        footer_rights='© 2026 WiBo Health Group. Alla rättigheter förbehållna | WiBo-appen 💚',
         title='boodi 💚 – appen som skannar streckkoder, ingredienser och glykemiskt index | WiBo Health',
         h1='Möt boodi 💚 – din smarta hjälp i butiken', crumb='boodi-appen',
         desc='boodi skannar streckkoder och visar näringsvärden, glykemiskt index, ingredienser och tillsatser, och föreslår hälsosammare alternativ från samma hylla. Med ett kostprogram för en hälsosam livsstil.',

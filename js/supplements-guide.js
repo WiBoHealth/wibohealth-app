@@ -96,7 +96,6 @@ const translations = {
         footer_privacy: "سياسة الخصوصية",
         footer_terms: "شروط الاستخدام",
         footer_rights: "© 2026 WiBo Health. جميع الحقوق محفوظة.",
-        footer_boodi: "مُطور بـ ♥ من أجل بودي"
     },
     en: {
         nav_home: "Home",
@@ -159,7 +158,6 @@ const translations = {
         footer_privacy: "Privacy Policy",
         footer_terms: "Terms of Use",
         footer_rights: "© 2026 WiBo Health. All rights reserved.",
-        footer_boodi: "Developed with ♥ for boodi"
     },
     nl: {
         nav_home: "Home",
@@ -222,7 +220,6 @@ const translations = {
         footer_privacy: "Privacybeleid",
         footer_terms: "Gebruiksvoorwaarden",
         footer_rights: "© 2026 WiBo Health. Alle rechten voorbehouden.",
-        footer_boodi: "Ontwikkeld met ♥ voor boodi"
     }
 };
 
