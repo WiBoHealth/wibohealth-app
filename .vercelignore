@@ -19,6 +19,8 @@ screenshots/
 !/ads.txt
 !/app-ads.txt
 !/.well-known/security.txt
+# IndexNow key file (scripts/indexnow.py): only this one .txt
+!/d553330b36c0703d7d9460d52f6ce0a1.txt
 # Page generator and its editable data (source only, not part of the site)
 scripts/
 # Secrets and signing keys must never be deployed
