@@ -21,16 +21,15 @@ META = dict(
 
 T = {
     # homepage v2 (2026-12-09)
+    'hv_latest': 'Senaste artikeln',
+    'hv_read': 'Läs artikeln',
+    'hv_calc_all_btn': 'Visa alla kalkylatorer',
+    'hv_theme_toggle': 'Växla mellan ljust och mörkt läge',
     'hv_skip': "Till innehållet",
     'hv_menu': "Meny",
     'hv_close': "Stäng",
     'hv_lang': "Språk",
     'hv_lang_code': "SV",
-    'hv_settings': "Inställningar",
-    'hv_theme': "Utseende",
-    'hv_light': "Ljust",
-    'hv_dark': "Mörkt",
-    'hv_system': "Som enheten",
     'hv_app': "WiBo App",
     'hv_chat': "Chatta med oss",
     'hv_h1': "Pålitlig vägledning om mat och blodsocker",
@@ -126,7 +125,7 @@ T = {
     'card_title_bones': 'Skeletthälsa: mer än kalcium',
     'card_desc_bones': 'Skelettet behöver mer än kalcium: om D-vitamin, protein, rörelse och balansträning, och när du ska utredas för benskörhet.',
     'card_btn_bones': 'Läs artikeln <i class="fa-solid fa-arrow-right"></i>',
-    'card_badge_fasting': 'Medicinsk guide 🔥',
+    'card_badge_fasting': 'Medicinsk guide',
     'card_title_fasting': 'Periodisk fasta och myterna i sociala medier',
     'card_desc_fasting': 'Vad som händer i kroppen när du fastar, myten om frukosten, hur du hanterar huvudvärk och vem som inte ska fasta.',
     'card_btn_fasting': 'Läs artikeln <i class="fa-solid fa-arrow-right"></i>',
@@ -281,6 +280,7 @@ T = {
 # alt text by image src (the Arabic alts in index.html have no i18n key)
 ALT = {
     'images/card-leptin-resistance.webp': 'Varför äter jag men blir aldrig mätt?',
+    'images/card-intermittent-fasting.webp': 'Periodisk fasta och myterna i sociala medier',
     'images/card-thyroid-health.webp': 'Trög sköldkörtel och långsam ämnesomsättning',
     'images/dr-wassim.webp': 'Dr. Wassim Habib – grundare av WiBo Health',
 }

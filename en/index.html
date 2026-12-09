@@ -18,9 +18,9 @@
     <meta charset="UTF-8">
     <!-- Critical canvas: paint the page background in the active theme from the very first frame (no white flash) -->
     <style>html{background-color:#F8FAFC;color-scheme:light}html[data-theme="dark"]{background-color:#0F1412;color-scheme:dark}</style>
-    <!-- Theme boot (homepage v2): light unless the visitor chose dark or "same as device" in the settings menu.
+    <!-- Theme boot (homepage v2): light unless the visitor switched to dark with the sun/moon button.
          The choice is stored under its own key (wibo_theme_pref); the old OS-derived wibo_theme value is not read here. -->
-    <script>(function(h){var p,d=false;try{p=localStorage.getItem('wibo_theme_pref')}catch(e){}if(p==='dark')d=true;else if(p==='system')d=!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);h.setAttribute('data-theme',d?'dark':'light')})(document.documentElement);</script>
+    <script>(function(h){var p;try{p=localStorage.getItem('wibo_theme_pref')}catch(e){}h.setAttribute('data-theme',p==='dark'?'dark':'light')})(document.documentElement);</script>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -54,7 +54,7 @@
                 "@type": "ImageObject",
                 "url": "https://wibohealth.com/images/og-wibo-health.jpg"
             },
-            "dateModified": "2026-12-06T21:18:16+01:00",
+            "dateModified": "2026-12-09T14:08:57+01:00",
             "breadcrumb": {
                 "@id": "https://wibohealth.com/en/index.html#breadcrumb"
             }
@@ -138,10 +138,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <!-- Google Fonts (Cairo, font-display: swap) -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Homepage v2 (calm block layout; every rule is scoped under body.home-v2) -->
-    <link rel="stylesheet" href="/css/home-v2.css?v=1">
+    <link rel="stylesheet" href="/css/home-v2.css?v=2">
 
     <!-- PWA Manifest -->
     <link rel="manifest" href="/manifest.json">
@@ -197,15 +197,7 @@
                     <a class="lang-btn" href="/sv/index.html" hreflang="sv" lang="sv" data-lang="sv" data-lang-toggle="sv" title="Svenska">SV</a>
                     </div>
                 </div>
-                <div class="hv-drop">
-                    <button type="button" class="hv-icon-btn" aria-expanded="false" aria-controls="hvSettingsMenu" data-hv-drop data-i18n-aria="hv_settings" aria-label="Settings" data-i18n-title="hv_settings" title="Settings"><svg class="hv-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
-                    <div class="hv-menu hv-menu-end" id="hvSettingsMenu" role="menu">
-                        <div class="hv-menu-label" data-i18n="hv_theme">Appearance</div>
-                        <button type="button" role="menuitemradio" aria-checked="false" data-theme-pref="light"><span data-i18n="hv_light">Light</span></button>
-                        <button type="button" role="menuitemradio" aria-checked="false" data-theme-pref="dark"><span data-i18n="hv_dark">Dark</span></button>
-                        <button type="button" role="menuitemradio" aria-checked="false" data-theme-pref="system"><span data-i18n="hv_system">Same as device</span></button>
-                    </div>
-                </div>
+                <button type="button" class="hv-icon-btn hv-theme-btn" id="hvThemeBtn" aria-pressed="false" data-i18n-aria="hv_theme_toggle" aria-label="Switch between light and dark mode" data-i18n-title="hv_theme_toggle" title="Switch between light and dark mode"><svg class="hv-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" fill="#4F46E5"/></svg><svg class="hv-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.6" fill="#F59E0B"/><g stroke="#F59E0B" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></g></svg></button>
                 <button type="button" class="hv-icon-btn hv-burger" aria-expanded="false" aria-controls="hvDrawer" data-i18n-aria="hv_menu" aria-label="Menu" id="hvBurger"><svg class="hv-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
             </div>
         </div>
@@ -260,12 +252,29 @@
             </div>
         </section>
 
+        <!-- ============================================================ Featured: the newest article (one wide card)
+             RULE (user, 2026-12-09): this card always shows the newest article. When a new article arrives it takes this card,
+             and the article it replaces becomes the FIRST card of the grid below (newest first). Every article stays in the
+             archive list. -->
+        <section class="hv-featured-wrap" aria-labelledby="hvFeaturedTitle">
+            <div class="hv-container">
+                <a href="/en/articles/sugar-gates-insulin-resistance.html" class="hv-card hv-featured" data-i18n-href="ha_gates_href">
+                    <div class="hv-featured-img"><img src="/images/sugar-gates-insulin-resistance-cover.webp" srcset="/images/sugar-gates-insulin-resistance-thumb.webp 640w, /images/sugar-gates-insulin-resistance-cover.webp 1200w" sizes="(max-width: 859px) 100vw, 560px" alt="Young woman drinking a glass of iced cola on the beach on a summer day" data-i18n-alt="feat_gates_alt" width="1200" height="670" decoding="async" fetchpriority="high"></div>
+                    <div class="hv-featured-body">
+                        <div class="hv-featured-tags"><span class="hv-badge" data-i18n="hv_latest">Latest article</span><span class="hv-label" data-i18n="card_badge_prediabetes">Diabetes & Metabolic Health</span></div>
+                        <h2 id="hvFeaturedTitle" data-i18n="feat_gates_title">An Amazing Journey Inside Your Body: The Sugar Gates and How Insulin Resistance Happens</h2>
+                        <p data-i18n="feat_gates_sum">A fun journey inside the human body to meet the sugar gates: where they are, how they work, how insulin resistance happens, and the simple lifestyle steps that help.</p>
+                        <span class="hv-btn"><span data-i18n="hv_read">Read the article</span><svg class="hv-i hv-flip" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
         <!-- ============================================================ Block 3: calculators -->
         <section class="hv-section" aria-labelledby="hvCalcTitle">
             <div class="hv-container">
                 <div class="hv-section-head">
                     <h2 id="hvCalcTitle" data-i18n="hv_calc_title">Health calculators</h2>
-                    <a href="/en/calculators.html" class="hv-more"><span data-i18n="hv_calc_all">All calculators</span><svg class="hv-i hv-flip" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                 </div>
                 <div class="hv-calc-grid">
                     <a href="/en/bmi-calculator.html" class="hv-card hv-calc"><span class="hv-calc-abbr">BMI</span><h3 data-i18n="hv_c_bmi">Body mass index</h3><p data-i18n="hv_c_bmi_d">Check your weight for your height against the WHO categories.</p></a>
@@ -273,6 +282,7 @@
                     <a href="/en/whtr-calculator.html" class="hv-card hv-calc"><span class="hv-calc-abbr">WHtR</span><h3 data-i18n="hv_c_whtr">Waist-to-height ratio</h3><p data-i18n="hv_c_whtr_d">A simple marker of belly fat and cardiometabolic risk.</p></a>
                     <a href="/en/water-calculator.html" class="hv-card hv-calc"><span class="hv-calc-abbr">EFSA</span><h3 data-i18n="hv_c_water">Daily water needs</h3><p data-i18n="hv_c_water_d">How much fluid you need each day, based on EFSA guidance.</p></a>
                 </div>
+                <div class="hv-center"><a href="/en/calculators.html" class="hv-btn-outline"><span data-i18n="hv_calc_all_btn">View all calculators</span><svg class="hv-i hv-flip" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
             </div>
         </section>
 
@@ -310,8 +320,8 @@
 
         <!-- ============================================================ Block 5: articles (newest first), oversight, GI/II
              RULE (user, 2026-12-09, replaces the lead-pair / wide-card layout): one calm grid of equal cards, 3 per row on
-             desktop, the 9 newest articles, newest first. A new article goes in first; the last card moves to the archive
-             only (every article stays in the archive list below, newest first). -->
+             desktop: the 9 articles after the featured one, newest first. The article that leaves the featured card goes in first;
+             the last card moves to the archive only (every article stays in the archive list below, newest first). -->
         <section class="hv-section" id="articles" aria-labelledby="hvArticlesTitle">
             <div class="hv-container">
                 <div class="hv-section-head">
@@ -321,14 +331,6 @@
                     </div>
                 </div>
                 <div class="hv-article-grid">
-                <a href="/en/articles/sugar-gates-insulin-resistance.html" class="hv-card hv-article" data-i18n-href="ha_gates_href">
-                    <div class="hv-article-img"><img src="/images/sugar-gates-insulin-resistance-thumb.webp" alt="Young woman drinking a glass of iced cola on the beach on a summer day" data-i18n-alt="feat_gates_alt" width="640" height="360" loading="lazy" decoding="async"></div>
-                    <div class="hv-article-body">
-                        <span class="hv-label" data-i18n="card_badge_prediabetes">Diabetes & Metabolic Health</span>
-                        <h3 data-i18n="feat_gates_title">An Amazing Journey Inside Your Body: The Sugar Gates and How Insulin Resistance Happens</h3>
-                        <p data-i18n="feat_gates_sum">A fun journey inside the human body to meet the sugar gates: where they are, how they work, how insulin resistance happens, and the simple lifestyle steps that help.</p>
-                    </div>
-                </a>
                 <a href="/en/articles/fructose-fruit-vs-processed-sugar.html" class="hv-card hv-article" data-i18n-href="ha_fructose_href">
                     <div class="hv-article-img"><img src="/images/fructose-fruit-vs-sugar-thumb.webp" alt="A young man and woman choosing between fresh fruit, sweetened drinks and added sugar" data-i18n-alt="feat_fructose_alt" width="640" height="360" loading="lazy" decoding="async"></div>
                     <div class="hv-article-body">
@@ -391,6 +393,14 @@
                         <span class="hv-label" data-i18n="card_badge_leptin">Satiety Hormones</span>
                         <h3 data-i18n="ha_l5">The leptin and satiety puzzle</h3>
                         <p data-i18n="leptin_banner_desc">Your clinical guide to the deaf brain, the truth about fruit sugars, and quelling late-night cravings</p>
+                    </div>
+                </a>
+                <a href="/en/intermittent-fasting.html" class="hv-card hv-article">
+                    <div class="hv-article-img"><img src="/images/card-intermittent-fasting.webp" alt="Intermittent fasting and social media myths" width="640" height="360" loading="lazy" decoding="async"></div>
+                    <div class="hv-article-body">
+                        <span class="hv-label" data-i18n="card_badge_fasting">Clinical Guide</span>
+                        <h3 data-i18n="card_title_fasting">Intermittent Fasting & Social Media Myths</h3>
+                        <p data-i18n="card_desc_fasting">The truth about HGH and autophagy, debunking the breakfast fallacy, and the clinical solution to fasting headaches.</p>
                     </div>
                 </a>
                 </div>
@@ -548,16 +558,15 @@
         const translations = {
             ar: {
                 // homepage v2 (2026-12-09)
+                'hv_latest': 'أحدث مقال',
+                'hv_read': 'اقرأ المقال',
+                'hv_calc_all_btn': 'عرض جميع الحاسبات',
+                'hv_theme_toggle': 'تبديل الوضع الفاتح والداكن',
                 'hv_skip': 'انتقل إلى المحتوى',
                 'hv_menu': 'القائمة',
                 'hv_close': 'إغلاق',
                 'hv_lang': 'اللغة',
                 'hv_lang_code': 'AR',
-                'hv_settings': 'الإعدادات',
-                'hv_theme': 'المظهر',
-                'hv_light': 'فاتح',
-                'hv_dark': 'داكن',
-                'hv_system': 'حسب إعدادات الجهاز',
                 'hv_app': 'تطبيق ويبو',
                 'hv_chat': 'دردش معنا',
                 'hv_h1': 'دليلك الطبي الموثوق للغذاء وسكر الدم',
@@ -648,7 +657,7 @@
                 'card_title_bones': 'كذبة الكالسيوم وهشاشة العظام',
                 'card_desc_bones': 'عظامنا مو بس كالسيوم! سر الـ 64 معدن وملح الهملايا وفيتامين دال والدهون لترميم المفاصل والفقرات.',
                 'card_btn_bones': 'اضغط لقراءة المقال كاملاً <i class="fa-solid fa-arrow-left"></i>',
-                'card_badge_fasting': 'دليل سريري 🔥',
+                'card_badge_fasting': 'دليل سريري',
                 'card_title_fasting': 'الصيام المتقطع وخرافات السوشيال ميديا',
                 'card_desc_fasting': 'لغز هرمون النمو والالتهام الذاتي، كشف كذبة وجبة الفطور، والحل السحري لصداع الصيام وكيف تكسر صيامك صح.',
                 'card_btn_fasting': 'اضغط لقراءة المقال كاملاً <i class="fa-solid fa-arrow-left"></i>',
@@ -802,16 +811,15 @@
             },
             en: {
                 // homepage v2 (2026-12-09)
+                'hv_latest': 'Latest article',
+                'hv_read': 'Read the article',
+                'hv_calc_all_btn': 'View all calculators',
+                'hv_theme_toggle': 'Switch between light and dark mode',
                 'hv_skip': 'Skip to content',
                 'hv_menu': 'Menu',
                 'hv_close': 'Close',
                 'hv_lang': 'Language',
                 'hv_lang_code': 'EN',
-                'hv_settings': 'Settings',
-                'hv_theme': 'Appearance',
-                'hv_light': 'Light',
-                'hv_dark': 'Dark',
-                'hv_system': 'Same as device',
                 'hv_app': 'WiBo App',
                 'hv_chat': 'Chat with us',
                 'hv_h1': 'Trusted guidance on food and blood sugar',
@@ -902,7 +910,7 @@
                 'card_title_bones': 'The Calcium Myth & Bone Density',
                 'card_desc_bones': 'Bones are not just calcium! The secret of 64 trace minerals, Himalayan salt, Vitamin D, and healthy fats.',
                 'card_btn_bones': 'Click to Read Full Article <i class="fa-solid fa-arrow-right"></i>',
-                'card_badge_fasting': 'Clinical Guide 🔥',
+                'card_badge_fasting': 'Clinical Guide',
                 'card_title_fasting': 'Intermittent Fasting & Social Media Myths',
                 'card_desc_fasting': 'The truth about HGH and autophagy, debunking the breakfast fallacy, and the clinical solution to fasting headaches.',
                 'card_btn_fasting': 'Click to Read Full Article <i class="fa-solid fa-arrow-right"></i>',
@@ -1056,16 +1064,15 @@
             },
             nl: {
                 // homepage v2 (2026-12-09)
+                'hv_latest': 'Nieuwste artikel',
+                'hv_read': 'Lees het artikel',
+                'hv_calc_all_btn': 'Bekijk alle calculators',
+                'hv_theme_toggle': 'Wissel tussen lichte en donkere modus',
                 'hv_skip': 'Naar de inhoud',
                 'hv_menu': 'Menu',
                 'hv_close': 'Sluiten',
                 'hv_lang': 'Taal',
                 'hv_lang_code': 'NL',
-                'hv_settings': 'Instellingen',
-                'hv_theme': 'Weergave',
-                'hv_light': 'Licht',
-                'hv_dark': 'Donker',
-                'hv_system': 'Zoals apparaat',
                 'hv_app': 'WiBo App',
                 'hv_chat': 'Chat met ons',
                 'hv_h1': 'Betrouwbare informatie over voeding en bloedsuiker',
@@ -1156,7 +1163,7 @@
                 'card_title_bones': 'De Calciummythe & Botontkalking',
                 'card_desc_bones': 'Botten zijn meer dan calcium! De kracht van 64 mineralen, Keltisch/Himalayazout, vitamine D en vetten.',
                 'card_btn_bones': 'Lees het volledige artikel <i class="fa-solid fa-arrow-right"></i>',
-                'card_badge_fasting': 'Klinische Gids 🔥',
+                'card_badge_fasting': 'Klinische Gids',
                 'card_title_fasting': 'Periodiek Vasten & Social Media Fabels',
                 'card_desc_fasting': 'Groeihormoon, autofagie, de ontbijtmythe ontkracht en de klinische oplossing voor vastenhoofdpijn.',
                 'card_btn_fasting': 'Lees het volledige artikel <i class="fa-solid fa-arrow-right"></i>',
@@ -1448,30 +1455,18 @@
                 if (open) open.focus();
             });
 
-            // theme: light by default; the choice is kept in wibo_theme_pref. An explicit light/dark choice is also written to
-            // wibo_theme, so the other pages of the site (which read that key) follow it.
-            var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
-            function pref() { try { return localStorage.getItem('wibo_theme_pref') || 'light'; } catch (e) { return 'light'; } }
-            function apply() {
-                var p = pref(), dark = p === 'dark' || (p === 'system' && mq && mq.matches);
-                h.setAttribute('data-theme', dark ? 'dark' : 'light');
-                document.querySelectorAll('[data-theme-pref]').forEach(function (el) {
-                    el.setAttribute('aria-checked', el.getAttribute('data-theme-pref') === p ? 'true' : 'false');
-                });
-            }
-            document.querySelectorAll('[data-theme-pref]').forEach(function (el) {
-                el.addEventListener('click', function () {
-                    var p = el.getAttribute('data-theme-pref');
-                    try {
-                        localStorage.setItem('wibo_theme_pref', p);
-                        if (p === 'system') localStorage.removeItem('wibo_theme'); else localStorage.setItem('wibo_theme', p);
-                    } catch (e) {}
-                    apply();
-                    closeAll();
-                });
+            // theme: light by default; the sun/moon button switches light <-> dark in one click. The choice is kept in
+            // wibo_theme_pref and also written to wibo_theme, so the other pages of the site (which read that key) follow it.
+            var tbtn = document.getElementById('hvThemeBtn');
+            function isDark() { return h.getAttribute('data-theme') === 'dark'; }
+            function sync() { if (tbtn) tbtn.setAttribute('aria-pressed', isDark() ? 'true' : 'false'); }
+            if (tbtn) tbtn.addEventListener('click', function () {
+                var next = isDark() ? 'light' : 'dark';
+                h.setAttribute('data-theme', next);
+                try { localStorage.setItem('wibo_theme_pref', next); localStorage.setItem('wibo_theme', next); } catch (e) {}
+                sync();
             });
-            if (mq && mq.addEventListener) mq.addEventListener('change', apply);
-            apply();
+            sync();
 
             // reserved video slot: shown only when data-video holds a YouTube id; the player loads after a click
             var v = document.getElementById('hvVideo'), id = v && v.getAttribute('data-video');

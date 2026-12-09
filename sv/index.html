@@ -19,9 +19,9 @@
     <meta charset="UTF-8">
     <!-- Critical canvas: paint the page background in the active theme from the very first frame (no white flash) -->
     <style>html{background-color:#F8FAFC;color-scheme:light}html[data-theme="dark"]{background-color:#0F1412;color-scheme:dark}</style>
-    <!-- Theme boot (homepage v2): light unless the visitor chose dark or "same as device" in the settings menu.
+    <!-- Theme boot (homepage v2): light unless the visitor switched to dark with the sun/moon button.
          The choice is stored under its own key (wibo_theme_pref); the old OS-derived wibo_theme value is not read here. -->
-    <script>(function(h){var p,d=false;try{p=localStorage.getItem('wibo_theme_pref')}catch(e){}if(p==='dark')d=true;else if(p==='system')d=!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);h.setAttribute('data-theme',d?'dark':'light')})(document.documentElement);</script>
+    <script>(function(h){var p;try{p=localStorage.getItem('wibo_theme_pref')}catch(e){}h.setAttribute('data-theme',p==='dark'?'dark':'light')})(document.documentElement);</script>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -55,7 +55,7 @@
                 "@type": "ImageObject",
                 "url": "https://wibohealth.com/images/og-wibo-health.jpg"
             },
-            "dateModified": "2026-12-06T21:18:16+01:00",
+            "dateModified": "2026-12-09T14:08:57+01:00",
             "breadcrumb": {
                 "@id": "https://wibohealth.com/sv/index.html#breadcrumb"
             }
@@ -141,10 +141,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <!-- Google Fonts (Cairo, font-display: swap) -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Homepage v2 (calm block layout; every rule is scoped under body.home-v2) -->
-    <link rel="stylesheet" href="/css/home-v2.css?v=1">
+    <link rel="stylesheet" href="/css/home-v2.css?v=2">
 
     <!-- PWA Manifest -->
     <link rel="manifest" href="/manifest.json">
@@ -200,15 +200,7 @@
                     <a class="lang-btn active" href="/sv/index.html" hreflang="sv" lang="sv" data-lang="sv" data-lang-toggle="sv" title="Svenska" aria-current="page">SV</a>
                     </div>
                 </div>
-                <div class="hv-drop">
-                    <button type="button" class="hv-icon-btn" aria-expanded="false" aria-controls="hvSettingsMenu" data-hv-drop data-i18n-aria="hv_settings" aria-label="Inställningar" data-i18n-title="hv_settings" title="Inställningar"><svg class="hv-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
-                    <div class="hv-menu hv-menu-end" id="hvSettingsMenu" role="menu">
-                        <div class="hv-menu-label" data-i18n="hv_theme">Utseende</div>
-                        <button type="button" role="menuitemradio" aria-checked="false" data-theme-pref="light"><span data-i18n="hv_light">Ljust</span></button>
-                        <button type="button" role="menuitemradio" aria-checked="false" data-theme-pref="dark"><span data-i18n="hv_dark">Mörkt</span></button>
-                        <button type="button" role="menuitemradio" aria-checked="false" data-theme-pref="system"><span data-i18n="hv_system">Som enheten</span></button>
-                    </div>
-                </div>
+                <button type="button" class="hv-icon-btn hv-theme-btn" id="hvThemeBtn" aria-pressed="false" data-i18n-aria="hv_theme_toggle" aria-label="Växla mellan ljust och mörkt läge" data-i18n-title="hv_theme_toggle" title="Växla mellan ljust och mörkt läge"><svg class="hv-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" fill="#4F46E5"/></svg><svg class="hv-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.6" fill="#F59E0B"/><g stroke="#F59E0B" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></g></svg></button>
                 <button type="button" class="hv-icon-btn hv-burger" aria-expanded="false" aria-controls="hvDrawer" data-i18n-aria="hv_menu" aria-label="Meny" id="hvBurger"><svg class="hv-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
             </div>
         </div>
@@ -263,12 +255,29 @@
             </div>
         </section>
 
+        <!-- ============================================================ Featured: the newest article (one wide card)
+             RULE (user, 2026-12-09): this card always shows the newest article. When a new article arrives it takes this card,
+             and the article it replaces becomes the FIRST card of the grid below (newest first). Every article stays in the
+             archive list. -->
+        <section class="hv-featured-wrap" aria-labelledby="hvFeaturedTitle">
+            <div class="hv-container">
+                <a href="/sv/articles/sockerportar-insulinresistens.html" class="hv-card hv-featured" data-i18n-href="ha_gates_href">
+                    <div class="hv-featured-img"><img src="/images/sugar-gates-insulin-resistance-cover.webp" srcset="/images/sugar-gates-insulin-resistance-thumb.webp 640w, /images/sugar-gates-insulin-resistance-cover.webp 1200w" sizes="(max-width: 859px) 100vw, 560px" alt="Ung kvinna dricker ett glas iskall cola på stranden en sommardag" data-i18n-alt="feat_gates_alt" width="1200" height="670" decoding="async" fetchpriority="high"></div>
+                    <div class="hv-featured-body">
+                        <div class="hv-featured-tags"><span class="hv-badge" data-i18n="hv_latest">Senaste artikeln</span><span class="hv-label" data-i18n="card_badge_prediabetes">Diabetes och metabol hälsa</span></div>
+                        <h2 id="hvFeaturedTitle" data-i18n="feat_gates_title">En fantastisk resa inuti din kropp: sockerportarna och hur insulinresistens uppstår</h2>
+                        <p data-i18n="feat_gates_sum">En rolig resa genom människokroppen till sockerportarna: var de finns, hur de fungerar, hur insulinresistens uppstår och vilka enkla vardagsvanor som hjälper.</p>
+                        <span class="hv-btn"><span data-i18n="hv_read">Läs artikeln</span><svg class="hv-i hv-flip" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
         <!-- ============================================================ Block 3: calculators -->
         <section class="hv-section" aria-labelledby="hvCalcTitle">
             <div class="hv-container">
                 <div class="hv-section-head">
                     <h2 id="hvCalcTitle" data-i18n="hv_calc_title">Hälsokalkylatorer</h2>
-                    <a href="/sv/calculators.html" class="hv-more"><span data-i18n="hv_calc_all">Alla kalkylatorer</span><svg class="hv-i hv-flip" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                 </div>
                 <div class="hv-calc-grid">
                     <a href="/sv/bmi-calculator.html" class="hv-card hv-calc"><span class="hv-calc-abbr">BMI</span><h3 data-i18n="hv_c_bmi">Kroppsmasseindex</h3><p data-i18n="hv_c_bmi_d">Bedöm din vikt i förhållande till längden enligt WHO:s indelning.</p></a>
@@ -276,6 +285,7 @@
                     <a href="/sv/whtr-calculator.html" class="hv-card hv-calc"><span class="hv-calc-abbr">WHtR</span><h3 data-i18n="hv_c_whtr">Midja-längdkvot</h3><p data-i18n="hv_c_whtr_d">Ett enkelt mått på bukfett och kardiometabol risk.</p></a>
                     <a href="/sv/water-calculator.html" class="hv-card hv-calc"><span class="hv-calc-abbr">EFSA</span><h3 data-i18n="hv_c_water">Dagligt vätskebehov</h3><p data-i18n="hv_c_water_d">Hur mycket vätska du behöver per dag, enligt EFSA:s riktlinjer.</p></a>
                 </div>
+                <div class="hv-center"><a href="/sv/calculators.html" class="hv-btn-outline"><span data-i18n="hv_calc_all_btn">Visa alla kalkylatorer</span><svg class="hv-i hv-flip" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
             </div>
         </section>
 
@@ -313,8 +323,8 @@
 
         <!-- ============================================================ Block 5: articles (newest first), oversight, GI/II
              RULE (user, 2026-12-09, replaces the lead-pair / wide-card layout): one calm grid of equal cards, 3 per row on
-             desktop, the 9 newest articles, newest first. A new article goes in first; the last card moves to the archive
-             only (every article stays in the archive list below, newest first). -->
+             desktop: the 9 articles after the featured one, newest first. The article that leaves the featured card goes in first;
+             the last card moves to the archive only (every article stays in the archive list below, newest first). -->
         <section class="hv-section" id="articles" aria-labelledby="hvArticlesTitle">
             <div class="hv-container">
                 <div class="hv-section-head">
@@ -324,14 +334,6 @@
                     </div>
                 </div>
                 <div class="hv-article-grid">
-                <a href="/sv/articles/sockerportar-insulinresistens.html" class="hv-card hv-article" data-i18n-href="ha_gates_href">
-                    <div class="hv-article-img"><img src="/images/sugar-gates-insulin-resistance-thumb.webp" alt="Ung kvinna dricker ett glas iskall cola på stranden en sommardag" data-i18n-alt="feat_gates_alt" width="640" height="360" loading="lazy" decoding="async"></div>
-                    <div class="hv-article-body">
-                        <span class="hv-label" data-i18n="card_badge_prediabetes">Diabetes och metabol hälsa</span>
-                        <h3 data-i18n="feat_gates_title">En fantastisk resa inuti din kropp: sockerportarna och hur insulinresistens uppstår</h3>
-                        <p data-i18n="feat_gates_sum">En rolig resa genom människokroppen till sockerportarna: var de finns, hur de fungerar, hur insulinresistens uppstår och vilka enkla vardagsvanor som hjälper.</p>
-                    </div>
-                </a>
                 <a href="/sv/articles/fruktos-frukt-vs-tillsatt-socker.html" class="hv-card hv-article" data-i18n-href="ha_fructose_href">
                     <div class="hv-article-img"><img src="/images/fructose-fruit-vs-sugar-thumb.webp" alt="En ung man och kvinna väljer mellan färsk frukt, sötade drycker och tillsatt socker" data-i18n-alt="feat_fructose_alt" width="640" height="360" loading="lazy" decoding="async"></div>
                     <div class="hv-article-body">
@@ -394,6 +396,14 @@
                         <span class="hv-label" data-i18n="card_badge_leptin">Mättnadshormoner</span>
                         <h3 data-i18n="ha_l5">Leptin och mättnad</h3>
                         <p data-i18n="leptin_banner_desc">Om hjärnan som slutar lyssna på mättnadssignalen, sanningen om fruktsocker och hur du dämpar sötsuget på kvällen</p>
+                    </div>
+                </a>
+                <a href="/sv/articles/periodisk-fasta.html" class="hv-card hv-article">
+                    <div class="hv-article-img"><img src="/images/card-intermittent-fasting.webp" alt="Periodisk fasta och myterna i sociala medier" width="640" height="360" loading="lazy" decoding="async"></div>
+                    <div class="hv-article-body">
+                        <span class="hv-label" data-i18n="card_badge_fasting">Medicinsk guide</span>
+                        <h3 data-i18n="card_title_fasting">Periodisk fasta och myterna i sociala medier</h3>
+                        <p data-i18n="card_desc_fasting">Vad som händer i kroppen när du fastar, myten om frukosten, hur du hanterar huvudvärk och vem som inte ska fasta.</p>
                     </div>
                 </a>
                 </div>
@@ -550,16 +560,15 @@
     <script>
         const translations = {
             sv: {
+                "hv_latest": "Senaste artikeln",
+                "hv_read": "Läs artikeln",
+                "hv_calc_all_btn": "Visa alla kalkylatorer",
+                "hv_theme_toggle": "Växla mellan ljust och mörkt läge",
                 "hv_skip": "Till innehållet",
                 "hv_menu": "Meny",
                 "hv_close": "Stäng",
                 "hv_lang": "Språk",
                 "hv_lang_code": "SV",
-                "hv_settings": "Inställningar",
-                "hv_theme": "Utseende",
-                "hv_light": "Ljust",
-                "hv_dark": "Mörkt",
-                "hv_system": "Som enheten",
                 "hv_app": "WiBo App",
                 "hv_chat": "Chatta med oss",
                 "hv_h1": "Pålitlig vägledning om mat och blodsocker",
@@ -652,7 +661,7 @@
                 "card_title_bones": "Skeletthälsa: mer än kalcium",
                 "card_desc_bones": "Skelettet behöver mer än kalcium: om D-vitamin, protein, rörelse och balansträning, och när du ska utredas för benskörhet.",
                 "card_btn_bones": "Läs artikeln <i class=\"fa-solid fa-arrow-right\"></i>",
-                "card_badge_fasting": "Medicinsk guide 🔥",
+                "card_badge_fasting": "Medicinsk guide",
                 "card_title_fasting": "Periodisk fasta och myterna i sociala medier",
                 "card_desc_fasting": "Vad som händer i kroppen när du fastar, myten om frukosten, hur du hanterar huvudvärk och vem som inte ska fasta.",
                 "card_btn_fasting": "Läs artikeln <i class=\"fa-solid fa-arrow-right\"></i>",
@@ -919,30 +928,18 @@
                 if (open) open.focus();
             });
 
-            // theme: light by default; the choice is kept in wibo_theme_pref. An explicit light/dark choice is also written to
-            // wibo_theme, so the other pages of the site (which read that key) follow it.
-            var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
-            function pref() { try { return localStorage.getItem('wibo_theme_pref') || 'light'; } catch (e) { return 'light'; } }
-            function apply() {
-                var p = pref(), dark = p === 'dark' || (p === 'system' && mq && mq.matches);
-                h.setAttribute('data-theme', dark ? 'dark' : 'light');
-                document.querySelectorAll('[data-theme-pref]').forEach(function (el) {
-                    el.setAttribute('aria-checked', el.getAttribute('data-theme-pref') === p ? 'true' : 'false');
-                });
-            }
-            document.querySelectorAll('[data-theme-pref]').forEach(function (el) {
-                el.addEventListener('click', function () {
-                    var p = el.getAttribute('data-theme-pref');
-                    try {
-                        localStorage.setItem('wibo_theme_pref', p);
-                        if (p === 'system') localStorage.removeItem('wibo_theme'); else localStorage.setItem('wibo_theme', p);
-                    } catch (e) {}
-                    apply();
-                    closeAll();
-                });
+            // theme: light by default; the sun/moon button switches light <-> dark in one click. The choice is kept in
+            // wibo_theme_pref and also written to wibo_theme, so the other pages of the site (which read that key) follow it.
+            var tbtn = document.getElementById('hvThemeBtn');
+            function isDark() { return h.getAttribute('data-theme') === 'dark'; }
+            function sync() { if (tbtn) tbtn.setAttribute('aria-pressed', isDark() ? 'true' : 'false'); }
+            if (tbtn) tbtn.addEventListener('click', function () {
+                var next = isDark() ? 'light' : 'dark';
+                h.setAttribute('data-theme', next);
+                try { localStorage.setItem('wibo_theme_pref', next); localStorage.setItem('wibo_theme', next); } catch (e) {}
+                sync();
             });
-            if (mq && mq.addEventListener) mq.addEventListener('change', apply);
-            apply();
+            sync();
 
             // reserved video slot: shown only when data-video holds a YouTube id; the player loads after a click
             var v = document.getElementById('hvVideo'), id = v && v.getAttribute('data-video');
