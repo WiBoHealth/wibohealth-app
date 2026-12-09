@@ -21,6 +21,7 @@ META = dict(
 
 T = {
     # homepage v2 (2026-12-09)
+    'hv_brand': 'WiBoHealth',
     'hv_latest': 'Senaste artikeln',
     'hv_read': 'Läs artikeln',
     'hv_calc_all_btn': 'Visa alla kalkylatorer',

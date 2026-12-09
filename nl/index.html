@@ -54,7 +54,7 @@
                 "@type": "ImageObject",
                 "url": "https://wibohealth.com/images/og-wibo-health.jpg"
             },
-            "dateModified": "2026-12-09T14:08:57+01:00",
+            "dateModified": "2026-12-09T14:39:17+01:00",
             "breadcrumb": {
                 "@id": "https://wibohealth.com/nl/index.html#breadcrumb"
             }
@@ -141,7 +141,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Homepage v2 (calm block layout; every rule is scoped under body.home-v2) -->
-    <link rel="stylesheet" href="/css/home-v2.css?v=2">
+    <link rel="stylesheet" href="/css/home-v2.css?v=3">
 
     <!-- PWA Manifest -->
     <link rel="manifest" href="/manifest.json">
@@ -165,9 +165,8 @@
     <!-- ============================================================ Block 1: header -->
     <header class="hv-header">
         <div class="hv-container hv-header-row">
-            <a href="/nl/index.html" class="hv-logo">
-                <img src="/images/brand/wibo-logo-64.webp" srcset="/images/brand/wibo-logo-128.webp 2x" width="32" height="32" alt="" decoding="async">
-                <span>WiBo Health</span>
+            <a href="/nl/index.html" class="hv-logo hv-logo-mark" aria-label="WiBo Health">
+                <img src="/images/brand/wibo-logo-64.webp" srcset="/images/brand/wibo-logo-128.webp 2x" width="40" height="40" alt="WiBo Health" decoding="async">
             </a>
             <nav class="hv-nav" aria-label="WiBo Health">
                 <a href="/nl/foods.html" data-i18n="nav_foods">Voedingswijzer</a>
@@ -229,6 +228,7 @@
         <!-- ============================================================ Block 2: hero and search -->
         <section class="hv-hero">
             <div class="hv-container">
+                <p class="hv-brand" data-i18n="hv_brand">WiBoHealth</p>
                 <h1 data-i18n="hv_h1">Betrouwbare informatie over voeding en bloedsuiker</h1>
                 <p class="hv-hero-sub" data-i18n="hv_sub">Glykemische index, insuline-index en voedingswaarden van 970+ voedingsmiddelen, met gezondheidscalculators en medisch beoordeelde artikelen.</p>
                 <form class="meals-search hv-search" action="/nl/foods.html" method="get" role="search">
@@ -558,6 +558,7 @@
         const translations = {
             ar: {
                 // homepage v2 (2026-12-09)
+                'hv_brand': 'ويبو هيلث (<bdi dir="ltr">WiBoHealth</bdi>)',
                 'hv_latest': 'أحدث مقال',
                 'hv_read': 'اقرأ المقال',
                 'hv_calc_all_btn': 'عرض جميع الحاسبات',
@@ -811,6 +812,7 @@
             },
             en: {
                 // homepage v2 (2026-12-09)
+                'hv_brand': 'WiBoHealth',
                 'hv_latest': 'Latest article',
                 'hv_read': 'Read the article',
                 'hv_calc_all_btn': 'View all calculators',
@@ -1064,6 +1066,7 @@
             },
             nl: {
                 // homepage v2 (2026-12-09)
+                'hv_brand': 'WiBoHealth',
                 'hv_latest': 'Nieuwste artikel',
                 'hv_read': 'Lees het artikel',
                 'hv_calc_all_btn': 'Bekijk alle calculators',
