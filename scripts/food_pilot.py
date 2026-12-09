@@ -50,7 +50,8 @@ CSS_READ = ('.fp{--fp-read:#e2e8f0;--fp-head:#f8fafc}html[data-theme="light"] .f
             '.about-card .acc p,.insight-list li,.about-card>p:not(.reviewed):not(.table-note):not(.disclaimer-box),.alt-list a,.facts-block td,.facts-block th,'
             '.nutrition-table td,.about-card .boodi-card p{color:var(--fp-read)}'
             '.about-card .acc h3,.insight-list strong{color:var(--fp-head)}'
-            'html[data-theme="light"] .table-note,html[data-theme="light"] .reviewed{color:#475569}')
+            'html[data-theme="light"] .table-note,html[data-theme="light"] .reviewed{color:#475569}'
+            '.about-card .reviewed.reviewed-top,html[data-theme="light"] .about-card .reviewed.reviewed-top{color:var(--fp-head);font-weight:700}')
 CSS = CSS_READ + ('.fp-insight{margin:6px 0 24px}.insight-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}'
        '.insight-list li{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-md);'
        'padding:12px 14px;line-height:1.8}.insight-list strong{display:block;margin-bottom:2px;color:var(--text-main)}'
@@ -563,3 +564,47 @@ FAQ = {
          ('Welke portie houdt de lading laag?', 'Een portie van 150 g heeft een lading van 17,1 (gemiddeld). Ongeveer 85 g gekookte pasta houdt de lading op 10 of lager.'),
          ('Vilken portion håller belastningen låg?', 'En portion på 150 g har en belastning på 17,1 (medelhög). Cirka 85 g kokt pasta håller belastningen på 10 eller lägre.'))),
 }
+
+
+# the key numbers, woven into the end of the food's opening paragraph (user, 2026-12-09): values from js/data.js only
+NUM = {
+    'ar': dict(open_d='وبالأرقام، في الكوب الواحد ({p} غ) ', open_c='وبالأرقام، في الفنجان الواحد ({p} غ) ', open_n='وبالأرقام، في العلبة الواحدة ({p} غ) ', open_f='وبالأرقام، في الحصة المعتادة ({p} غ) ',
+               kcal='{v} سعرة', carb='{v} غ كربوهيدرات متاحة', carb_lt='أقل من 1 غ كربوهيدرات', prot='{v} غ بروتين',
+               fib='{v} غ ألياف', gi='، ومؤشره الجلايسيمي {gi} ({lvl}{est}) وحمله الجلايسيمي {gl} ({lvl2}).', est='، تقديري',
+               na='، ولا ينطبق عليه المؤشر الجلايسيمي لأن كربوهيدراته المتاحة أقل من 5 غ لكل 100 غ.'),
+    'en': dict(open_d='In numbers, one glass ({p} g) has about ', open_c='In numbers, one cup ({p} g) has about ', open_n='In numbers, one can ({p} g) has about ', open_f='In numbers, a usual portion ({p} g) has about ',
+               kcal='{v} kcal', carb='{v} g of available carbohydrate', carb_lt='less than 1 g of carbohydrate',
+               prot='{v} g of protein', fib='{v} g of fibre',
+               gi='; its glycemic index is {gi} ({lvl}{est}) and its glycemic load {gl} ({lvl2}).', est=', estimated',
+               na='; the glycemic index does not apply because it has less than 5 g of available carbohydrate per 100 g.'),
+    'nl': dict(open_d='In cijfers: één glas ({p} g) bevat ongeveer ', open_c='In cijfers: één kopje ({p} g) bevat ongeveer ', open_n='In cijfers: één blikje ({p} g) bevat ongeveer ', open_f='In cijfers: een gebruikelijke portie ({p} g) bevat ongeveer ',
+               kcal='{v} kcal', carb='{v} g beschikbare koolhydraten', carb_lt='minder dan 1 g koolhydraten',
+               prot='{v} g eiwit', fib='{v} g vezels',
+               gi='; de glykemische index is {gi} ({lvl}{est}) en de glykemische lading {gl} ({lvl2}).', est=', geschat',
+               na='; de glykemische index is niet van toepassing, omdat het minder dan 5 g beschikbare koolhydraten per 100 g bevat.'),
+    'sv': dict(open_d='I siffror: ett glas ({p} g) innehåller cirka ', open_c='I siffror: en kopp ({p} g) innehåller cirka ', open_n='I siffror: en burk ({p} g) innehåller cirka ', open_f='I siffror: en vanlig portion ({p} g) innehåller cirka ',
+               kcal='{v} kcal', carb='{v} g tillgängliga kolhydrater', carb_lt='mindre än 1 g kolhydrater',
+               prot='{v} g protein', fib='{v} g fibrer',
+               gi='; det glykemiska indexet är {gi} ({lvl}{est}) och den glykemiska belastningen {gl} ({lvl2}).', est=', uppskattat',
+               na='; det glykemiska indexet gäller inte eftersom livsmedlet innehåller mindre än 5 g tillgängliga kolhydrater per 100 g.'),
+}
+DRINKS = {132, 140, 133, 138, 139, 69, 70, 135, 297}
+
+
+def numbers_sentence(food, lang, p, fmt, gi=None, gl=None, gi_word='', gl_word='', measured=True):
+    t, k = NUM[lang], p / 100
+    carb = food['avail'] * k
+    items = [t['kcal'].format(v=round(food['kcal'] * k)),
+             t['carb'].format(v=fmt(round(carb, 1))) if carb >= 1 else t['carb_lt']]
+    if (food['protein'] or 0) * k >= 1:
+        items.append(t['prot'].format(v=fmt(round(food['protein'] * k, 1))))
+    if (food['fiber'] or 0) * k >= 0.5:
+        items.append(t['fib'].format(v=fmt(round(food['fiber'] * k, 1))))
+    if lang == 'ar':
+        listed = ' و'.join(items)
+    else:
+        listed = ', '.join(items[:-1]) + {'en': ' and ', 'nl': ' en ', 'sv': ' och '}[lang] + items[-1]
+    tail = (t['gi'].format(gi=int(gi), lvl=gi_word, est='' if measured else t['est'], gl=fmt(gl), lvl2=gl_word)
+            if gi is not None else t['na'])
+    key = 'open_c' if food['id'] in (132, 133) else 'open_n' if food['id'] == 140 else 'open_d' if food['id'] in DRINKS else 'open_f'
+    return t[key].format(p=p) + listed + tail

@@ -2386,7 +2386,12 @@ def build(food, lang, ctx):
                                     page.index(h2('scale')), page.index(h2('book')))
     i_faq = page.find(h2('question'))
     assert i_qa < i_table < i_cmp < i_read and (i_faq == -1 or i_cmp < i_faq < i_read), (food['id'], lang)
-    read_html = ('<section class="fp-read">' + ''.join(f'<p>{esc(x)}</p>' for x in [lead] + tips) + '</section>')
+    low = (lambda w: w) if lang == 'ar' else str.lower
+    numbers = FP.numbers_sentence(food, lang, portion, fmt, gi=gi if has_gi else None, gl=gl if has_gi else None,
+                                  gi_word=low(lv[gi_level(gi)]) if has_gi else '', gl_word=low(lg[gl_level(gl)]) if has_gi else '',
+                                  measured=measured)
+    read_html = ('<section class="fp-read">' + ''.join(f'<p>{esc(x)}</p>' for x in [lead.rstrip() + ' ' + numbers] + tips)
+                 + '</section>')
     parts = [f'<p class="reviewed reviewed-top">{reviewed_line}</p>', read_html, insight_html,
              page[i_faq:i_read] if i_faq != -1 else '', macro_card, page[i_table:i_cmp],
              page[i_cmp:i_faq if i_faq != -1 else i_read]]
