@@ -42,7 +42,16 @@ UI = {
                app_text='WiBo-appen analyserar förpackade produkter direkt, granskar ingredienserna och föreslår alternativ med mindre socker från samma hylla.',
                app_btn='Upptäck WiBo-appen'),
 }
-CSS = ('.fp-insight{margin:6px 0 24px}.insight-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}'
+TEAM_NAME = {'ar': 'فريق ويبو هيلث الطبي', 'en': 'WiBo Health Medical Team',
+             'nl': 'Medisch team van WiBo Health', 'sv': 'WiBo Healths medicinska team'}
+# reading text darker than --text-muted (user, 2026-12-09): light #334155 / headings #1E293B, dark #E2E8F0
+CSS_READ = ('.fp{--fp-read:#e2e8f0;--fp-head:#f8fafc}html[data-theme="light"] .fp{--fp-read:#334155;--fp-head:#1e293b}'
+            '.fp-read{margin:4px 0 22px}.about-card .fp-read p{margin:0 0 12px;font-size:1rem;line-height:1.9;color:var(--fp-read)}'
+            '.about-card .acc p,.insight-list li,.about-card>p:not(.reviewed):not(.table-note):not(.disclaimer-box),.alt-list a,.facts-block td,.facts-block th,'
+            '.nutrition-table td,.about-card .boodi-card p{color:var(--fp-read)}'
+            '.about-card .acc h3,.insight-list strong{color:var(--fp-head)}'
+            'html[data-theme="light"] .table-note,html[data-theme="light"] .reviewed{color:#475569}')
+CSS = CSS_READ + ('.fp-insight{margin:6px 0 24px}.insight-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}'
        '.insight-list li{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-md);'
        'padding:12px 14px;line-height:1.8}.insight-list strong{display:block;margin-bottom:2px;color:var(--text-main)}'
        '.reviewed.reviewed-top{margin:4px 0 14px}')

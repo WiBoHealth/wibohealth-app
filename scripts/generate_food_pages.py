@@ -2155,8 +2155,8 @@ def build(food, lang, ctx):
         reviewer = ({"@type": "Organization", "name": "WiBo Health medical team", "url": SITE + '/'} if team else
                     {"@type": "Person", "@id": f"{SITE}/doctor.html#wassim-habib", "name": "Wassim Habib",
                      "url": f"{SITE}/doctor.html"})
-    if pilot:
-        reviewer = {"@type": "Organization", "name": "WiBo Health medical team", "url": SITE + '/'}
+    if pilot:                               # author and reviewer = the team named in the visible review line
+        doctor = reviewer = {"@type": "Organization", "name": FP.TEAM_NAME[lang], "url": SITE + '/'}
     # Educational page, never a Product: Google requires offers/review/aggregateRating on Product,
     # which an information site cannot give (Search Console error, pages left unindexed).
     schema = {
@@ -2378,16 +2378,20 @@ def build(food, lang, ctx):
         assert text.count(old) == 1, (food['id'], lang, old[:60])
         return text.replace(old, new)
     page = cut(page, '<span aria-hidden="true">🔍</span>')
-    bottom = f'\n            <p class="reviewed">{reviewed_line}</p>'
-    page = cut(page, bottom)
-    page = cut(page, '\n            <section class="quick-answer"',
-               f'\n            <p class="reviewed reviewed-top">{reviewed_line}</p>\n\n            <section class="quick-answer"')
-    app = re.search(r'\n\n            <aside class="boodi-card">.*?</aside>', page, re.S).group(0)
-    page = cut(page, app)
-    page = cut(page, '\n            <p class="disclaimer-box">', app + '\n            <p class="disclaimer-box">')
-    if insight_html:
-        page = cut(page, f'\n\n            <h2 class="section-title">{icon("table")}',
-                   f'\n\n            {insight_html}\n\n            <h2 class="section-title">{icon("table")}')
+    page = cut(page, f'\n            <p class="reviewed">{reviewed_line}</p>')
+    # order (user, 2026-12-09): review line, the food's text (lead + tips as one read), blood sugar, FAQ,
+    # then the portion chart, nutrition table and facts, similar foods, read also, app card, references
+    h2 = lambda name: f'<h2 class="section-title">{icon(name)}'
+    i_qa, i_table, i_cmp, i_read = (page.index('<section class="quick-answer"'), page.index(h2('table')),
+                                    page.index(h2('scale')), page.index(h2('book')))
+    i_faq = page.find(h2('question'))
+    assert i_qa < i_table < i_cmp < i_read and (i_faq == -1 or i_cmp < i_faq < i_read), (food['id'], lang)
+    read_html = ('<section class="fp-read">' + ''.join(f'<p>{esc(x)}</p>' for x in [lead] + tips) + '</section>')
+    parts = [f'<p class="reviewed reviewed-top">{reviewed_line}</p>', read_html, insight_html,
+             page[i_faq:i_read] if i_faq != -1 else '', macro_card, page[i_table:i_cmp],
+             page[i_cmp:i_faq if i_faq != -1 else i_read]]
+    page = page[:i_qa] + '\n\n            '.join(x.strip() for x in parts if x.strip()) + '\n\n            ' + page[i_read:]
+    assert page.count('id="macroCard"') == 1 and 'lead-fold' not in page and 'quick-answer' not in page.split('<main')[1]
     page = cut(page, '\n</head>', f'\n    <style>{FP.CSS}</style>\n</head>')
     return page
 

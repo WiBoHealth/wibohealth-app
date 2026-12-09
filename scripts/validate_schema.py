@@ -50,6 +50,15 @@ PRODUCT_TYPES = {'Product', 'DietarySupplement', 'Drug', 'IndividualProduct', 'P
 RUNTIME_PRODUCT_RE = re.compile(r'["\']@type["\']\s*:\s*["\'](' + '|'.join(sorted(PRODUCT_TYPES)) + r')["\']')
 
 
+# foods pilot (branch foods-pilot-20, user decision 2026-12-09): these 20 foods are signed by the medical team,
+# author and reviewedBy = the team Organization named in the visible review line; every other food page keeps the doctor
+sys.path.insert(0, str(ROOT / 'scripts'))
+import food_pilot
+_SLUGS = json.loads(re.search(r'FOOD_PAGES = (\{.*?\});', (ROOT / 'js' / 'food-pages.js').read_text(encoding='utf-8')).group(1))
+PILOT_PAGES = {f'{d}{_SLUGS[str(i)]}.html' for i in food_pilot.PILOT_IDS for d in ('foods/', 'en/foods/', 'nl/foods/', 'sv/foods/')}
+TEAM_NAMES = set(food_pilot.TEAM_NAME.values())
+
+
 def walk(node, path='$'):
     if isinstance(node, dict):
         for k, v in node.items():
@@ -98,7 +107,12 @@ def main():
                 if not isinstance(node, dict) or node.get('@type') != 'MedicalWebPage':
                     continue
                 if page in static:
-                    if (node.get('author') or {}).get('name') != 'Dr. Wassim Habib':
+                    if rel in PILOT_PAGES:
+                        for role in ('author', 'reviewedBy'):
+                            org = node.get(role) or {}
+                            if org.get('@type') != 'Organization' or org.get('name') not in TEAM_NAMES:
+                                errors.append(f'{rel}: pilot page {role} must be the medical team Organization')
+                    elif (node.get('author') or {}).get('name') != 'Dr. Wassim Habib':
                         errors.append(f'{rel}: author missing')
                     if (node.get('publisher') or {}).get('name') != 'WiBo Health':
                         errors.append(f'{rel}: publisher missing')
