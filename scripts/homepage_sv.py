@@ -20,6 +20,59 @@ META = dict(
 )
 
 T = {
+    # homepage v2 (2026-12-09)
+    'hv_skip': "Till innehållet",
+    'hv_menu': "Meny",
+    'hv_close': "Stäng",
+    'hv_lang': "Språk",
+    'hv_lang_code': "SV",
+    'hv_settings': "Inställningar",
+    'hv_theme': "Utseende",
+    'hv_light': "Ljust",
+    'hv_dark': "Mörkt",
+    'hv_system': "Som enheten",
+    'hv_app': "WiBo App",
+    'hv_chat': "Chatta med oss",
+    'hv_h1': "Pålitlig vägledning om mat och blodsocker",
+    'hv_sub': "Glykemiskt index, insulinindex och näringsvärden för 970+ livsmedel, med hälsokalkylatorer och medicinskt granskade artiklar.",
+    'hv_search_ph': "Sök ett livsmedel eller en rätt… (t.ex. linser, havregryn, köttbullar)",
+    'hv_search_btn': "Sök",
+    'hv_quick': "Snabblänkar:",
+    'hv_q_prediabetes': "Prediabetes",
+    'hv_q_index': "Livsmedelsindex",
+    'hv_q_hba1c': "HbA1c-kalkylator",
+    'hv_q_recipes': "Hälsosamma recept",
+    'hv_calc_title': "Hälsokalkylatorer",
+    'hv_calc_all': "Alla kalkylatorer",
+    'hv_c_bmi': "Kroppsmasseindex",
+    'hv_c_bmi_d': "Bedöm din vikt i förhållande till längden enligt WHO:s indelning.",
+    'hv_c_tdee': "Dagligt kaloribehov",
+    'hv_c_tdee_d': "Uppskatta hur många kalorier kroppen gör av med per dag utifrån din aktivitet.",
+    'hv_c_whtr': "Midja-längdkvot",
+    'hv_c_whtr_d': "Ett enkelt mått på bukfett och kardiometabol risk.",
+    'hv_c_water': "Dagligt vätskebehov",
+    'hv_c_water_d': "Hur mycket vätska du behöver per dag, enligt EFSA:s riktlinjer.",
+    'hv_food_desc': "Glykemiskt index och näringsvärden för vardagsrätter, med källan till varje värde.",
+    'hv_food_cta': "Öppna livsmedelsguiden",
+    'hv_compare_title': "Jämför kosttillskott sida vid sida",
+    'hv_cmp_1': "Användning och doser",
+    'hv_cmp_2': "Varningar och läkemedelsinteraktioner",
+    'hv_cmp_3': "174 kosttillskott med sina källor",
+    'hv_compare_cta': "Börja jämföra",
+    'hv_articles_title': "Senaste artiklarna",
+    'hv_articles_all': "Visa alla artiklar",
+    'hv_method_link': "Så tar vi fram och märker värdena",
+    'hv_video_play': "Spela upp videon",
+    'hv_footer_about': "Närings- och hälsoinformation baserad på vetenskapliga källor, medicinskt granskad.",
+    'hv_f_explore': "Utforska",
+    'hv_f_tools': "Verktyg",
+    'hv_f_about': "Om WiBo Health",
+    'hv_f_legal': "Juridiskt",
+    'hv_methodology': "Datametodik",
+    'hv_disclaimer_link': "Medicinsk ansvarsfriskrivning",
+    'hv_disclaimer': "<strong>Medicinsk ansvarsfriskrivning:</strong> Innehållet på WiBo Health är avsett som allmän information och utbildning. Det ersätter inte råd, diagnos eller behandling från legitimerad hälso- och sjukvårdspersonal. Kontakta din vårdcentral eller ring 1177 för sjukvårdsrådgivning. Vid akut fara – ring 112.",
+    'hv_sources_title': "Vetenskapliga källor",
+    'hv_sources': "Närings- och hälsoinformationen på webbplatsen bygger på vetenskapliga källor, bland annat <strong>USDA FoodData Central</strong> (USA:s jordbruksdepartements livsmedelsdatabas), <strong>National Institutes of Health (NIH)</strong>, <strong>World Health Organization (WHO)</strong>, <strong>Mayo Clinic</strong>, <strong>Harvard Medical School</strong>, <strong>PubMed/NCBI</strong> och andra erkända medicinska referenser.",
     'nav_home': 'Hem',
     'nav_scanner': '📷 Streckkodsskanner',
     'nav_foods': 'Livsmedelsguide',
@@ -30,7 +83,7 @@ T = {
     'nav_doctor': 'WiBo Healths medicinska team',
     'nav_my_articles': '✍️ Från det medicinska teamet',
     'nav_body_program': '🌟 Specialprogram',
-    'nav_free_diet': 'Gratis kostplan 🎁',
+    'nav_free_diet': 'Gratis kostplan',
     'nav_boodi_app': 'boodi-appen 💚',
     'logo_subtitle': 'Din guide till sund och balanserad mat',
     'floating_scanner_text': 'Skanna streckkod (ingrediensskanner)',
@@ -77,7 +130,7 @@ T = {
     'card_title_fasting': 'Periodisk fasta och myterna i sociala medier',
     'card_desc_fasting': 'Vad som händer i kroppen när du fastar, myten om frukosten, hur du hanterar huvudvärk och vem som inte ska fasta.',
     'card_btn_fasting': 'Läs artikeln <i class="fa-solid fa-arrow-right"></i>',
-    'card_badge_thyroid': 'Medicinsk guide 🦋',
+    'card_badge_thyroid': 'Medicinsk guide',
     'card_title_thyroid': 'Trög sköldkörtel och långsam ämnesomsättning',
     'card_desc_thyroid': 'Vad TSH, T4 och T3 betyder, de vanliga tecknen på underfunktion och jod och selen i maten.',
     'card_btn_thyroid': 'Läs artikeln <i class="fa-solid fa-arrow-right"></i>',
@@ -147,11 +200,11 @@ T = {
     'pulse_a6': 'Skeletthälsa: mer än kalcium',
     'pulse_a7': 'Periodisk fasta och myterna i sociala medier',
     'pulse_a8': 'Trög sköldkörtel och långsam ämnesomsättning',
-    'meals_badge': '🍳 Vad blir det till middag?',
+    'meals_badge': 'Vad blir det till middag?',
     'meals_search_ph': 'Sök din maträtt… (t.ex. köttbullar, knäckebröd, salmon, oatmeal)',
     'meals_search_btn': 'Sök 🔍',
     'tip_label': 'Dagens tips',
-    'home_articles_title': '📚 Hälsoartiklar',
+    'home_articles_title': 'Hälsoartiklar',
     'home_articles_sub': 'Hälsoartiklar, medicinskt granskade av Dr. Wassim Habib',
     'home_articles_guides': 'Grundläggande kostguider',
     'home_articles_read': 'Läs artikeln',
@@ -205,11 +258,11 @@ T = {
     'feat_gates_title': 'En fantastisk resa inuti din kropp: sockerportarna och hur insulinresistens uppstår',
     'feat_gates_sum': 'En rolig resa genom människokroppen till sockerportarna: var de finns, hur de fungerar, hur insulinresistens uppstår och vilka enkla vardagsvanor som hjälper.',
     'feat_gates_alt': 'Ung kvinna dricker ett glas iskall cola på stranden en sommardag',
-    'card_badge_bp': 'Hjärta och blodkärl 🫀',
-    'card_badge_prediabetes': 'Diabetes och metabol hälsa 🩺',
-    'card_badge_liver': 'Lever och metabol hälsa 🫀',
-    'card_badge_cereal': 'Kostguide 🌾',
-    'card_badge_leptin': 'Mättnadshormoner 🧠',
+    'card_badge_bp': 'Hjärta och blodkärl',
+    'card_badge_prediabetes': 'Diabetes och metabol hälsa',
+    'card_badge_liver': 'Lever och metabol hälsa',
+    'card_badge_cereal': 'Kostguide',
+    'card_badge_leptin': 'Mättnadshormoner',
     'ha_bp': 'Högt blodtryck och socker: det dolda sambandet',
     'ha_prediabetes': 'Prediabetes: så stoppar du tåget',
     'ha_gest': 'Den kompletta guiden om graviditetsdiabetes',
@@ -228,8 +281,6 @@ T = {
 # alt text by image src (the Arabic alts in index.html have no i18n key)
 ALT = {
     'images/card-leptin-resistance.webp': 'Varför äter jag men blir aldrig mätt?',
-    'images/card-bone-health.webp': 'Kalcium och skeletthälsa',
-    'images/card-intermittent-fasting.webp': 'Periodisk fasta och myterna i sociala medier',
     'images/card-thyroid-health.webp': 'Trög sköldkörtel och långsam ämnesomsättning',
     'images/dr-wassim.webp': 'Dr. Wassim Habib – grundare av WiBo Health',
 }
@@ -256,23 +307,3 @@ TIPS = [
     'God sömn, 7 till 8 timmar, hjälper till att reglera aptiten och hungerhormonerna nästa dag.',
 ]
 
-FOOTER_SOURCES = (
-    '<h4 style="color: #10b981; margin-bottom: 15px; font-size: 1.1em;">📚 Vetenskapliga källor</h4>\n'
-    '            <p style="color: #95a5a6; font-size: 0.85em; line-height: 1.8; max-width: 800px; margin: 0 auto;">\n'
-    '                Närings- och hälsoinformationen på webbplatsen bygger på vetenskapliga källor, bland annat\n'
-    '                <br>\n'
-    '                <strong style="color: #ecf0f1;">USDA FoodData Central</strong> (USA:s jordbruksdepartements livsmedelsdatabas),\n'
-    '                <strong style="color: #ecf0f1;">National Institutes of Health (NIH)</strong>,\n'
-    '                <strong style="color: #ecf0f1;">World Health Organization (WHO)</strong>,\n'
-    '                <strong style="color: #ecf0f1;">Mayo Clinic</strong>,\n'
-    '                <strong style="color: #ecf0f1;">Harvard Medical School</strong>,\n'
-    '                <strong style="color: #ecf0f1;">PubMed/NCBI</strong>\n'
-    '                och andra erkända medicinska referenser.\n'
-    '            </p>\n'
-    '            <p style="color: #95a5a6; font-size: 0.85em; line-height: 1.8; max-width: 800px; margin: 16px auto 0;">\n'
-    '                <strong style="color: #ecf0f1;">Medicinsk ansvarsfriskrivning:</strong> Innehållet på WiBo Health är avsett\n'
-    '                som allmän information och utbildning. Det ersätter inte råd, diagnos eller behandling från legitimerad\n'
-    '                hälso- och sjukvårdspersonal. Kontakta din vårdcentral eller ring 1177 för sjukvårdsrådgivning.\n'
-    '                Vid akut fara – ring 112. <a href="/sv/medicinsk-ansvarsfriskrivning.html" style="color: #10b981;">Läs hela ansvarsfriskrivningen</a>\n'
-    '            </p>'
-)

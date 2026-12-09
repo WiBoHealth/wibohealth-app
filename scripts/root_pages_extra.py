@@ -51,14 +51,7 @@ ALTS = {   # image alts by the Arabic text
 PAGES = {
     '/': [
         ('aria-label="النصيحة التالية"', {'en': 'aria-label="Next tip"', 'nl': 'aria-label="Volgende tip"'}),
-        ('📚 المصادر العلمية', {'en': '📚 Scientific sources', 'nl': '📚 Wetenschappelijke bronnen'}),
-        ('جميع المعلومات الغذائية والصحية في هذا الموقع مستمدة من مصادر علمية موثوقة بما في ذلك:',
-         {'en': 'All nutrition and health information on this site is based on trusted scientific sources, including:',
-          'nl': 'Alle voedings- en gezondheidsinformatie op deze site is gebaseerd op betrouwbare wetenschappelijke bronnen, waaronder:'}),
-        ('(قاعدة بيانات وزارة الزراعة الأمريكية)،', {'en': '(the US Department of Agriculture database),',
-                                                    'nl': '(de databank van het Amerikaanse ministerie van Landbouw),'}),
-        ('</strong>،', {'en': '</strong>,', 'nl': '</strong>,'}),
-        ('وغيرها من المراجع الطبية المعتمدة.', {'en': 'and other recognised medical references.', 'nl': 'en andere erkende medische referenties.'}),
+        # homepage v2 (2026-12-09): the footer sources are dictionary keys now (hv_sources_title, hv_sources)
     ],
     '/supplements.html': [
         ('placeholder="ابحث بالعربي أو English أو Nederlands أو Svenska..."',

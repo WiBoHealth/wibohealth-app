@@ -425,12 +425,11 @@ def fill_hub(page, master, lang):
 def drop_twins(page, lang):
     """Copy that the master shows per language with CSS or a script (one twin per language) keeps only `lang`;
     Arabic-only blocks (the three long homepage guides marked "Arabic only") are left out of the other languages."""
-    page = re.sub(r'\n *<h3 class="home-articles-h3" data-i18n="home_articles_guides">.*?\n            </div>\n(?=        </section>)',
-                  '\n', page, flags=re.S)
+    page = re.sub(r'\n *<!-- AR-GUIDES:START.*?<!-- AR-GUIDES:END -->', '', page, flags=re.S)   # homepage v2 (2026-12-09)
     for other in ('ar', 'en', 'nl', 'sv'):
         if other == lang:
             continue
-        page = re.sub(r'\n *<div class="meals-track" data-lang="%s" lang="%s">.*?\n *</div>\n *</div>' % (other, other), '', page, flags=re.S)
+        page = re.sub(r'\n *<ul class="hv-food-set" data-lang="%s" lang="%s">.*?\n *</ul>' % (other, other), '', page, flags=re.S)
         page = re.sub(r'<span data-l="%s">[^<]*</span>' % other, '', page)
     page = page.replace('<span class="nav-diabetes-label">السكري ومتلازمة الأيض</span>',
                         f'<span class="nav-diabetes-label">{DIABETES_LABEL[lang]}</span>')

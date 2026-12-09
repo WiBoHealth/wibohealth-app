@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from homepage_sv import ALT, FOOTER_SOURCES, MEALS, META, T, TIPS  # noqa: E402
+from homepage_sv import ALT, MEALS, META, T, TIPS  # noqa: E402
 from generate_root_pages import (SWITCH_RUN, head_block as root_head_block, map_url as root_map_url,  # noqa: E402
                                  switcher as root_switcher)
 from site_urls import ROOT_PAGES  # noqa: E402
@@ -114,16 +114,15 @@ def prerender(t):
             return tag
         return lambda s: sub(r'<[a-z]+[^>]*\b%s="([a-z0-9_]+)"[^>]*>' % name, fix, s, count=0, flags=re.S, what=name)
     for name, target, also in (('data-i18n-href', 'href', None), ('data-i18n-alt', 'alt', None),
-                               ('data-i18n-placeholder', 'placeholder', 'aria-label')):
+                               ('data-i18n-placeholder', 'placeholder', 'aria-label'),
+                               ('data-i18n-aria', 'aria-label', None), ('data-i18n-title', 'title', None)):
         t = attribute(name, target, also)(t)
     return t
 
 
 def links(t):
     """The page lives in /sv/: absolute URLs everywhere, and pages without a Swedish version open in English."""
-    # CSS selector on the doctor link (its href becomes the Swedish doctor page below)
-    t = rep('html[data-theme="dark"] a[href="doctor.html"]', 'html[data-theme="dark"] a[href="/sv/dr-wassim-habib.html"]', t)
-    body = t.index('<body>')
+    body = re.search(r'<body\b', t).start()
 
     def fix(m):
         name, url = m.group(1), m.group(2)
@@ -149,32 +148,25 @@ def links(t):
     t = rep("a.href = (l === 'en' || l === 'nl' ? '/' + l : '') + '/'",
             "a.href = (l === 'en' || l === 'nl' ? '/' + l : l === 'sv' ? '/sv' : '') + '/'", t)
     # the food search opens the Swedish view of the food guide (it matches Swedish, English, Arabic and Dutch names)
-    t = rep('<form class="meals-search" action="/foods.html" method="get" role="search">',
-            '<form class="meals-search" action="/sv/foods.html" method="get" role="search">', t)
+    t = rep('<form class="meals-search hv-search" action="/foods.html" method="get" role="search">',
+            '<form class="meals-search hv-search" action="/sv/foods.html" method="get" role="search">', t)
     return t
 
 
+GI_BAND = {'GI lågt': 'low', 'GI medel': 'mid', 'GI högt': 'high'}
+
+
 def localise_rest(t):
-    # floating chat button: one Swedish label
-    t = sub(r'<span data-l="ar">[^<]*</span><span data-l="en">[^<]*</span><span data-l="nl">[^<]*</span>',
-            '<span data-l="sv">Chatta med oss</span>', t, what='chat labels')
-    t = rep('html[lang="nl"] .wibo-chat-btn [data-l="nl"]{display:inline}',
-            'html[lang="nl"] .wibo-chat-btn [data-l="nl"],html[lang="sv"] .wibo-chat-btn [data-l="sv"]{display:inline}', t)
-    # meal strip: only the Swedish row
-    t = sub(r'\n *<div class="meals-track" data-lang="(ar|en|nl)" lang="\1">.*?\n *</div>\n *</div>', '', t,
-            count=3, flags=re.S, what='meal tracks')
-    pills = '\n'.join(
-        '                        <a href="%s" class="meals-pill"><span class="pulse-ico" aria-hidden="true">%s</span>'
-        '<span>%s</span><span class="meals-gi">%s%s</span></a>'
-        % (href, ico, html.escape(name), band, '' if gi is None else ' <span dir="ltr">≈%d</span>' % gi)
-        for href, ico, name, band, gi in MEALS)
-    t = rep('            <div class="pulse-viewport">\n            </div>',
-            '            <div class="pulse-viewport">\n                <div class="meals-track" data-lang="sv" lang="sv">\n'
-            '                    <div class="pulse-set">\n%s\n                    </div>\n                </div>\n            </div>' % pills, t)
-    t = rep('html[lang="nl"] .meals-track[data-lang="nl"] { display: flex; }',
-            'html[lang="nl"] .meals-track[data-lang="nl"],\n        html[lang="sv"] .meals-track[data-lang="sv"] { display: flex; }', t)
-    t = rep("{ ar: ['السابق', 'التالي'], nl: ['Vorige', 'Volgende'], en: ['Previous', 'Next'] }",
-            "{ sv: ['Föregående', 'Nästa'], en: ['Previous', 'Next'] }", t)
+    # food guide card (homepage v2): only the Swedish list of everyday dishes, each linked to its Swedish food page
+    t = sub(r'\n *<ul class="hv-food-set" data-lang="(ar|en|nl)" lang="\1">.*?\n *</ul>', '', t,
+            count=3, flags=re.S, what='food sets')
+    items = '\n'.join(
+        '                            <li><a href="%s"><span>%s</span><span class="hv-gi hv-gi-%s">%s%s</span></a></li>'
+        % (href, html.escape(name), GI_BAND.get(band, 'na'), band, '' if gi is None else ' <span dir="ltr">≈%d</span>' % gi)
+        for href, _ico, name, band, gi in MEALS[:6])
+    t = sub(r'(\n *<!-- FOOD-SETS:[^\n]*-->\n)',
+            lambda m: m.group(1) + '                        <ul class="hv-food-set" data-lang="sv" lang="sv">\n%s\n'
+                                   '                        </ul>\n' % items, t, what='food sets marker')
     # tip of the day
     tips = json.dumps(TIPS, ensure_ascii=False, indent=20)[:-1].rstrip() + '\n                ]'
     t = sub(r'var TIPS = \{\n.*?\n            \};', lambda _: 'var TIPS = {\n                sv: %s\n            };' % tips,
@@ -182,21 +174,14 @@ def localise_rest(t):
     t = rep("var NEXT = { ar: 'النصيحة التالية', en: 'Next tip', nl: 'Volgende tip' };", "var NEXT = { sv: 'Nästa tips' };", t)
     t = rep('TIPS[currentLang]) ? currentLang : \'ar\'', 'TIPS[currentLang]) ? currentLang : \'sv\'', t)
     t = rep('id="homeTipNext" aria-label="النصيحة التالية"', 'id="homeTipNext" aria-label="Nästa tips"', t)
-    t = rep('title="المظهر"', 'title="Byt tema"', t)
-    # diabetes capsule (js/nav-diabetes.js sets the same at runtime)
-    t = rep('<span class="nav-diabetes-label">السكري ومتلازمة الأيض</span>', '<span class="nav-diabetes-label">Diabetes</span>', t, count=2)
+    # diabetes link in the header, the drawer and the footer (js/nav-diabetes.js sets the same at runtime)
+    t = rep('<span class="nav-diabetes-label">السكري ومتلازمة الأيض</span>', '<span class="nav-diabetes-label">Diabetes</span>', t, count=3)
     # Arabic image alts without an i18n key
     for src, alt in ALT.items():
         t = sub(r'(<img [^>]*src="/%s"[^>]*alt=")[^"]*(")' % re.escape(src), r'\g<1>%s\2' % attr(alt).replace('\\', r'\\'),
                 t, flags=re.S, what='alt ' + src)
-    t = rep('aria-label="WiBo Health highlights"', 'aria-label="WiBo Health – höjdpunkter"', t)
-    t = rep('aria-label="What\'s cooking today"', 'aria-label="Vad blir det till middag"', t)
     # the three long nutrition guides are Arabic-only: not on the Swedish page
-    t = sub(r'\n *<h3 class="home-articles-h3" data-i18n="home_articles_guides">.*?\n            </div>\n(?=        </section>)', '\n',
-            t, flags=re.S, what='Arabic long guides')
-    # footer
-    t = sub(r'<h4 style="color: #10b981; margin-bottom: 15px; font-size: 1\.1em;">📚 المصادر العلمية</h4>.*?</p>',
-            FOOTER_SOURCES, t, flags=re.S, what='footer sources')
+    t = sub(r'\n *<!-- AR-GUIDES:START.*?<!-- AR-GUIDES:END -->', '', t, flags=re.S, what='Arabic long guides')
     return t
 
 
