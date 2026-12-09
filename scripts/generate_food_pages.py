@@ -25,6 +25,7 @@ import food_sv as FSV
 import site_urls
 import food_meta
 import page_lastmod
+import food_pilot as FP      # foods pilot (branch foods-pilot-20, 2026-12-09): 20 foods only
 
 GA_TAG = """    <!-- Google tag (gtag.js) with Consent Mode v2: everything stays denied until the visitor accepts (js/consent.js) -->
     <script>
@@ -1152,7 +1153,7 @@ def load_foods():
         foods[fid] = dict(
             id=fid, ar=s('name'), en=s('nameEn'), nl=s('nameNl'), image=s('image'), icon=s('icon'), group=s('group'),
             gi=n('gi'), gi_status=s('gi_status'), gi_grade=s('gi_grade'), gi_n=n('gi_n'), gi_range=arr('gi_range'),
-            ii=n('ii'), kcal=n('calories') or 0, protein=n('protein') or 0, carbs=n('carbs') or 0, fat=n('fat') or 0,
+            ii=n('ii'), gi_source=s('gi_source'), kcal=n('calories') or 0, protein=n('protein') or 0, carbs=n('carbs') or 0, fat=n('fat') or 0,
             fiber=n('fiber') or 0)
         foods[fid]['avail'] = round(max(0.0, foods[fid]['carbs'] - foods[fid]['fiber']), 1)
     return foods
@@ -1831,6 +1832,10 @@ def build(food, lang, ctx):
     global DECIMAL
     DECIMAL = ',' if lang in (SV, 'nl') else '.'
     u = UI[lang]
+    pilot = food['id'] in FP.PILOT_IDS            # foods pilot: team review line on top, WiBo app, no emoji, blood-sugar section
+    if pilot:
+        u = dict(u, tips=FP.UI[lang]['tips'], boodi_title=FP.UI[lang]['app_title'], boodi_text=FP.UI[lang]['app_text'],
+                 boodi_btn=FP.UI[lang]['app_btn'])
     li = ALL_LANGS.index(lang)
     lv, lg = u.get('levels_txt', u['levels']), u.get('levels_gl', u['levels'])    # GI / GL level words in running text
     slug, group, portion = ctx['slug'][food['id']], PILOT[food['id']][0], PILOT[food['id']][1]
@@ -1885,6 +1890,11 @@ def build(food, lang, ctx):
         reviewed_line = u['reviewed_team'].format(date=TEAM_REVIEWED_TXT[lang])
     else:
         reviewed_line = u['reviewed'].format(doctor=site_link('/doctor.html', lang), date=REVIEWED_TXT[lang])
+    if pilot:                               # the medical team instead of the doctor's name; the review DATE is unchanged
+        assert not body_md and food['id'] not in NAMED_REVIEW, food['id']
+        date_txt = ((NAMED_REVIEW_TXT[sv_date][SV] if sv_date else FSV.REVIEWED_TXT) if lang == SV
+                    else (TEAM_REVIEWED_TXT if team else REVIEWED_TXT)[lang])
+        reviewed_line = esc(FP.REVIEW[lang].format(date=date_txt))
     # breadcrumb section: the food's master group on foods.html (labels from js/food-categories.js)
     section = FOOD_GROUP_LABELS.get(food['group'])
     section_href = dir_url('foods', lang, absolute=False) + f"#{food['group']}" if section else ''
@@ -1892,7 +1902,9 @@ def build(food, lang, ctx):
     p_factor = portion / 100.0
     # (body pages show their own sections instead of tips)
     tips = [] if body_md else list(ctx['overrides'].get(str(food['id']), {}).get('tips', {}).get(lang) or TIPS[group][li])
-    if len(tips) == 2:                      # food-specific consumption + preparation; keep the approved note
+    if pilot:                               # no emoji on pilot pages (approved tip text itself unchanged)
+        tips = [re.sub(r'^[\u26a0\ufe0f\s]+', '', t) for t in tips]
+    if len(tips) == 2 and not pilot:        # food-specific consumption + preparation; keep the approved note
         tips.append(TIPS['drink'][li][2] if food['id'] in CAFFEINE else (CARB_NOTE if has_gi else NA_NOTE)[li])
 
     # -------- numbers
@@ -1941,6 +1953,8 @@ def build(food, lang, ctx):
     else:
         title = fit_override_title(title_override) if title_override else title
     desc = ov.get('desc', {}).get(lang) or desc
+    if pilot:                               # descriptions over 160 characters shortened (pilot only)
+        desc = FP.short_desc(desc, food['id'], lang)
     group_peers = [ctx['foods'][i] for i, (pg, _) in PILOT.items() if pg == group]
     near = food_meta.nearest(food, group_peers)
     near_name = lambda f: f[lang] or f['en']
@@ -1951,6 +1965,8 @@ def build(food, lang, ctx):
     faq = [(item['q'], item['a']) for item in faq_override] if faq_override else []
     # doctor-approved questions appended after the computed ones (batch 22 onwards)
     faq += [(item['q'], item['a']) for item in ctx['overrides'].get(str(food['id']), {}).get('faq_extra', {}).get(lang, [])]
+    if pilot and not faq:                   # pilot: draft questions for the foods that had none
+        faq = list(FP.FAQ[food['id']][lang])
     # every question open, nothing to fold (all food pages, 2026-10-31)
     faq_html = ''.join(f'<div class="acc static"><h3>{esc(q)}</h3>'
                        f'<p>{inline_md(a, lang=lang) if "](" in a else esc(a)}</p></div>' for q, a in faq)
@@ -2115,6 +2131,8 @@ def build(food, lang, ctx):
     else:                                   # `ref_gi`: approved wording where the "< 5 g" sentence would be false
         items = [(esc(ov['ref_gi'][lang]) if 'ref_gi' in ov else r['na']) + ref_cite(REF_ISO)]
     items += [esc(x) for x in ov.get('refs_extra', {}).get(lang, [])]     # the copy's own reference notes
+    if pilot:
+        items += FP.extra_refs(food['id'], lang, ref_cite)
     items.append(r['fao'] + ref_cite(REF_FAO))
     if food['ii'] is not None and not body_md:      # body pages cite the insulin index source in their own note
         items.append(r['ii'] + ref_cite(REF_HOLT) + ' • ' + ref_cite(REF_BAO))
@@ -2137,6 +2155,8 @@ def build(food, lang, ctx):
         reviewer = ({"@type": "Organization", "name": "WiBo Health medical team", "url": SITE + '/'} if team else
                     {"@type": "Person", "@id": f"{SITE}/doctor.html#wassim-habib", "name": "Wassim Habib",
                      "url": f"{SITE}/doctor.html"})
+    if pilot:
+        reviewer = {"@type": "Organization", "name": "WiBo Health medical team", "url": SITE + '/'}
     # Educational page, never a Product: Google requires offers/review/aggregateRating on Product,
     # which an information site cannot give (Search Console error, pages left unindexed).
     schema = {
@@ -2208,7 +2228,7 @@ def build(food, lang, ctx):
          (L('/partners.html'), u['partners']), (L('/privacy.html'), u['privacy'])]
         + ([(f"/image-credits.html#f{food['id']}", PHOTO_LABEL[lang])] if needs_credit(food) else []))
 
-    return f'''<!DOCTYPE html>
+    page = f'''<!DOCTYPE html>
 <html lang="{lang}" dir="{u["dir"]}" data-theme="dark">
 <head>
 {GA_TAG}
@@ -2340,6 +2360,36 @@ def build(food, lang, ctx):
 </body>
 </html>
 '''
+    if not pilot:
+        return page
+    # -------- foods pilot: rearranged after the build, so every other page stays byte-identical
+    lvls = lg if lang == 'ar' else [x.lower() for x in lg]
+    def plink(f, label=None):
+        return f'<a href="{food_url(ctx["slug"][f["id"]], f["id"], lang, absolute=False)}">{esc(label or f[lang] or f["en"])}</a>'
+    insight = FP.insights(food, lang, ctx['foods'], {i: PILOT[i][1] for i in PILOT}, fmt, plink, lvls,
+                          gi=gi if has_gi else None, gl=gl if has_gi else None, measured=measured,
+                          studies=studies_word(int(food['gi_n'] or 1), lang) if measured else None,
+                          src=food['gi_source'])
+    insight_html = (f'<section class="fp-insight" aria-labelledby="insight-title">'
+                    f'<h2 class="section-title" id="insight-title">{icon("check")} <span>{FP.UI[lang]["title"]}</span></h2>'
+                    f'<ul class="insight-list">' + ''.join(f'<li><strong>{esc(k)}</strong>{v}</li>' for k, v in insight)
+                    + '</ul></section>') if insight else ''
+    def cut(text, old, new=''):
+        assert text.count(old) == 1, (food['id'], lang, old[:60])
+        return text.replace(old, new)
+    page = cut(page, '<span aria-hidden="true">🔍</span>')
+    bottom = f'\n            <p class="reviewed">{reviewed_line}</p>'
+    page = cut(page, bottom)
+    page = cut(page, '\n            <section class="quick-answer"',
+               f'\n            <p class="reviewed reviewed-top">{reviewed_line}</p>\n\n            <section class="quick-answer"')
+    app = re.search(r'\n\n            <aside class="boodi-card">.*?</aside>', page, re.S).group(0)
+    page = cut(page, app)
+    page = cut(page, '\n            <p class="disclaimer-box">', app + '\n            <p class="disclaimer-box">')
+    if insight_html:
+        page = cut(page, f'\n\n            <h2 class="section-title">{icon("table")}',
+                   f'\n\n            {insight_html}\n\n            <h2 class="section-title">{icon("table")}')
+    page = cut(page, '\n</head>', f'\n    <style>{FP.CSS}</style>\n</head>')
+    return page
 
 
 # --------------------------------------------------------------------------------------------
