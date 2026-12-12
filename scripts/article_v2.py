@@ -2,13 +2,14 @@
 
     python -X utf8 scripts/article_v2.py           # rewrites the 12 pages below + builds css/article-v2.css
 
-Design only. The article text, <title>, meta description, canonical/hreflang, Open Graph, JSON-LD, every date and the
+Design only (plus emoji removal, user 2026-12-12). The article text, <title>, meta description, canonical/hreflang, Open Graph, JSON-LD, every date and the
 URLs stay byte-identical; the script checks this on every page and stops if anything in those parts would change.
 What it changes per page:
   - head: the old inline design CSS, unified-header.css and the icon font go; css/article-v2.css comes in; the theme boot
     is the homepage one (light by default, key wibo_theme_pref).
   - header, mobile drawer, footer and chat button: copied from the homepage of the same language (css/home-v2.css look),
     with the language menu pointing at this article's own language versions (hreflang kept).
+  - emoji are removed from the article (headings, table of contents, text); only emoji and the spaces around them go.
   - main: hero block (breadcrumb, group, H1, doctor byline / review line, date) + reading column with a table of contents
     built from the existing H2 headings (each H2 gets an id).
 The pages are written by generate_article_pages.py: running that generator puts the old design back on these 12 pages,
@@ -111,6 +112,51 @@ PAGE_SCRIPT = """    <script>
 """
 
 
+# emoji (user, 2026-12-12: none in the headings, the table of contents or the text of these articles); the old head CSS
+# that used one (food-chip::before) is removed anyway. Pictographs, symbols/dingbats, skin tones, ZWJ, variation selectors.
+EMOJI_RUN = re.compile('[ \t]*[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D\u20E3]+'
+                       '(?:[ \t]*[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D\u20E3]+)*[ \t]*')
+FACE = re.compile('[\U0001F600-\U0001F64F\U0001F910-\U0001F92F\U0001F970-\U0001F97F]')
+NO_SPACE_BEFORE = set('.,;:!?؟،؛)]»…"\'”')
+
+
+def strip_emoji(html):
+    """Remove emoji from the text between tags, leaving one space between words and none before punctuation or at the
+    edge of an element ('Bob 😄).' -> 'Bob).', '<h3>🌿 Stevia' -> '<h3>Stevia', 'door 🚌 and' -> 'door and')."""
+    tokens = re.split(r'(<[^>]+>)', html)
+    for i, seg in enumerate(tokens):
+        if seg.startswith('<') or not EMOJI_RUN.search(seg):
+            continue
+        prev_tok = next((t for t in reversed(tokens[:i]) if t), '')
+        next_tok = next((t for t in tokens[i + 1:] if t), '')
+
+        def rep(m):
+            start, end = m.start() == 0, m.end() == len(seg)
+            right = seg[m.end():m.end() + 1]
+            if start and prev_tok.startswith('<') and not prev_tok.startswith('</'):
+                return ''                      # first thing inside an element
+            if end and next_tok.startswith('</'):
+                return ''                      # last thing inside an element
+            if right and right in NO_SPACE_BEFORE:
+                return ''
+            # a face emoji between two sentences closed the first one ('small print 😄 The boodi app'): a full stop
+            # takes its place, unless the text before it already ends with punctuation
+            if FACE.search(m.group(0)) and m.group(0)[-1:] in ' \t':
+                before = re.sub(r'<[^>]+>', '', ''.join(tokens[:i]) + seg[:m.start()]).rstrip()[-1:]
+                if before and (before.isalnum() or before in '"”»)'):
+                    return '. '
+            return ' ' if (m.group(0)[:1] in ' \t' or m.group(0)[-1:] in ' \t') else ''
+        tokens[i] = EMOJI_RUN.sub(rep, seg)
+    return ''.join(tokens)
+
+
+def chars(text):
+    """Multiset of the visible characters, emoji and whitespace left out: the text guard."""
+    from collections import Counter
+    visible = unescape(re.sub(r'<[^>]+>', ' ', text))
+    return Counter(re.sub(r'\s+', '', EMOJI_RUN.sub('', visible)))
+
+
 def one(pattern, text, what, flags=re.S):
     m = list(re.finditer(pattern, text, flags))
     if len(m) != 1:
@@ -187,7 +233,7 @@ def convert(path, lang, alts, parts):
 
     # ---- main: hero + table of contents + reading column
     m = one(r'<main class="page-wrapper food-page article-page">\s*<article class="about-card">(.*?)</article>\s*</main>', body, f'{path} main')
-    inner = m.group(1)
+    inner = strip_emoji(m.group(1))
     cut = inner.index('<img class="article-hero-img"')
     hero, rest = inner[:cut].strip(), inner[cut:]
     if 'article-byline' not in hero:          # fructose: the review line with the doctor's name moves up into the hero
@@ -222,8 +268,16 @@ def convert(path, lang, alts, parts):
     after_keep, after_words = protected(out)
     if after_keep != before_keep:
         sys.exit(f'{path}: head SEO tags / JSON-LD would change: stopped')
-    if sorted(after_words.split()) != sorted(before_words.split()):
-        sys.exit(f'{path}: article text would change: stopped')
+    # the text may only lose emoji and the spaces around them: every other visible character must stay
+    # (a face emoji that ended a sentence becomes a full stop: up to a few added '.' are allowed, nothing else)
+    ca, cb = chars(after_words), chars(before_words)
+    added_stops = ca.pop('.', 0) - cb.pop('.', 0)
+    if ca != cb or not 0 <= added_stops <= 5:
+        sys.exit(f'{path}: article text would change beyond emoji removal: stopped')
+    if added_stops:
+        print(f'   {path}: {added_stops} full stop(s) where a face emoji closed a sentence')
+    if EMOJI_RUN.search(re.search(r'<main.*?</main>', out, re.S).group(0)):
+        sys.exit(f'{path}: emoji left in the article: stopped')
     p.write_text(out, encoding='utf-8', newline='\r\n')      # the working copies use CRLF (git autocrlf)
     print(f'{path}: article v2 ({n} sections in the table of contents)')
     return True

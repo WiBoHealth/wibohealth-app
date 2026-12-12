@@ -41,8 +41,46 @@
     // privacy page per language (each language has its own static page; the page language comes from <html lang>)
     var PRIVACY = { ar: '/privacy.html', en: '/en/privacy.html', nl: '/nl/privacy.html', sv: '/sv/integritetspolicy.html' };
 
+    // The choice is kept in two places (2026-12-12), so one lost store does not bring the banner back:
+    //  - a first-party cookie wibo_consent on Path=/ (every page, every language) for 6 months (EU regulator guidance), written
+    //    by the browser and again by the server (/api/consent): Safari limits cookies written by scripts to 7 days (1 day
+    //    after a link-decorated visit), not ones set by the site's own server;
+    //  - localStorage (read by the inline <head> script of every page, so a stored 'granted' applies before gtag.js loads).
+    // Before this change the choice lived in localStorage only: Safari/iOS (7-day limit), in-app browsers and blocked
+    // storage lost it, so the banner came back on the next page or the next day.
+    var MAX_AGE = 180 * 24 * 60 * 60;   // 6 months, in seconds
+    var VALID = { granted: 1, denied: 1 };
+
+    function readCookie() {
+        var m = document.cookie.match(/(?:^|;\s*)wibo_consent=(granted|denied)(?:;|$)/);
+        return m ? m[1] : null;
+    }
+
+    function writeCookie(value) {
+        var domain = /(^|\.)wibohealth\.com$/.test(location.hostname) ? '; Domain=wibohealth.com' : '';
+        var secure = location.protocol === 'https:' ? '; Secure' : '';
+        try { document.cookie = KEY + '=' + value + '; Path=/; Max-Age=' + MAX_AGE + '; SameSite=Lax' + domain + secure; } catch (e) {}
+    }
+
+    function readLocal() {
+        try { var v = localStorage.getItem(KEY); return VALID[v] ? v : null; } catch (e) { return null; }
+    }
+
     function stored() {
-        try { return localStorage.getItem(KEY); } catch (e) { return null; }
+        var c = readCookie(), l = readLocal(), v = c || l;
+        // keep both stores in step (a choice found in only one of them is copied to the other)
+        if (v && l !== v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+        if (v && c !== v) writeCookie(v);
+        return v;
+    }
+
+    function persist(value) {
+        try { localStorage.setItem(KEY, value); } catch (e) { /* storage blocked: the cookie below still keeps the choice */ }
+        writeCookie(value);
+        // the same cookie from the server (Set-Cookie), which Safari keeps for the full 6 months
+        try {
+            if (typeof fetch === 'function') fetch('/api/consent?v=' + value, { method: 'POST', cache: 'no-store', keepalive: true }).catch(function () {});
+        } catch (e) {}
     }
 
     function lang() {
@@ -57,7 +95,7 @@
     }
 
     function save(value) {
-        try { localStorage.setItem(KEY, value); } catch (e) { /* private mode: the choice lasts for this page only */ }
+        persist(value);
         apply(value);
         close();
     }
@@ -147,6 +185,9 @@
             .catch(function () { done(''); });   // failed request: treat as banner region, ask again on the next page
     }
 
-    // a stored choice always wins: 'granted' is re-applied in <head>, 'denied' keeps the head default
-    if (stored() !== 'granted' && stored() !== 'denied') country(decide);
+    // a stored choice always wins: 'granted' is re-applied in <head> (from localStorage; when only the cookie had it, it is
+    // applied here and copied back to localStorage for the next page), 'denied' keeps the head default. No choice: ask.
+    var choice = stored();
+    if (choice === 'granted') apply('granted');
+    else if (choice !== 'denied') country(decide);
 })();
