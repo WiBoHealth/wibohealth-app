@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
     <!-- Google tag (gtag.js) with Consent Mode v2: everything stays denied until the visitor accepts (js/consent.js) -->
     <script>
@@ -16,6 +16,9 @@
     </script>
     <script src="/js/consent.js?v=4" defer></script>
     <meta charset="UTF-8">
+    <!-- Critical canvas + theme boot (article v2, as homepage v2): light unless the visitor chose dark with the sun/moon button -->
+    <style>html{background-color:#F8FAFC;color-scheme:light}html[data-theme="dark"]{background-color:#0F1412;color-scheme:dark}</style>
+    <script>(function(h){var p;try{p=localStorage.getItem('wibo_theme_pref')}catch(e){}h.setAttribute('data-theme',p==='dark'?'dark':'light')})(document.documentElement);</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>High Blood Pressure and Sugar: The Hidden Insulin Link</title>
     <meta name="description" content="Salt isn&#x27;t the only cause of high blood pressure. Learn how insulin resistance pushes it up, what to eat, and how to protect your arteries.">
@@ -36,43 +39,6 @@
     <link rel="preload" as="image" href="/images/high-blood-pressure-sugar-hidden-partner-cover.webp" fetchpriority="high">
     <meta name="twitter:image" content="https://wibohealth.com/images/high-blood-pressure-sugar-hidden-partner-cover.webp">
     <meta name="twitter:image:alt" content="Worried woman checking her blood pressure with an upper-arm monitor, next to a salt shaker, a sweetened iced coffee and a chocolate dessert, with a shadow made of sugar cubes behind her">
-    <style>
-        .article-subtitle { font-size: 1.12rem; font-weight: 700; color: var(--text-muted); line-height: 1.7; margin: 0 0 12px; }
-        .bp-table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 12px 0 6px; font-size: 0.95rem;
-            border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden; }
-        .bp-table th, .bp-table td { padding: 12px; text-align: start; vertical-align: top; border-bottom: 1px solid var(--border-color); }
-        .bp-table tbody tr:last-child td { border-bottom: 0; }
-        .bp-table th { color: var(--primary); font-weight: 800; background: rgba(16, 185, 129, 0.06); }
-        .bp-table td.bp-num { font-weight: 800; white-space: nowrap; }
-        .bp-table td.bp-op { color: var(--text-muted); font-weight: 700; font-size: 0.85rem; padding-top: 14px; }
-        .bp-table td:first-child { font-weight: 800; border-inline-start: 5px solid var(--bp, #10b981); }
-        .bp-table td:last-child { color: var(--text-muted); }
-        .bp-table td:first-child bdi, .bp-table th bdi { font-weight: 600; color: var(--text-muted); font-size: 0.85em; white-space: nowrap; }
-        .article-page h3 bdi { white-space: nowrap; }   /* an English term in brackets never splits across lines */
-        .bp-ok { --bp: #10b981; } .bp-elev { --bp: #f1c40f; } .bp-s1 { --bp: #f39c12; } .bp-s2 { --bp: #e74c3c; }
-        @media (max-width: 680px) {
-            .bp-table, .bp-table tbody, .bp-table tr, .bp-table td { display: block; width: 100%; }
-            .bp-table { border: 0; overflow: visible; }
-            .bp-table thead { display: none; }
-            .bp-table tr { background: var(--bg-input); border: 1px solid var(--border-color); border-inline-start: 5px solid var(--bp, #10b981);
-                border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 12px; display: grid;
-                grid-template-columns: 1fr auto 1fr; gap: 6px 10px; align-items: center; }
-            .bp-table td { padding: 0; border: 0; }
-            .bp-table td:first-child { grid-column: 1 / -1; border: 0; font-size: 1rem; }
-            .bp-table td:last-child { grid-column: 1 / -1; font-size: 0.92rem; }
-            .bp-table td.bp-num { white-space: normal; }
-            .bp-table td.bp-num::before { content: attr(data-label); display: block; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
-            .bp-table td.bp-op { text-align: center; align-self: end; padding: 0 0 3px; }
-        }
-        .danger-box { border: 2px solid #e74c3c; background: rgba(231, 76, 60, 0.08); border-radius: var(--radius-md); padding: 18px 20px; margin: 22px 0; }
-        .danger-box h3 { margin: 0 0 8px; color: var(--text-main); }
-        .danger-box p { margin: 0; }
-        .todo-list { list-style: none; padding: 0; margin: 10px 0 24px; display: grid; gap: 10px; }
-        .todo-list label { display: flex; gap: 12px; align-items: flex-start; background: var(--bg-input); border: 1px solid var(--border-color);
-            border-radius: var(--radius-sm); padding: 12px 16px; cursor: pointer; font-size: 1.04rem; line-height: 1.7; }
-        .todo-list input { width: 20px; height: 20px; margin-top: 4px; flex-shrink: 0; accent-color: var(--primary); cursor: pointer; }
-        .todo-list input:checked + span { text-decoration: line-through; color: var(--text-muted); }
-    </style>
     <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">
 {
@@ -258,7 +224,6 @@
     ]
 }
     </script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -266,873 +231,73 @@
     <meta name="theme-color" content="#0f172a">
     <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-    <!-- Theme boot: one theme for the whole site (saved choice, else the OS setting), set before the first paint -->
-    <script>(function(h){var t;try{t=localStorage.getItem('wibo_theme')}catch(e){}if(t!=='dark'&&t!=='light'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';try{localStorage.setItem('wibo_theme',t)}catch(e){}}h.setAttribute('data-theme',t)})(document.documentElement);</script>
-    <style>html.theme-transitioning,html.theme-transitioning *,html.theme-transitioning *::before,html.theme-transitioning *::after{transition:none!important;animation-duration:0s!important}</style>
-    <script>document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('.theme-toggle,.theme-toggle-btn,#themeToggle,#themeToggleBtn,#darkModeToggle,[onclick*="toggleTheme"]');if(!t)return;var h=document.documentElement;h.classList.add('theme-transitioning');cancelAnimationFrame(window.__tsw);window.__tsw=requestAnimationFrame(function(){window.__tsw=requestAnimationFrame(function(){h.classList.remove('theme-transitioning')})})},true);</script>
-    <style>
-        :root {
-            --bg-main: #0b0f19;
-            --bg-card: #131c2e;
-            --bg-input: #1e293b;
-            --header-bg: rgba(11, 15, 25, 0.85);
-            --primary: #10b981;
-            --primary-hover: #059669;
-            --primary-glow: rgba(16, 185, 129, 0.25);
-            --secondary: #06b6d4;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-color: rgba(255, 255, 255, 0.08);
-            --radius-lg: 20px;
-            --radius-md: 14px;
-            --radius-sm: 8px;
-            --shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-        }
-
-        html[data-theme="light"] {
-            --bg-main: #f8fafc;
-            --bg-card: #ffffff;
-            --bg-input: #f1f5f9;
-            --header-bg: rgba(255, 255, 255, 0.9);
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --border-color: rgba(0, 0, 0, 0.09);
-            --shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            min-height: 100vh;
-            line-height: 1.8;
-            transition: background-color 0.2s ease, color 0.2s ease;
-        }
-
-        html[lang="en"] body, html[lang="nl"] body {
-            font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
-        }
-
-        /* Slim Header 2.0 (Height: 60px) */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            height: 60px;
-            background: var(--header-bg);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            transition: background 0.3s ease;
-        }
-
-        .header-container {
-            max-width: 1200px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .brand-link {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-        }
-
-        .brand-logo-svg {
-            width: 36px;
-            height: 36px;
-            filter: drop-shadow(0 2px 6px rgba(16, 185, 129, 0.3));
-        }
-
-        .brand-title {
-            font-size: 1.25rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #10b981 0%, #38bdf8 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -0.5px;
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .theme-toggle-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            color: var(--text-muted);
-            cursor: pointer;
-            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease, transform 0.25s ease, top 0.25s ease, right 0.25s ease, bottom 0.25s ease, left 0.25s ease, width 0.25s ease, height 0.25s ease, max-height 0.25s ease, visibility 0.25s ease;
-            font-size: 0.95rem;
-        }
-
-        .theme-toggle-btn:hover {
-            color: var(--primary);
-            border-color: var(--primary);
-            transform: scale(1.05);
-        }
-
-        .lang-switcher-container {
-            display: inline-flex;
-            align-items: center;
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            border-radius: 9999px;
-            padding: 2px;
-            gap: 2px;
-        }
-
-        .lang-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 4px 10px;
-            border: none;
-            background: transparent;
-            color: var(--text-muted);
-            font-size: 0.8rem;
-            font-weight: 600;
-            border-radius: 9999px;
-            cursor: pointer;
-            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease, top 0.2s ease, right 0.2s ease, bottom 0.2s ease, left 0.2s ease, width 0.2s ease, height 0.2s ease, max-height 0.2s ease, visibility 0.2s ease;
-        }
-
-        .lang-btn:hover { color: var(--text-main); }
-
-        .lang-btn.active {
-            background: var(--primary);
-            color: #ffffff;
-            box-shadow: 0 2px 8px var(--primary-glow);
-        }
-
-        .nav-links-bar {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .nav-link {
-            padding: 6px 14px;
-            border-radius: var(--radius-sm);
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.88rem;
-            font-weight: 600;
-            transition: background-color 0.2s, color 0.2s, border-color 0.2s, opacity 0.2s, transform 0.2s, top 0.2s, right 0.2s, bottom 0.2s, left 0.2s, width 0.2s, height 0.2s, max-height 0.2s, visibility 0.2s;
-        }
-
-        .nav-link:hover, .nav-link.active {
-            color: var(--text-main);
-            background: rgba(16, 185, 129, 0.1);
-        }
-
-        .nav-link.active { color: var(--primary); }
-
-        /* Main Container */
-        .page-wrapper {
-            max-width: 960px;
-            margin: 30px auto 70px;
-            padding: 0 20px;
-        }
-
-        .about-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg);
-            padding: 45px;
-            box-shadow: var(--shadow);
-        }
-
-        .about-header {
-            text-align: center;
-            margin-bottom: 35px;
-            padding-bottom: 25px;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .about-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(16, 185, 129, 0.1);
-            color: var(--primary);
-            border: 1px solid rgba(16, 185, 129, 0.25);
-            padding: 6px 16px;
-            border-radius: 9999px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            margin-bottom: 14px;
-        }
-
-        .about-title {
-            font-size: 2.3rem;
-            font-weight: 900;
-            margin-bottom: 10px;
-            letter-spacing: -0.5px;
-        }
-
-        .about-subtitle {
-            color: var(--text-muted);
-            font-size: 1.1rem;
-            max-width: 720px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            font-size: 1.45rem;
-            font-weight: 800;
-            color: var(--primary);
-            margin: 35px 0 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .about-card p {
-            color: var(--text-main);
-            font-size: 1.05rem;
-            margin-bottom: 18px;
-            line-height: 1.85;
-        }
-
-        .about-card strong {
-            color: var(--primary);
-            font-weight: 700;
-        }
-
-        /* Official Boodi App Banner */
-        .boodi-official-banner {
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(6, 182, 212, 0.1) 100%);
-            border: 2px solid var(--primary);
-            border-radius: var(--radius-md);
-            padding: 28px;
-            margin: 35px 0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        .boodi-banner-content {
-            flex: 2;
-            min-width: 280px;
-        }
-
-        .boodi-tag-official {
-            display: inline-block;
-            background: var(--primary);
-            color: #ffffff;
-            font-size: 0.75rem;
-            font-weight: 800;
-            padding: 3px 10px;
-            border-radius: 6px;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-        }
-
-        .boodi-banner-content h3 {
-            font-size: 1.35rem;
-            font-weight: 900;
-            color: var(--text-main);
-            margin-bottom: 8px;
-        }
-
-        .boodi-banner-content p {
-            margin: 0;
-            font-size: 0.95rem;
-            color: var(--text-muted);
-        }
-
-        .boodi-cta-btn {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
-            color: #ffffff;
-            padding: 12px 24px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 800;
-            font-size: 0.95rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 4px 15px var(--primary-glow);
-            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease, transform 0.25s ease, top 0.25s ease, right 0.25s ease, bottom 0.25s ease, left 0.25s ease, width 0.25s ease, height 0.25s ease, max-height 0.25s ease, visibility 0.25s ease;
-        }
-
-        .boodi-cta-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
-        }
-
-        /* Pillars List */
-        .pillars-list {
-            list-style: none;
-            margin: 20px 0;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 15px;
-        }
-
-        .pillar-item {
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            padding: 16px;
-            border-radius: var(--radius-md);
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            transition: transform 0.2s ease, border-color 0.2s ease;
-        }
-
-        .pillar-item:hover {
-            transform: translateY(-3px);
-            border-color: var(--primary);
-        }
-
-        .pillar-title {
-            font-weight: 800;
-            font-size: 1rem;
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .pillar-desc {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
-
-        /* Support Contact Card */
-        .support-card {
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            padding: 24px;
-            margin-top: 25px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .support-email-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            color: var(--primary);
-            text-decoration: none;
-            font-size: 1.1rem;
-            font-weight: 800;
-            padding: 10px 20px;
-            border-radius: var(--radius-sm);
-            background: rgba(16, 185, 129, 0.1);
-            border: 1px solid rgba(16, 185, 129, 0.25);
-            transition: background-color 0.2s, color 0.2s, border-color 0.2s, opacity 0.2s, transform 0.2s, top 0.2s, right 0.2s, bottom 0.2s, left 0.2s, width 0.2s, height 0.2s, max-height 0.2s, visibility 0.2s;
-        }
-
-        .support-email-link:hover {
-            background: var(--primary);
-            color: #ffffff;
-            transform: translateY(-2px);
-        }
-
-        .back-home-box {
-            text-align: center;
-            margin-top: 40px;
-        }
-
-        .back-home-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--bg-input);
-            color: var(--text-main);
-            border: 1px solid var(--border-color);
-            padding: 12px 28px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 700;
-            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease, top 0.2s ease, right 0.2s ease, bottom 0.2s ease, left 0.2s ease, width 0.2s ease, height 0.2s ease, max-height 0.2s ease, visibility 0.2s ease;
-        }
-
-        .back-home-btn:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-            transform: translateY(-2px);
-        }
-
-        /* Footer */
-        footer {
-            margin-top: 60px;
-            border-top: 1px solid var(--border-color);
-            padding: 35px 20px;
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.88rem;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 18px;
-            margin-bottom: 12px;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .footer-links a:hover { color: var(--primary); }
-
-        @media (max-width: 860px) {
-            .about-card { padding: 25px 20px; }
-            .about-title { font-size: 1.8rem; }
-            .nav-links-bar { display: none; }
-        }
-
-        /* ===== Doctor profile ===== */
-        .doctor-hero {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            flex-wrap: wrap;
-            margin-bottom: 10px;
-        }
-
-        .doctor-avatar {
-            width: 128px;
-            height: 128px;
-            overflow: hidden;
-            flex-shrink: 0;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.6rem;
-            color: #ffffff;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            box-shadow: 0 0 0 6px var(--primary-glow);
-        }
-
-        .doctor-avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 50%;
-            display: block;
-        }
-
-        .doctor-hero-text { flex: 1; min-width: 220px; }
-        .doctor-hero-text .about-title { margin-bottom: 4px; }
-
-        .doctor-role {
-            color: var(--primary);
-            font-weight: 800;
-            font-size: 1.05rem;
-        }
-
-        .method-list {
-            list-style: none;
-            display: grid;
-            gap: 12px;
-            margin-top: 10px;
-        }
-
-        .method-list li {
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            border-inline-start: 4px solid var(--primary);
-            border-radius: var(--radius-sm);
-            padding: 14px 18px;
-            color: var(--text-main);
-            line-height: 1.7;
-        }
-
-        .doctor-articles {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-            gap: 12px;
-            margin-top: 10px;
-        }
-
-        .doctor-article-link {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 14px 16px;
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-sm);
-            color: var(--text-main);
-            text-decoration: none;
-            font-weight: 700;
-            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease, top 0.2s ease, right 0.2s ease, bottom 0.2s ease, left 0.2s ease, width 0.2s ease, height 0.2s ease, max-height 0.2s ease, visibility 0.2s ease;
-        }
-
-        .doctor-article-link i { color: var(--primary); }
-
-        .doctor-article-link:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-            transform: translateY(-2px);
-        }
-
-        .medical-note {
-            margin-top: 25px;
-            padding: 16px 18px;
-            border-radius: var(--radius-sm);
-            background: rgba(245, 158, 11, 0.08);
-            border: 1px solid rgba(245, 158, 11, 0.3);
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        a.lang-btn { text-decoration: none; }
-        .food-page h1, .food-page h3, .food-page td, .boodi-card h2, .food-page strong { color: var(--text-main); }
-        .food-page { max-width: 980px; }
-        .ico { width: 1.1em; height: 1.1em; flex-shrink: 0; vertical-align: -0.18em; fill: none; stroke: currentColor;
-            stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-        .theme-toggle-btn .ico { width: 16px; height: 16px; }
-        .theme-toggle-btn .ti-moon, html[data-theme="light"] .theme-toggle-btn .ti-sun { display: none; }
-        html[data-theme="light"] .theme-toggle-btn .ti-moon { display: inline-block; }
-        .sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-        /* back to the food guide (js/food-serving.js returns to the same place in the list when the reader came from it) */
-        .fp-back { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 12px; padding: 7px 14px 7px 12px;
-            border-radius: 999px; border: 1px solid var(--primary-glow); background: var(--bg-input); color: var(--primary);
-            font-size: 0.9rem; font-weight: 700; text-decoration: none; line-height: 1.3; }
-        .fp-back:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
-        .fp-back:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
-        [dir="rtl"] .fp-back { padding: 7px 12px 7px 14px; }
-        [dir="rtl"] .fp-back .ico { transform: scaleX(-1); }
-        .breadcrumb { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .breadcrumb a { color: var(--text-muted); text-decoration: none; }
-        .breadcrumb a:hover { color: var(--primary); }
-        /* compact hero: thumbnail beside the name */
-        .fp-hero { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
-        .fp-hero img, .fp-hero .food-emoji { width: 96px; height: 96px; border-radius: 18px; object-fit: cover; flex-shrink: 0;
-            border: 2px solid var(--primary-glow); background: var(--bg-input); }
-        .fp-hero .food-emoji { display: flex; align-items: center; justify-content: center; font-size: 2.6rem; }
-        .fp-hero-text { min-width: 0; }
-        .fp-hero-text h1 { font-size: 1.9rem; font-weight: 900; line-height: 1.25; margin: 0 0 4px; overflow-wrap: anywhere; }
-        .fp-sub { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; color: var(--text-muted); font-weight: 600; font-size: 0.88rem; }
-        .fp-sub .sep-dot { white-space: pre; opacity: 0.6; margin: 0 -10px; }   /* text separator: name • group (no run-together in snippets) */
-        .group-chip {
-            display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.76rem;
-            font-weight: 700; color: var(--primary); background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.25);
-        }
-        /* quick answer (static, the medium portion) */
-        .quick-answer { background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3);
-            border-inline-start: 4px solid var(--primary); border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 14px; }
-        .quick-answer h2 { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 800; color: var(--primary); margin: 0 0 4px; }
-        .about-card .quick-answer p { margin: 0; font-size: 0.95rem; line-height: 1.75; color: var(--text-main); }
-        /* macro card: portion pills, energy ring, 2x2 macros, GI / GL */
-        .fp { --c-carb: #38bdf8; --c-prot: #a78bfa; --c-fat: #fb7185; --c-fib: #34d399; }
-        html[data-theme="light"] .fp { --c-carb: #0284c7; --c-prot: #7c3aed; --c-fat: #e11d48; --c-fib: #059669; }
-        .macro-card { background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 12px; margin-bottom: 16px; }
-        .servings { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; border: 0; padding: 0; margin: 0 0 12px; min-width: 0; }
-        .pill { position: relative; cursor: pointer; }
-        .pill input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-        .pill > span { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px;
-            padding: 4px 2px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-card);
-            text-align: center; line-height: 1.2; transition: background .15s, border-color .15s, color .15s; }
-        .pill-name { white-space: nowrap; font-size: 0.74rem; font-weight: 800; color: var(--text-main); }
-        .pill small { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-        .pill input:checked + span { background: var(--primary); border-color: var(--primary); }
-        .pill input:checked + span .pill-name, .pill input:checked + span small { color: #ffffff; }
-        html[data-theme="dark"] .pill input:checked + span { background: #047857; border-color: #047857; }
-        .pill input:focus-visible + span { outline: 2px solid var(--primary); outline-offset: 2px; }
-        .macro-body { display: flex; align-items: center; gap: 14px; }
-        .donut { position: relative; width: 116px; height: 116px; flex-shrink: 0; margin: 0; }
-        .donut svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-        html[dir="rtl"] .donut svg { transform: rotate(-90deg) scaleY(-1); }   /* clockwise from the top in RTL too */
-        .donut circle { fill: none; stroke-width: 5.2; }
-        .donut .track { stroke: var(--border-color); }
-        .donut .seg-c { stroke: var(--c-carb); } .donut .seg-p { stroke: var(--c-prot); } .donut .seg-f { stroke: var(--c-fat); }
-        .donut figcaption { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
-        .donut figcaption b { font-size: 1.55rem; font-weight: 900; color: var(--text-main); font-variant-numeric: tabular-nums; }
-        .donut figcaption span { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); }
-        .macro-legend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 8px; flex: 1; min-width: 0; }
-        .macro-legend li { display: grid; grid-template-columns: 10px minmax(0, 1fr); column-gap: 6px; align-items: center; }
-        .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-        .dot-c { background: var(--c-carb); } .dot-p { background: var(--c-prot); } .dot-f { background: var(--c-fat); } .dot-fib { background: var(--c-fib); }
-        .m-name { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .m-val { grid-column: 2; font-size: 1.05rem; font-weight: 900; color: var(--text-main); font-variant-numeric: tabular-nums; white-space: nowrap; }
-        .m-pct { grid-column: 2; white-space: nowrap; font-size: 0.7rem; font-weight: 600; color: var(--text-muted); }
-        .about-card .macro-note { margin: 8px 0 0; font-size: 0.68rem; font-weight: 600; color: var(--text-muted); text-align: center; }
-        .gi-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-        .gi-box { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "label label" "num badge" "sub sub";
-            align-items: center; column-gap: 8px; background: var(--bg-card); border: 1px solid var(--border-color);
-            border-radius: 12px; padding: 8px 10px; }
-        .gi-label { grid-area: label; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); }
-        .gi-num { grid-area: num; font-size: 1.45rem; font-weight: 900; line-height: 1.2; font-variant-numeric: tabular-nums; min-width: 2.4ch; }
-        .gi-num.low { color: #10b981; } .gi-num.medium { color: #f39c12; } .gi-num.high { color: #e74c3c; } .gi-num.muted { color: var(--text-muted); }
-        html[data-theme="dark"] .gi-num.low { color: #6ee7b7; } html[data-theme="dark"] .gi-num.medium { color: #fcd34d; }
-        html[data-theme="dark"] .gi-num.high { color: #fca5a5; }
-        .gi-box .badge { grid-area: badge; justify-self: start; margin: 0; max-width: 100%; text-align: center; }
-        .gi-sub { grid-area: sub; font-size: 0.68rem; font-weight: 600; color: var(--text-muted); }
-        /* introduction: two lines until "read more" (the class is set by js/food-serving.js) */
-        .lead-fold { margin-bottom: 6px; }
-        .about-card .lead-fold .lead { margin: 0; font-size: 0.95rem; }
-        .lead-fold.clamped .lead { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-        .more-btn { background: none; border: 0; padding: 4px 0; color: var(--primary); font: inherit; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
-        .reviewed { font-size: 0.85rem; color: var(--text-muted); margin: 12px 0 0; }
-        .reviewed a { color: var(--primary); text-decoration: none; font-weight: 700; }
-        .badge {
-            display: inline-block; margin-top: 6px; padding: 2px 10px; border-radius: 999px; font-size: 0.72rem;
-            font-weight: 700; border: 1px solid transparent;
-        }
-        .badge.low { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.45); color: #10b981; }
-        .badge.medium { background: rgba(243, 156, 18, 0.12); border-color: rgba(243, 156, 18, 0.45); color: #f39c12; }
-        .badge.high { background: rgba(231, 76, 60, 0.12); border-color: rgba(231, 76, 60, 0.45); color: #e74c3c; }
-        .badge.neutral { background: rgba(148, 163, 184, 0.14); border-color: rgba(148, 163, 184, 0.45); color: var(--text-muted); }
-        /* tips and FAQ: accordions, the first one open */
-        .acc-list { display: grid; gap: 8px; margin: 8px 0 22px; }
-        .acc { background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-sm); }
-        .acc.tip { border-inline-start: 4px solid var(--primary); }
-        .acc.tip.warn { border-inline-start-color: #f39c12; }
-        .acc summary { list-style: none; cursor: pointer; padding: 12px 14px; font-weight: 800; color: var(--text-main);
-            display: flex; align-items: center; gap: 8px; font-size: 0.95rem; }
-        .acc summary::-webkit-details-marker { display: none; }
-        .acc summary::after { content: "+"; margin-inline-start: auto; padding-inline-start: 8px; font-weight: 900; color: var(--primary); font-size: 1.1rem; }
-        .acc[open] summary::after { content: "\2212"; }
-        .acc summary h3 { font-size: inherit; font-weight: inherit; margin: 0; }
-        .acc.tip summary .ico { color: var(--primary); } .acc.tip.warn summary .ico { color: #f39c12; }
-        .about-card .acc p { margin: 0; padding: 0 14px 12px; color: var(--text-muted); }
-        /* every section open, no + / - (user decision 2026-10-31: batch 28 first, then all food pages) */
-        .about-card .acc.static > h3 { display: flex; align-items: center; gap: 8px; padding: 12px 14px 6px; font-size: 1em; font-weight: 800; color: var(--text-main); margin: 0; }
-        .acc.tip.static > h3 .ico { color: var(--primary); } .acc.tip.warn.static > h3 .ico { color: #f39c12; }
-        .section-title .ico { width: 0.95em; height: 0.95em; }
-        .boodi-btn .ico { width: 18px; height: 18px; }
-        .nutrition-table td b { font-weight: 700; font-variant-numeric: tabular-nums; }
-        .nutrition-table { width: 100%; border-collapse: collapse; margin: 10px 0 6px; font-size: 0.95rem; }
-        .nutrition-table th, .nutrition-table td { padding: 11px 12px; border-bottom: 1px solid var(--border-color); text-align: start; }
-        .nutrition-table th { color: var(--primary); font-weight: 800; background: rgba(16, 185, 129, 0.06); }
-        .nutrition-table td:not(:first-child) { font-weight: 700; }
-        .table-note { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 26px; }
-        .alt-list { list-style: none; display: grid; gap: 10px; margin: 10px 0 26px; padding: 0; }
-        .alt-list a {
-            display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: var(--radius-sm);
-            background: var(--bg-input); border: 1px solid var(--border-color); color: var(--text-main); text-decoration: none; font-weight: 700;
-        }
-        .alt-list a:hover { border-color: var(--primary); color: var(--primary); }
-        .alt-list span { color: var(--text-muted); font-weight: 600; white-space: nowrap; }
-        .read-also a { overflow-wrap: anywhere; }      /* long names such as (L-Selenomethionine) on 320 px */
-        .boodi-card {
-            display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap;
-            padding: 22px 24px; border-radius: var(--radius-md); margin-bottom: 26px;
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(6, 182, 212, 0.12));
-            border: 1px solid rgba(16, 185, 129, 0.35);
-        }
-        .boodi-card h2 { font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; }
-        .boodi-card p { color: var(--text-muted); margin: 0; }
-        .boodi-btn {
-            display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 30px; background: var(--primary);
-            color: #ffffff; font-weight: 800; text-decoration: none; white-space: nowrap;
-        }
-        .boodi-btn:hover { background: var(--primary-hover); }
-        .source-strip {
-            background: var(--bg-input); border: 1px solid rgba(16, 185, 129, 0.35); border-inline-start: 4px solid var(--primary);
-            border-radius: 14px; padding: 12px 16px; margin-bottom: 10px; color: var(--text-muted); font-size: 0.85rem;
-            font-weight: 600; overflow-wrap: anywhere;
-        }
-        .source-strip a { color: var(--primary); font-weight: 800; text-decoration: none; white-space: nowrap; }
-        .references {
-            background: var(--bg-input); border: 1px solid rgba(16, 185, 129, 0.35); border-inline-start: 4px solid var(--primary);
-            border-radius: 14px; padding: 4px 18px 14px; margin: 18px 0 10px;
-        }
-        .references .section-title { margin-top: 12px; }
-        .ref-list { margin: 0; padding-inline-start: 22px; color: var(--text-muted); font-size: 0.85rem; line-height: 1.7; overflow-wrap: anywhere; }
-        .ref-list li { margin-bottom: 8px; }
-        .ref-list a, .ref-method a { color: var(--primary); font-weight: 700; text-decoration: none; }
-        .ref-method { margin: 4px 0 0; font-size: 0.85rem; font-weight: 800; }
-        .disclaimer-box {
-            margin-top: 18px; padding: 14px 18px; border-radius: 12px; background: rgba(15, 23, 42, 0.62);
-            border: 1px solid rgba(226, 232, 240, 0.22); color: #e2e8f0; font-size: 0.85rem; text-align: center;
-        }
-        html[data-theme="light"] .disclaimer-box { background: #f1f5f9; border-color: rgba(15, 23, 42, 0.12); color: #334155; }
-        @media (min-width: 761px) {
-            .donut { width: 150px; height: 150px; }
-            .macro-legend { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-        }
-        @media (max-width: 760px) {
-            .food-page.page-wrapper { margin: 12px auto 50px; padding: 0 10px; }
-            .food-page .about-card { padding: 16px 14px; }
-            .food-page .section-title { font-size: 1.15rem; margin: 22px 0 10px; }
-            .fp-hero img, .fp-hero .food-emoji { width: 72px; height: 72px; border-radius: 16px; }
-            .fp-hero .food-emoji { font-size: 2rem; }
-            .fp-hero-text h1 { font-size: 1.45rem; }
-            .fp-hero-text h1.long { font-size: 1.2rem; }
-            .donut { width: 104px; height: 104px; }
-            .macro-body { gap: 10px; }
-        }
-        @media (max-width: 360px) {
-            .donut { width: 92px; height: 92px; }
-            .donut figcaption b { font-size: 1.3rem; }
-            .pill-name { font-size: 0.68rem; }
-        }
-
-        .tool-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin: 12px 0 26px; }
-        .tool-cards a { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border-color);
-            background: var(--bg-input); color: inherit; text-decoration: none; transition: border-color 0.2s; }
-        .tool-cards a:hover { border-color: var(--primary); }
-        .tool-cards strong { color: var(--primary); }
-        .tool-cards span { color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; }
-        /* Open editorial layout: the article flows on the page background in a reading column, not inside a card */
-        .page-wrapper.article-page { max-width: 850px; margin: 34px auto 70px; padding: 0 20px; }
-        .article-page .about-card { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
-        .article-page .about-card p, .article-page .check-list li, .article-page .steps li { font-size: 1.06rem; line-height: 1.95; }
-        .article-page .lead { font-size: 1.14rem; }
-        .article-page h2.section-title { margin-top: 30px; }
-        .article-hero-img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-md);
-            box-shadow: var(--shadow); margin: 6px 0 18px; display: block; background: var(--bg-input); }
-        /* portrait cover (hero_portrait=True): the whole photo, centred, never cropped */
-        .article-hero-img.article-hero-portrait { aspect-ratio: auto; object-fit: contain; max-width: 580px; width: 100%; height: auto;
-            border-radius: 16px; margin: 20px auto; display: block; }
-        .article-meta { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; color: var(--text-muted); font-size: 0.88rem;
-            font-weight: 600; margin-bottom: 18px; }
-        .article-page h1 { font-size: 2rem; font-weight: 900; line-height: 1.35; margin-bottom: 10px; }
-        .article-page p { margin: 0 0 14px; }
-        .article-page h3 { font-size: 1.1rem; font-weight: 800; margin: 18px 0 8px; }
-        .article-figure { margin: 18px 0 22px; }
-        .article-figure img { width: 100%; height: auto; border-radius: var(--radius-md); display: block; box-shadow: var(--shadow); }
-        .article-figure.figure-narrow { max-width: 600px; margin-inline: auto; }   /* portrait photos and square charts */
-        .article-figure figcaption { color: var(--text-muted); font-size: 0.85rem; margin-top: 8px; text-align: center; }
-        .check-list { list-style: none; padding: 0; margin: 10px 0 22px; display: grid; gap: 10px; }
-        .check-list li { background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px 16px; }
-        .check-list li strong { color: var(--text-main); }
-        .rule-cards, .cereal-cards, .recipe-cards { display: grid; gap: 14px; margin: 12px 0 24px;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-        .rule-card { background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px 18px; }
-        .rule-card .rule-num { font-size: 1.6rem; font-weight: 900; color: var(--primary); line-height: 1.2; }
-        .rule-card h3 { margin: 4px 0 6px; }
-        .rule-card p { color: var(--text-muted); margin: 0; font-size: 0.95rem; }
-        .tier-title { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; font-weight: 900; margin: 22px 0 6px; }
-        .tier-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
-        .tier-gold .tier-dot { background: #10b981; } .tier-ok .tier-dot { background: #f39c12; } .tier-avoid .tier-dot { background: #e74c3c; }
-        .cereal-card { background: var(--bg-input); border: 1px solid var(--border-color); border-top: 4px solid #10b981;
-            border-radius: var(--radius-md); padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
-        .cereal-card.ok { border-top-color: #f39c12; } .cereal-card.avoid { border-top-color: #e74c3c; }
-        .cereal-card h3 { margin: 0; }
-        .cereal-card p { color: var(--text-muted); margin: 0; font-size: 0.95rem; }
-        .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
-        .chip { padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; background: rgba(16, 185, 129, 0.1);
-            border: 1px solid rgba(16, 185, 129, 0.25); color: var(--text-main); }
-        .chip.hi { background: rgba(231, 76, 60, 0.1); border-color: rgba(231, 76, 60, 0.35); }
-        .chip.mid { background: rgba(243, 156, 18, 0.12); border-color: rgba(243, 156, 18, 0.4); }
-        .card-link { color: var(--primary); font-weight: 800; text-decoration: none; font-size: 0.9rem; margin-top: auto; }
-        .card-link:hover { text-decoration: underline; }
-        .steps { margin: 10px 0 22px; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 10px; }
-        .steps li { counter-increment: step; background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-sm);
-            padding: 12px 16px 12px 16px; position: relative; padding-inline-start: 52px; }
-        .steps li::before { content: counter(step); position: absolute; inset-inline-start: 14px; top: 12px; width: 26px; height: 26px;
-            border-radius: 50%; background: var(--primary); color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; }
-        .allergy-box { border: 2px solid #f39c12; background: rgba(243, 156, 18, 0.08); border-radius: var(--radius-md); padding: 18px 20px; margin: 24px 0; }
-        .allergy-box h2 { font-size: 1.15rem; font-weight: 900; margin: 0 0 10px; color: var(--text-main); }
-        .allergy-box ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 8px; }
-        .allergy-box li { color: var(--text-main); }
-        .recipe-card { background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px 18px; }
-        .recipe-card h3 { margin: 0 0 8px; }
-        .recipe-card p { color: var(--text-muted); font-size: 0.95rem; margin: 0 0 8px; }
-        .recipe-card p:last-child { margin: 0; }
-        .ref-list { margin: 10px 0 22px; padding-inline-start: 22px; display: grid; gap: 8px; }
-        .ref-list li { color: var(--text-muted); font-size: 0.92rem; overflow-wrap: anywhere; }
-        /* Brand watermark in the corner of an in-article photo: <div class="wm-frame"><img ...></div> */
-        .wm-frame { position: relative; }
-        .wm-frame::after { content: ''; position: absolute; inset-inline-end: 12px; bottom: 12px; width: 40px; height: 40px;
-            background: url('/images/brand/wibo-logo-64.webp') center / contain no-repeat; opacity: 0.85;
-            filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45)); pointer-events: none; }
-        .article-page p a, .article-page .check-list a, .article-page .steps a { color: var(--primary); font-weight: 700; text-decoration: none; }
-        .article-page p a:hover, .article-page .check-list a:hover, .article-page .steps a:hover { text-decoration: underline; }
-        .rule-card bdi { white-space: nowrap; }
-        .rule-num small { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); }
-        .article-byline { font-weight: 700; margin: 0 0 10px; color: var(--text-main); }
-        .article-byline i { color: var(--primary); }
-        .article-byline a { color: inherit; text-decoration: none; }
-        .article-byline a:hover { color: var(--primary); }
-        .draft-chip { padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; background: rgba(243, 156, 18, 0.12);
-            border: 1px solid rgba(243, 156, 18, 0.4); color: var(--text-main); }
-        .hub-cards { display: grid; gap: 16px; margin: 16px 0 26px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-        .hub-card { background: var(--bg-input); border: 1px solid var(--border-color); border-top: 4px solid var(--primary);
-            border-radius: var(--radius-md); padding: 18px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: inherit; }
-        .hub-card:hover { border-color: var(--primary); }
-        .hub-card h3 { margin: 0; }
-        .hub-card p { color: var(--text-muted); margin: 0; font-size: 0.95rem; }
-        /* card with a thumbnail: photo beside the text, stacked above it on phones */
-        .hub-card.has-thumb { flex-direction: row; align-items: center; gap: 20px; grid-column: 1 / -1; }   /* one full-width row each */
-        .hub-thumb { flex: 0 0 clamp(180px, 34%, 300px); aspect-ratio: 16 / 10; border-radius: var(--radius-sm); overflow: hidden; background: var(--border-color); }
-        .hub-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
-        .hub-card.has-thumb:hover .hub-thumb img { transform: scale(1.03); }
-        .hub-card-body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-        .hub-card-body .group-chip { align-self: flex-start; }
-        @media (max-width: 640px) {
-            .hub-card.has-thumb { flex-direction: column; align-items: stretch; gap: 14px; }
-            .hub-thumb { flex-basis: auto; width: 100%; }
-        }
-        @media (max-width: 640px) { .article-page h1 { font-size: 1.55rem; } }
-    </style>
-    <link rel="stylesheet" href="/css/unified-header.css">
+    <link rel="stylesheet" href="/css/article-v2.css?v=1">
 </head>
-<body>
-    <header>
-        <div class="header-container">
-            <a href="/en/index.html" class="brand-link">
-                <img class="brand-logo-svg" src="/images/brand/wibo-logo-64.webp" srcset="/images/brand/wibo-logo-128.webp 2x" width="34" height="34" alt="" decoding="async">
-                <span class="brand-title">WiBo Health</span>
+<body class="article-v2">
+    <a class="hv-skip" href="#main" data-i18n="hv_skip">Skip to content</a>
+    <header class="hv-header">
+        <div class="hv-container hv-header-row">
+            <a href="/en/index.html" class="hv-logo hv-logo-mark" aria-label="WiBo Health">
+                <img src="/images/brand/wibo-logo-64.webp" srcset="/images/brand/wibo-logo-128.webp 2x" width="40" height="40" alt="WiBo Health" decoding="async">
             </a>
-            <nav class="nav-links-bar">
-                <a href="/en/index.html" class="nav-link">Home</a>
-                <a href="/en/foods.html" class="nav-link">Food Guide</a>
-                <a href="/en/calculators.html" class="nav-link">Calculators</a>
-                <a href="/en/supplements.html" class="nav-link">Supplements</a>
-                <a href="/en/index.html#articles" class="nav-link active">Articles</a>
-                <a href="/en/diabetes.html" class="nav-link nav-diabetes">Diabetes</a>
-                <a href="/en/boodi.html" class="nav-link">boodi App 💚</a>
-                <a href="/en/partners.html" class="nav-link nav-partners">Partnerships</a>
-            </nav>
-            <div class="header-actions">
-                <button type="button" class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">
-                    <i class="fas fa-sun" id="themeIcon"></i>
-                </button>
-                <div class="lang-switcher-container">
-                    <a class="lang-btn" href="/articles/high-blood-pressure-sugar-insulin.html" hreflang="ar" lang="ar" title="العربية" aria-label="العربية">AR</a>
-                    <a class="lang-btn" href="/nl/articles/hoge-bloeddruk-suiker-insuline.html" hreflang="nl" lang="nl" title="Nederlands" aria-label="Nederlands">NL</a>
-                    <a class="lang-btn active" href="/en/articles/high-blood-pressure-sugar-insulin.html" hreflang="en" lang="en" title="English" aria-label="English">EN</a>
-                    <a class="lang-btn" href="/sv/articles/hogt-blodtryck-socker-insulin.html" hreflang="sv" lang="sv" title="Svenska" aria-label="Svenska">SV</a>
+            <nav class="hv-nav" aria-label="WiBo Health">
+                <a href="/en/foods.html" data-i18n="nav_foods">Food Guide</a>
+                <div class="hv-drop">
+                    <button type="button" aria-expanded="false" aria-controls="hvCalcMenu" data-hv-drop><span data-i18n="nav_calculators">Calculators</span><svg class="hv-i hv-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+                    <div class="hv-menu" id="hvCalcMenu">
+                        <a href="/en/bmi-calculator.html"><span data-i18n="hv_c_bmi">Body mass index</span></a>
+                        <a href="/en/tdee-calculator.html"><span data-i18n="hv_c_tdee">Daily calorie needs</span></a>
+                        <a href="/en/whtr-calculator.html"><span data-i18n="hv_c_whtr">Waist-to-height ratio</span></a>
+                        <a href="/en/water-calculator.html"><span data-i18n="hv_c_water">Daily water needs</span></a>
+                        <hr>
+                        <a href="/en/calculators.html" class="hv-menu-all"><span data-i18n="hv_calc_all">All calculators</span></a>
+                    </div>
                 </div>
+                <a href="/en/diabetes.html" class="nav-diabetes"><span class="nav-diabetes-label">Diabetes</span></a>
+                <a href="/en/index.html#articles" data-i18n="nav_articles">Articles</a>
+                <a href="/en/supplements.html?v=6.0" data-i18n="nav_supplements">Supplements</a>
+            </nav>
+            <div class="hv-tools">
+                <a href="/en/boodi.html" class="hv-app-btn" data-i18n="hv_app">WiBo App</a>
+                <div class="hv-drop">
+                    <button type="button" class="hv-icon-btn" aria-expanded="false" aria-controls="hvLangMenu" data-hv-drop data-i18n-aria="hv_lang" aria-label="Language"><span data-i18n="hv_lang_code">EN</span><svg class="hv-i hv-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+                    <div class="hv-menu hv-lang-menu hv-menu-end" id="hvLangMenu">
+                    <a class="lang-btn" href="/articles/high-blood-pressure-sugar-insulin.html" hreflang="ar" lang="ar" title="العربية">AR</a>
+                    <a class="lang-btn active" href="/en/articles/high-blood-pressure-sugar-insulin.html" hreflang="en" lang="en" title="English" aria-current="page">EN</a>
+                    <a class="lang-btn" href="/nl/articles/hoge-bloeddruk-suiker-insuline.html" hreflang="nl" lang="nl" title="Nederlands">NL</a>
+                    <a class="lang-btn" href="/sv/articles/hogt-blodtryck-socker-insulin.html" hreflang="sv" lang="sv" title="Svenska">SV</a>
+                    </div>
+                </div>
+                <button type="button" class="hv-icon-btn hv-theme-btn" id="hvThemeBtn" aria-pressed="false" data-i18n-aria="hv_theme_toggle" aria-label="Switch between light and dark mode" data-i18n-title="hv_theme_toggle" title="Switch between light and dark mode"><svg class="hv-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" fill="#4F46E5"/></svg><svg class="hv-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.6" fill="#F59E0B"/><g stroke="#F59E0B" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></g></svg></button>
+                <button type="button" class="hv-icon-btn hv-burger" aria-expanded="false" aria-controls="hvDrawer" data-i18n-aria="hv_menu" aria-label="Menu" id="hvBurger"><svg class="hv-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
             </div>
         </div>
     </header>
 
-    <main class="page-wrapper food-page article-page">
-        <article class="about-card">
+    <div class="hv-drawer-overlay" data-hv-close></div>
+    <nav class="hv-drawer" id="hvDrawer" aria-label="WiBo Health">
+        <div class="hv-drawer-head">
+            <a href="/en/index.html" class="hv-logo"><img src="/images/brand/wibo-logo-64.webp" width="28" height="28" alt="" decoding="async"><span>WiBo Health</span></a>
+            <button type="button" class="hv-icon-btn" data-hv-close data-i18n-aria="hv_close" aria-label="Close"><svg class="hv-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <a href="/en/index.html" data-i18n="nav_home">Home</a>
+        <a href="/en/foods.html" data-i18n="nav_foods">Food Guide</a>
+        <a href="/en/calculators.html" data-i18n="nav_calculators">Calculators</a>
+        <a href="/en/diabetes.html" class="nav-diabetes"><span class="nav-diabetes-label">Diabetes</span></a>
+        <a href="/en/index.html#articles" data-i18n="nav_articles" data-hv-close>Articles</a>
+        <a href="/en/supplements.html?v=6.0" data-i18n="nav_supplements">Supplements</a>
+        <a href="/en/recipes.html" data-i18n="nav_recipes">Recipes</a>
+        <a href="/en/boodi.html" data-i18n="hv_app">WiBo App</a>
+        <hr>
+        <a href="/en/about.html" data-i18n="footer_about">About Us</a>
+        <a href="/en/contact.html" data-i18n="footer_contact">Contact Us</a>
+        <a href="/en/partners.html" data-i18n="footer_partners">Partnerships</a>
+        <a href="/diet-plan.html" data-i18n="nav_free_diet">Free Diet Plan</a>
+    </nav>
+
+    <main class="article-page" id="main">
+        <div class="av-hero">
+            <div class="av-hero-inner">
             <nav class="breadcrumb" aria-label="breadcrumb">
                 <a href="/en/index.html">Home</a> › <a href="/en/index.html#articles">Health articles</a> › <span>High blood pressure and sugar</span>
             </nav>
@@ -1141,13 +306,37 @@
             <p class="article-subtitle">High blood pressure, the silent killer: its causes, its link to insulin, and how to protect your arteries</p>
             <p class="article-byline"><i class="fas fa-user-doctor"></i> <a href="/en/doctor.html">By Dr. Wassim Habib</a></p>
             <div class="article-meta"><span><i class="fas fa-calendar"></i> Published 30 October 2026</span></div>
+            </div>
+        </div>
+        <div class="av-layout">
+            <nav class="av-toc" aria-label="In this article">
+                <details>
+                <summary>In this article</summary>
+                <ol>
+                    <li><a href="#s1">What is blood pressure, and what do the numbers mean?</a></li>
+                    <li><a href="#s2">The silent killer has a secret accomplice… meet it before it meets you 😉</a></li>
+                    <li><a href="#s3">So how would I feel it? Here comes the surprise</a></li>
+                    <li><a href="#s4">How to measure your blood pressure at home like a pro</a></li>
+                    <li><a href="#s5">On the edge of high blood pressure: what now?</a></li>
+                    <li><a href="#s6">Your plate is your pharmacy: the foods that help</a></li>
+                    <li><a href="#s7">The foods we need to put on "block"</a></li>
+                    <li><a href="#s8">Exercise: the medicine that costs nothing</a></li>
+                    <li><a href="#s9">Sleep: the night-time repair shop for your arteries</a></li>
+                    <li><a href="#s10">Peace of mind: when your nerves snap… so does your blood pressure</a></li>
+                    <li><a href="#s11">The plan in a nutshell: starting tomorrow morning</a></li>
+                    <li><a href="#s12">And finally…</a></li>
+                    <li><a href="#s13">Scientific sources</a></li>
+                </ol>
+                </details>
+            </nav>
+            <article class="about-card">
             <img class="article-hero-img" src="/images/high-blood-pressure-sugar-hidden-partner-cover.webp" alt="Worried woman checking her blood pressure with an upper-arm monitor, next to a salt shaker, a sweetened iced coffee and a chocolate dessert, with a shadow made of sugar cubes behind her" width="1376" height="768" fetchpriority="high" decoding="async">
 
             <p class="lead">Ever wondered why modern medicine calls it "the silent killer"? If not, let me tell you the real reason: it creeps quietly into your arteries and the tissues of your vital organs and damages them step by step, without a single twinge of pain, until the problem is well advanced.</p>
             <p>High blood pressure doesn't start out as some lonely, orphaned disease with no family tree. In reality it is a direct reflection of a metabolic dysfunction inside your body and of ongoing inflammation in the lining of your blood vessels.</p>
             <p>In this article we'll untangle the mystery calmly and without medical jargon: we'll break down the numbers, explain how <a href="/en/insulin-resistance.html">insulin resistance</a> is tightly linked to high blood pressure, and put together a complete plan to bring flexibility and life back to your arteries… and to protect that poor little heart of yours, which really can't take much more.</p>
 
-            <h2 class="section-title"><i class="fas fa-heart-pulse"></i> <span>What is blood pressure, and what do the numbers mean?</span></h2>
+            <h2 class="section-title" id="s1"><i class="fas fa-heart-pulse"></i> <span>What is blood pressure, and what do the numbers mean?</span></h2>
             <p>Every time your heart goes ba-boom, it pumps blood through a complex network of blood vessels. So write this down in biiig bold letters: <strong>blood pressure is the force of the blood pushing against the walls of your arteries as it flows</strong>. In short, it's how hard the walls are pushing back against the stream.</p>
             <p>The pressure created at the very moment your heart pumps is called the <strong>systolic blood pressure</strong>. Got it? Simply put, it's the big number, the one on top. Remember its name: systolic.</p>
             <p>Once the heart has pushed its blood out, it needs to relax and rest so it can fill up again. That's where the <strong>diastolic blood pressure</strong> comes in. And no, "diastolic" has nothing to do with being ecstatic: it means relaxing and expanding, the heart's little rest between one beat and the next. During this pause we measure the pressure inside the arteries while the heart refills and then does it all over again: ba-boom… ba-boom… ba-boom… ba-boom. Easy, right?</p>
@@ -1167,7 +356,7 @@
                 <p>If your monitor shows a reading above 180/120 mmHg together with a sudden, severe headache, blurred vision, shortness of breath, chest pain, weakness in an arm or leg, or difficulty speaking, this is not the moment to start tweaking your diet. It is a medical emergency (a hypertensive emergency) and you need to <strong>go to the nearest hospital or call an ambulance immediately</strong>.</p>
             </div>
 
-            <h2 class="section-title"><i class="fas fa-user-secret"></i> <span>The silent killer has a secret accomplice… meet it before it meets you 😉</span></h2>
+            <h2 class="section-title" id="s2"><i class="fas fa-user-secret"></i> <span>The silent killer has a secret accomplice… meet it before it meets you 😉</span></h2>
             <p>This is the most important point of today's topic, and the one people most often miss. High blood pressure, but you hardly touch the salt? Look for the sugar! Most people believe blood pressure goes up only because of too much salt. But, my friends, the truth runs much deeper, and the real culprit isn't who you think it is. Let's put all the cards on the table: <strong>sugar drives up insulin, and insulin is the hidden lead character of this story.</strong> So let's let insulin spill the beans:</p>
             <h3>1. Sodium retention in the kidneys</h3>
             <figure class="article-figure">
@@ -1187,7 +376,7 @@
             <p>Of course. They include genetics and age, salt sensitivity (which varies from person to person), sleep apnoea (more on that later), smoking, alcohol, and some medicines such as anti-inflammatory painkillers (NSAIDs), decongestant nasal sprays and, in some women, the contraceptive pill.</p>
             <p>There is also a type called secondary hypertension, where a clear underlying cause is to blame, such as kidney disease or a thyroid or adrenal problem. Doctors think of it especially when high blood pressure appears at a young age, or when it is very high and isn't responding to treatment.</p>
 
-            <h2 class="section-title"><i class="fas fa-stethoscope"></i> <span>So how would I feel it? Here comes the surprise</span></h2>
+            <h2 class="section-title" id="s3"><i class="fas fa-stethoscope"></i> <span>So how would I feel it? Here comes the surprise</span></h2>
             <p>In most cases you feel nothing at all. No pain, no warning. And that is exactly where the nickname "silent killer" comes from. Some people live for years with a blood pressure of 150, convinced they're made of steel.</p>
             <p>Sometimes, especially when blood pressure is very high, you may notice things like:</p>
             <ul class="check-list">
@@ -1198,7 +387,7 @@
             </ul>
             <p>But be careful: these symptoms are not a yardstick. Having no symptoms doesn't mean your blood pressure is fine. And the popular line "my blood pressure is up because my head hurts" is often the other way round: the pain and stress pushed the pressure up temporarily. <strong>The only judge is the blood pressure monitor.</strong></p>
 
-            <h2 class="section-title"><i class="fas fa-house-medical"></i> <span>How to measure your blood pressure at home like a pro</span></h2>
+            <h2 class="section-title" id="s4"><i class="fas fa-house-medical"></i> <span>How to measure your blood pressure at home like a pro</span></h2>
             <p>A single reading at the clinic sometimes lies. There's something called white coat hypertension: the moment you see the doctor, your pressure shoots up. And there's the opposite too, masked hypertension: perfectly fine at the clinic, high at home and at work. That's why home blood pressure monitoring is worth its weight in gold.</p>
             <h3>How to do it right:</h3>
             <ol class="steps">
@@ -1212,7 +401,7 @@
             </ol>
             <p>If your average home reading comes out at 130/80 or higher, that's a sign you should talk to your doctor about it. Under the European guidelines (ESC 2024), the home threshold is 135/85.</p>
 
-            <h2 class="section-title"><i class="fas fa-vial"></i> <span>On the edge of high blood pressure: what now?</span></h2>
+            <h2 class="section-title" id="s5"><i class="fas fa-vial"></i> <span>On the edge of high blood pressure: what now?</span></h2>
             <p>If your readings are now between 120 and 139, or your diastolic is hovering around 80, this is no time to panic, but it's not the time for "we'll see tomorrow" either. This is the best possible stage to step in, because your arteries are still flexible and your body responds quickly.</p>
             <h3>Step one: find out what's going on inside</h3>
             <p>Ask your doctor for these tests, because they reveal whether the story is linked to insulin and metabolism:</p>
@@ -1228,7 +417,7 @@
             <p>In the early-warning stage, and in many stage 1 cases without other risk factors, doctors start with lifestyle changes. Don't underestimate them: every kilo of excess weight you lose lowers blood pressure by about 1 mmHg. Healthy eating alone can bring systolic pressure down by 8 to 11 mmHg in many people. Sometimes that's as much as a pill.</p>
             <div class="tip warn"><p><strong>But careful:</strong> if your doctor has prescribed medication, don't stop it on your own because you read a nice article. Nutrition and exercise work alongside the medicine, and it's your doctor who decides whether you can cut it down over time.</p></div>
 
-            <h2 class="section-title"><i class="fas fa-utensils"></i> <span>Your plate is your pharmacy: the foods that help</span></h2>
+            <h2 class="section-title" id="s6"><i class="fas fa-utensils"></i> <span>Your plate is your pharmacy: the foods that help</span></h2>
             <p>Two eating patterns have been well studied for blood pressure: the DASH diet, literally "Dietary Approaches to Stop Hypertension", and the Mediterranean diet. The good news? Both are built on simple, natural food, very close to what our grandmothers cooked all over the world before fast food invaded our lives.</p>
             <h3>Potassium: sodium's arch-rival</h3>
             <p>Potassium helps the kidneys get rid of sodium and relaxes the walls of the blood vessels. You'll find it in:</p>
@@ -1260,7 +449,7 @@
             </ul>
             <p>But there is no magic herb that replaces your medication or fixes an unhealthy lifestyle.</p>
 
-            <h2 class="section-title"><i class="fas fa-ban"></i> <span>The foods we need to put on "block"</span></h2>
+            <h2 class="section-title" id="s7"><i class="fas fa-ban"></i> <span>The foods we need to put on "block"</span></h2>
             <h3>Hidden sodium: the enemy you can't see</h3>
             <p>So, is salt innocent? Not at all. It's a partner in crime, it just doesn't act alone. Want to know a secret? Most of the salt we eat doesn't come from the salt shaker on the table. More than 70% of it comes from ready-made and processed food. The goal is to stay below <strong>2,000 mg of sodium a day</strong>, roughly one teaspoon of salt (5 grams) from all sources combined.</p>
             <p>Watch out for:</p>
@@ -1281,7 +470,7 @@
             <h3>Alcohol and energy drinks</h3>
             <p>Alcohol, even in "social" amounts, raises blood pressure over time. Energy drinks, with their high doses of caffeine and sugar, can push it up suddenly. As for regular <a href="/en/foods/black-coffee.html">coffee</a>, one or two cups a day is usually not a problem for most people.</p>
 
-            <h2 class="section-title"><i class="fas fa-person-walking"></i> <span>Exercise: the medicine that costs nothing</span></h2>
+            <h2 class="section-title" id="s8"><i class="fas fa-person-walking"></i> <span>Exercise: the medicine that costs nothing</span></h2>
             <p>Exercise works on several fronts at once: it improves insulin sensitivity, calms the sympathetic nervous system, increases nitric oxide release and reduces visceral fat. In other words, it tackles the story at its roots.</p>
             <h3>Aerobic exercise</h3>
             <p>Brisk walking, swimming, cycling: <strong>150 minutes a week</strong>, that is half an hour on 5 days. That alone can lower systolic pressure by 5 to 8 mmHg. And a golden tip: a 10 to 15-minute walk after a meal brings blood sugar and insulin down beautifully.</p>
@@ -1291,7 +480,7 @@
             <p>A large analysis of studies published in 2023 found that isometric (static) exercise was among the most effective types for lowering blood pressure. The best known is the wall sit: lean your back against a wall and slide down as if sitting on an invisible chair. Roughly 4 rounds of 2 minutes each, with two minutes' rest in between, 3 times a week. Handgrip squeezes work too.</p>
             <div class="tip warn"><p><strong>Careful:</strong> if your blood pressure is 180/110 or higher, or you have a heart condition, talk to your doctor before you start. Don't hold your breath while exercising (the Valsalva manoeuvre); keep breathing normally. And start small, because consistency matters more than enthusiasm in week one.</p></div>
 
-            <h2 class="section-title"><i class="fas fa-moon"></i> <span>Sleep: the night-time repair shop for your arteries</span></h2>
+            <h2 class="section-title" id="s9"><i class="fas fa-moon"></i> <span>Sleep: the night-time repair shop for your arteries</span></h2>
             <p>At night, under normal circumstances, blood pressure drops by about 10 to 20% compared with the daytime. This is called nocturnal dipping, and it's your arteries' chance to rest and repair themselves. When you sleep too little or your sleep is broken, the repair shop closes and the sympathetic nervous system stays switched on all night.</p>
             <p>People who regularly sleep less than 6 hours have a clearly higher risk of high blood pressure. The goal is 7 to 9 hours.</p>
             <h3>Obstructive sleep apnoea</h3>
@@ -1311,7 +500,7 @@
                 <li>A light dinner, two to three hours before bedtime</li>
             </ul>
 
-            <h2 class="section-title"><i class="fas fa-spa"></i> <span>Peace of mind: when your nerves snap… so does your blood pressure</span></h2>
+            <h2 class="section-title" id="s10"><i class="fas fa-spa"></i> <span>Peace of mind: when your nerves snap… so does your blood pressure</span></h2>
             <p>Chronic stress makes the body release <a href="/en/cortisol-stress.html">cortisol</a> and adrenaline non-stop. Cortisol raises blood sugar and increases insulin resistance; adrenaline narrows the arteries and speeds up the heart. So we're back in the same loop: a sympathetic nervous system in a permanent state of emergency.</p>
             <p>The solution is to hit the brakes. Your body has an opposing system called the parasympathetic nervous system, and its most important cable is the vagus nerve. There are very simple ways to switch it on:</p>
             <h3>Slow breathing</h3>
@@ -1327,7 +516,7 @@
             <h3>And smoking?</h3>
             <p>Every cigarette raises blood pressure for about half an hour afterwards and directly damages the lining of the arteries. And shisha is no kinder. <strong>If you do just one thing for your arteries, stop smoking.</strong></p>
 
-            <h2 class="section-title"><i class="fas fa-list-check"></i> <span>The plan in a nutshell: starting tomorrow morning</span></h2>
+            <h2 class="section-title" id="s11"><i class="fas fa-list-check"></i> <span>The plan in a nutshell: starting tomorrow morning</span></h2>
             <ul class="todo-list">
                 <li><label><input type="checkbox"><span>Buy an upper-arm blood pressure monitor and measure correctly for a week</span></label></li>
                 <li><label><input type="checkbox"><span>Get your insulin, blood sugar, lipids and kidney function tested</span></label></li>
@@ -1340,35 +529,169 @@
                 <li><label><input type="checkbox"><span>See your doctor with the results after 3 months</span></label></li>
             </ul>
 
-            <h2 class="section-title"><i class="fas fa-flag-checkered"></i> <span>And finally…</span></h2>
+            <h2 class="section-title" id="s12"><i class="fas fa-flag-checkered"></i> <span>And finally…</span></h2>
             <p>High blood pressure is not a life sentence, and it isn't a number that appears out of nowhere. It's a message from your body that something in your metabolism and arteries needs attention. The good news is that every small step, every walk, every plate of salad and every good night's sleep chips away at your blood pressure and adds years to the life of your arteries.</p>
             <p>So don't wait for the "silent killer" to speak up. <strong>You speak first: measure your blood pressure today.</strong></p>
             <p>Your little heart will thank you… ba-boom… ba-boom… ba-boom. Only this time, nice and calm.</p>
 
-            <h2 class="section-title"><i class="fas fa-book-medical"></i> <span>Scientific sources</span></h2>
+            <h2 class="section-title" id="s13"><i class="fas fa-book-medical"></i> <span>Scientific sources</span></h2>
             <ol class="ref-list"><li>Whelton PK, Carey RM, Aronow WS, et al. 2017 ACC/AHA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults. Hypertension 2018;71(6):e13–e115</li><li>McEvoy JW, McCarthy CP, Bruno RM, et al. 2024 ESC Guidelines for the management of elevated blood pressure and hypertension. Eur Heart J 2024;45(38):3912–4018</li><li>Hall JE, do Carmo JM, da Silva AA, Wang Z, Hall ME. Obesity-induced hypertension: interaction of neurohumoral and renal mechanisms. Circ Res 2015;116(6):991–1006</li><li>Sacks FM, Svetkey LP, Vollmer WM, et al. Effects on blood pressure of reduced dietary sodium and the Dietary Approaches to Stop Hypertension (DASH) diet. N Engl J Med 2001;344(1):3–10</li><li>Neter JE, Stam BE, Kok FJ, Grobbee DE, Geleijnse JM. Influence of weight reduction on blood pressure: a meta-analysis of randomized controlled trials. Hypertension 2003;42(5):878–884</li><li>Edwards JJ, Deenmamode AHP, Griffiths M, et al. Exercise training and resting blood pressure: a large-scale pairwise and network meta-analysis of randomised controlled trials. Br J Sports Med 2023;57(20):1317–1326</li><li>World Health Organization. Guideline: Sodium intake for adults and children. Geneva: WHO; 2012</li><li>Serban C, Sahebkar A, Ursoniu S, Andrica F, Banach M. Effect of sour tea (Hibiscus sabdariffa L.) on arterial hypertension: a systematic review and meta-analysis of randomized controlled trials. J Hypertens 2015;33(6):1119–1127</li><li>Sigurjónsdóttir HA, Franzson L, Manhem K, et al. Liquorice-induced rise in blood pressure: a linear dose-response relationship. J Hum Hypertens 2001;15(8):549–552</li></ol>
             <p class="disclaimer-box">⚖️ This article is for health awareness and education and does not replace advice from your doctor. Never stop or change any medication without talking to your doctor first.</p>
-        </article>
+            </article>
+        </div>
     </main>
 
-    <footer>
-        <div class="footer-links"><a href="/en/index.html">Home</a> <span>•</span> <a href="/en/foods.html">Food Guide</a> <span>•</span> <a href="/en/index.html#articles">Articles</a> <span>•</span> <a href="/en/methodology.html">Methodology & scientific references</a> <span>•</span> <a href="/en/partners.html">Partnerships</a> <span>•</span> <a href="/en/privacy.html">Privacy</a></div>
-        <p>© 2026 WiBo Health Group. All rights reserved.</p>
+    <footer class="hv-footer">
+        <div class="hv-container">
+            <div class="hv-footer-cols">
+                <div class="hv-footer-brand">
+                    <a href="/en/index.html" class="hv-logo"><img src="/images/brand/wibo-logo-64.webp" width="28" height="28" alt="" loading="lazy" decoding="async"><span>WiBo Health</span></a>
+                    <p data-i18n="hv_footer_about">Nutrition and health information based on scientific sources, medically reviewed.</p>
+                </div>
+                <div>
+                    <h2 data-i18n="hv_f_explore">Explore</h2>
+                    <ul>
+                        <li><a href="/en/foods.html" data-i18n="nav_foods">Food Guide</a></li>
+                        <li><a href="/en/supplements.html?v=6.0" data-i18n="nav_supplements">Supplements</a></li>
+                        <li><a href="/en/diabetes.html" class="nav-diabetes"><span class="nav-diabetes-label">Diabetes</span></a></li>
+                        <li><a href="/en/index.html#articles" data-i18n="nav_articles">Articles</a></li>
+                        <li><a href="/en/recipes.html" data-i18n="nav_recipes">Recipes</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 data-i18n="hv_f_tools">Tools</h2>
+                    <ul>
+                        <li><a href="/en/calculators.html" data-i18n="nav_calculators">Calculators</a></li>
+                        <li><a href="/calorie-tracker.html" data-i18n="footer_calorie_tracker">Calorie Tracker</a></li>
+                        <li><a href="/en/foods/index.html" data-dir-index="foods" data-i18n="footer_food_index">Food index</a></li>
+                        <li><a href="/en/supplements/index.html" data-dir-index="supplements" data-i18n="footer_supp_index">Supplement index</a></li>
+                        <li><a href="/en/boodi.html" data-i18n="hv_app">WiBo App</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 data-i18n="hv_f_about">About WiBo Health</h2>
+                    <ul>
+                        <li><a href="/en/about.html" data-i18n="footer_about">About Us</a></li>
+                        <li><a href="/en/doctor.html" data-i18n="footer_doctor">Our Founder</a></li>
+                        <li><a href="/en/methodology.html" data-i18n="hv_methodology">Data methodology</a></li>
+                        <li><a href="/en/partners.html" data-i18n="footer_partners">Partnerships</a></li>
+                        <li><a href="/en/contact.html" data-i18n="footer_contact">Contact Us</a></li>
+                        <li><a href="/diet-plan.html" data-i18n="nav_free_diet">Free Diet Plan</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 data-i18n="hv_f_legal">Legal</h2>
+                    <ul>
+                        <li><a href="/en/privacy.html" data-i18n="footer_privacy">Privacy Policy</a></li>
+                        <li><a href="/en/terms.html" data-i18n="footer_terms">Terms of Use</a></li>
+                        <li><a href="/disclaimer.html" data-i18n="hv_disclaimer_link">Medical disclaimer</a></li>
+                        <li><a href="/delete-account.html" data-i18n="footer_delete_account">Delete Account</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="hv-disclaimer" data-i18n="hv_disclaimer"><strong>Medical notice:</strong> The content on WiBo Health is for health education only and does not replace advice from a doctor or dietitian. Talk to your doctor before changing your diet or medication or starting a supplement.</p>
+            <p class="hv-sources"><strong data-i18n="hv_sources_title">Scientific sources</strong>: <span data-i18n="hv_sources">All nutrition and health information on this site is based on trusted scientific sources, including: <strong>USDA FoodData Central</strong> (the US Department of Agriculture database), <strong>National Institutes of Health (NIH)</strong>, <strong>World Health Organization (WHO)</strong>, <strong>Mayo Clinic</strong>, <strong>Harvard Medical School</strong>, <strong>PubMed/NCBI</strong> and other recognised medical references.</span></p>
+            <div class="hv-footer-bottom">
+                <span data-i18n="footer_rights">© 2026 WiBo Health. All rights reserved.</span>
+            </div>
+        </div>
     </footer>
 
+    <!-- chat: one small round button (Crisp is only fetched when the visitor clicks it; privacy policy, section on chat) -->
+    <button type="button" class="hv-chat" id="wiboChatBtn" data-i18n-aria="hv_chat" aria-label="Chat with us" data-i18n-title="hv_chat" title="Chat with us"><svg class="hv-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></button>
     <script>
-        function applyTheme(theme) {
-            document.documentElement.setAttribute('data-theme', theme);
-            var icon = document.getElementById('themeIcon');
-            if (icon) icon.className = theme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+    (function () {
+        var h = document.documentElement, btn = document.getElementById('wiboChatBtn'), loaded = false;
+        window.$crisp = [];
+        window.CRISP_WEBSITE_ID = "9a3a1db5-419e-4437-81b5-d509419f99f1";
+        $crisp.push(['do', 'chat:hide']);
+        $crisp.push(['on', 'chat:opened', function () { h.classList.add('wibo-chat-open'); btn.classList.remove('has-unread'); }]);
+        $crisp.push(['on', 'chat:closed', function () { $crisp.push(['do', 'chat:hide']); h.classList.remove('wibo-chat-open'); }]);
+        $crisp.push(['on', 'message:received', function () { if (!h.classList.contains('wibo-chat-open')) btn.classList.add('has-unread'); }]);
+        function load() {
+            if (loaded) return;
+            loaded = true;
+            var s = document.createElement('script');
+            s.src = 'https://client.crisp.chat/l.js';
+            s.async = true;
+            document.head.appendChild(s);
         }
-        function toggleTheme() {
-            var next = (document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark';
-            applyTheme(next);
-            try { localStorage.setItem('wibo_theme', next); } catch (e) {}
-        }
-        applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+        // click-to-load: Crisp (and anything it stores on the device) only loads once the visitor opens the chat
+        btn.addEventListener('click', function () {
+            load();
+            $crisp.push(['do', 'chat:show']);
+            $crisp.push(['do', 'chat:open']);
+        });
+    })();
+    </script>
+    <script>
+        // article v2: header menus, mobile drawer, sun/moon theme button (same behaviour and keys as homepage v2), table of contents
+        (function () {
+            var h = document.documentElement, b = document.body;
+            function closeAll(except) {
+                document.querySelectorAll('.hv-drop.is-open').forEach(function (d) {
+                    if (d === except) return;
+                    d.classList.remove('is-open');
+                    d.querySelector('[data-hv-drop]').setAttribute('aria-expanded', 'false');
+                });
+            }
+            document.querySelectorAll('[data-hv-drop]').forEach(function (btn) {
+                btn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    var d = btn.parentNode, open = !d.classList.contains('is-open');
+                    closeAll(d);
+                    d.classList.toggle('is-open', open);
+                    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                });
+            });
+            document.addEventListener('click', function (e) { if (!e.target.closest('.hv-menu')) closeAll(); });
+            var burger = document.getElementById('hvBurger');
+            function drawer(open) {
+                b.classList.toggle('hv-drawer-open', open);
+                burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+                if (open) { var f = document.querySelector('#hvDrawer [data-hv-close]'); if (f) f.focus(); }
+            }
+            burger.addEventListener('click', function () { drawer(true); });
+            document.querySelectorAll('[data-hv-close]').forEach(function (el) { el.addEventListener('click', function () { drawer(false); }); });
+            document.addEventListener('keydown', function (e) {
+                if (e.key !== 'Escape') return;
+                if (b.classList.contains('hv-drawer-open')) { drawer(false); burger.focus(); }
+                var open = document.querySelector('.hv-drop.is-open [data-hv-drop]');
+                closeAll();
+                if (open) open.focus();
+            });
+            var tbtn = document.getElementById('hvThemeBtn');
+            function isDark() { return h.getAttribute('data-theme') === 'dark'; }
+            function sync() { if (tbtn) tbtn.setAttribute('aria-pressed', isDark() ? 'true' : 'false'); }
+            if (tbtn) tbtn.addEventListener('click', function () {
+                var next = isDark() ? 'light' : 'dark';
+                h.setAttribute('data-theme', next);
+                try { localStorage.setItem('wibo_theme_pref', next); localStorage.setItem('wibo_theme', next); } catch (e) {}
+                sync();
+            });
+            sync();
+            // table of contents: open beside the text on wide screens, folded above it on phones; marks the section in view
+            var toc = document.querySelector('.av-toc details'), wide = window.matchMedia('(min-width: 1100px)');
+            function fit() { if (toc) toc.open = wide.matches; }
+            fit();
+            if (wide.addEventListener) wide.addEventListener('change', fit);
+            var links = document.querySelectorAll('.av-toc a');
+            if (toc && 'IntersectionObserver' in window) {
+                var byId = {};
+                links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+                var io = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (en) {
+                        if (!en.isIntersecting) return;
+                        links.forEach(function (a) { a.classList.remove('is-active'); });
+                        var a = byId[en.target.id]; if (a) a.classList.add('is-active');
+                    });
+                }, { rootMargin: '-80px 0px -70% 0px' });
+                document.querySelectorAll('.about-card h2[id]').forEach(function (s) { io.observe(s); });
+            }
+            links.forEach(function (a) { a.addEventListener('click', function () { if (!wide.matches) toc.open = false; }); });
+        })();
         try { localStorage.setItem('preferred_language', 'en'); localStorage.setItem('wibo_language', 'en'); } catch (e) {}
     </script>
+    <script src="/js/nav-diabetes.js"></script>
 </body>
 </html>
