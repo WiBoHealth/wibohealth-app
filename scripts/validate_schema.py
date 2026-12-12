@@ -11,6 +11,11 @@ article pages (articles/, en/..., nl/...):
     cites its sources, and never names a personal reviewer (legal requirement for supplement and article content);
     the only exception is NAMED_AUTHOR_PAGES, which must carry Dr. Wassim Habib as Person author and reviewedBy
   - JSON-LD may be a single node or an @graph of nodes
+  - an app node (MobileApplication, SoftwareApplication, WebApplication, VideoGame) must carry offers.price: Google and
+    Bing ask a price (and a rating) for app markup, so an app that is not on sale gets no app node at all (2026-12-12)
+  - every other deployed page (root pages and their en/nl/sv copies, Swedish supplements and calculators, legal and
+    info pages; DEV_PAGES excepted) gets the general checks: valid JSON-LD, no Product type, no commerce field, no app
+    without a price (2026-12-12: these ~280 pages were not scanned before)
 It also scans the .js / .html sources for a schema "@type": "Product" built at runtime.
 
 Usage: python scripts/validate_schema.py
@@ -48,6 +53,13 @@ LD_RE = re.compile(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', r
 PRODUCT_TYPES = {'Product', 'DietarySupplement', 'Drug', 'IndividualProduct', 'ProductModel', 'Vehicle',
                  'ProductCollection', 'ProductGroup', 'SomeProducts'}
 RUNTIME_PRODUCT_RE = re.compile(r'["\']@type["\']\s*:\s*["\'](' + '|'.join(sorted(PRODUCT_TYPES)) + r')["\']')
+# app types: allowed only with offers.price (see the docstring); the boodi app node was removed on 2026-12-12
+APP_TYPES = {'MobileApplication', 'SoftwareApplication', 'WebApplication', 'VideoGame'}
+RUNTIME_APP_RE = re.compile(r'["\']@type["\']\s*:\s*["\'](' + '|'.join(sorted(APP_TYPES)) + r')["\']')
+# folders and files that are never deployed (.vercelignore) or are not site pages
+SKIP_DIRS = {'.git', '.vercel', '.vscode', 'node_modules', 'drafts', 'scripts', 'scratchpad', 'screenshots',
+             'WiboHealth-NEW', 'WiboHealthApp', 'wibo_health', 'C_', '__pycache__'}
+SKIP_FILES = {'index-old-backup.html', 'screenshot-generator.html', 'feature-graphic.html'}
 
 
 # foods pilot (branch foods-pilot-20, user decision 2026-12-09): these 20 foods are signed by the medical team,
@@ -69,19 +81,49 @@ def walk(node, path='$'):
             yield from walk(v, f'{path}[{i}]')
 
 
+def app_price(node):
+    offers = node.get('offers')
+    offers = offers if isinstance(offers, list) else [offers]
+    return any(isinstance(o, dict) and o.get('price') not in (None, '') for o in offers)
+
+
+def check_apps(data, rel, errors):
+    """App nodes need offers.price; returns data with the offers of priced app nodes taken out, so the commerce-field
+    check does not flag them."""
+    def strip(node, path):
+        if isinstance(node, dict):
+            t = node.get('@type')
+            if (set(t) if isinstance(t, list) else {t}) & APP_TYPES:
+                if not app_price(node):
+                    errors.append(f'{rel}: app node {t} without offers.price at {path}')
+                else:
+                    node = {k: v for k, v in node.items() if k != 'offers'}
+            return {k: strip(v, f'{path}.{k}') for k, v in node.items()}
+        if isinstance(node, list):
+            return [strip(v, f'{path}[{i}]') for i, v in enumerate(node)]
+        return node
+    return strip(data, '$')
+
+
 def main():
     pages = [ROOT / 'foods.html', ROOT / 'food-details.html']
     # index.html in the food and supplement folders is the static index (generate_directory_pages.py): a CollectionPage
-    indexes = [ROOT / d / 'index.html' for d in ('foods', 'en/foods', 'nl/foods', 'sv/foods', 'supplements', 'en/supplements', 'nl/supplements')]
+    indexes = [ROOT / d / 'index.html' for d in ('foods', 'en/foods', 'nl/foods', 'sv/foods', 'supplements', 'en/supplements', 'nl/supplements',
+                                                 'sv/supplements')]
     static = [p for d in ('foods', 'en/foods', 'nl/foods', 'sv/foods') for p in sorted((ROOT / d).glob('*.html')) if p not in indexes]
     # supplement and article pages are authored by the WiBo Health organisation and must never name a person
-    supp = [p for d in ('supplements', 'en/supplements', 'nl/supplements', 'articles', 'en/articles', 'nl/articles',
+    supp = [p for d in ('supplements', 'en/supplements', 'nl/supplements', 'sv/supplements', 'articles', 'en/articles', 'nl/articles',
                         'diabetes', 'en/diabetes', 'nl/diabetes', 'sv/diabetes', 'sv/articles')
             for p in sorted((ROOT / d).glob('*.html')) if p not in indexes]
     # the standalone calculator pages follow the same organisation-only authorship rule
-    supp += [p for d in ('.', 'en', 'nl') for p in sorted((ROOT / d).glob('*-calculator.html'))]
+    supp += [p for d in ('.', 'en', 'nl', 'sv') for p in sorted((ROOT / d).glob('*-calculator.html'))]
+    # every other deployed page: general checks only (valid JSON-LD, no Product, no commerce field, no unpriced app)
+    known = {p.resolve() for p in pages + static + supp + indexes}
+    general = [p for p in sorted(ROOT.rglob('*.html'))
+               if not set(p.relative_to(ROOT).parts[:-1]) & SKIP_DIRS and p.name not in SKIP_FILES
+               and p.resolve() not in known]
     errors, blocks = [], 0
-    for page in pages + static + supp + [p for p in indexes if p.exists()]:
+    for page in pages + static + supp + [p for p in indexes if p.exists()] + general:
         rel = page.relative_to(ROOT).as_posix()
         found_types = set()
         text = page.read_text(encoding='utf-8')
@@ -97,7 +139,7 @@ def main():
                 continue
             nodes = data.get('@graph', [data]) if isinstance(data, dict) else [data]
             found_types.update(n.get('@type') for n in nodes if isinstance(n, dict))
-            for path, k, v in walk(data):
+            for path, k, v in walk(check_apps(data, rel, errors)):
                 bad = (set(v) if isinstance(v, list) else {v}) & PRODUCT_TYPES if k == '@type' else set()
                 if bad:
                     errors.append(f'{rel}: Product type {", ".join(sorted(bad))} at {path}')
@@ -142,11 +184,15 @@ def main():
         for m in RUNTIME_PRODUCT_RE.finditer(text):
             line = text.count('\n', 0, m.start()) + 1
             errors.append(f'{src.relative_to(ROOT).as_posix()}:{line}: runtime "@type": "{m.group(1)}"')
+        for m in RUNTIME_APP_RE.finditer(LD_RE.sub('', text)):   # JSON-LD blocks were checked above
+            line = text.count('\n', 0, m.start()) + 1
+            errors.append(f'{src.relative_to(ROOT).as_posix()}:{line}: runtime app "@type": "{m.group(1)}" (needs offers.price)')
 
-    print(f'{len(pages) + len(static) + len(supp)} pages, {blocks} JSON-LD blocks, {len(sources)} source files scanned')
+    print(f'{len(pages) + len(static) + len(supp)} pages + {sum(p.exists() for p in indexes)} index pages + '
+          f'{len(general)} other pages, {blocks} JSON-LD blocks, {len(sources)} source files scanned')
     for e in errors:
         print('ERROR', e)
-    print('OK: no Product (or Product subtype) schema, all JSON-LD valid' if not errors else f'{len(errors)} problem(s)')
+    print('OK: no Product (or Product subtype) schema, no unpriced app schema, all JSON-LD valid' if not errors else f'{len(errors)} problem(s)')
     return 1 if errors else 0
 
 

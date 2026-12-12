@@ -219,9 +219,8 @@ def schema(master, lang, title, desc, h1):
         else:
             art['author'] = {"@id": f"{SITE}/#organization"}
         graph.append(art)
-    if kind == 'app':
-        graph.append({"@type": "MobileApplication", "name": "boodi", "applicationCategory": "HealthApplication",
-                      "operatingSystem": "Android, iOS", "publisher": {"@id": f"{SITE}/#organization"}, "url": url})
+    # kind 'app' (boodi.html): no MobileApplication node (removed 2026-12-12). Google and Bing require offers.price
+    # plus a rating for app markup; the app has not launched, and a price of 0 or invented ratings are not allowed.
     crumbs = [(CRUMB_HOME[lang], abs_url(site_urls.url_in('/', lang)))]
     if master != '/':
         crumbs.append((h1 or title, url))
