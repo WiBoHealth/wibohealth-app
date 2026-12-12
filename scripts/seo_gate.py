@@ -151,6 +151,9 @@ rules = [(to_regex(r['source']), r) for r in cfg['redirects']]
 
 def redirect(path, query=None):
     for rx, r in rules:
+        # a rule for another host (the old wibohealth-app.vercel.app -> wibohealth.com 308) never applies on wibohealth.com
+        if any(h['type'] == 'host' and h.get('value') not in ('wibohealth.com', 'www.wibohealth.com') for h in r.get('has', [])):
+            continue
         if r.get('has') and not all(query and query.get(h['key']) == h.get('value') for h in r['has'] if h['type'] == 'query'):
             continue
         if rx.match(path):
